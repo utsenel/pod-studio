@@ -1,3 +1,11 @@
+# v0.13 (web/PWA) — 13 Aralık 2026
+
+- Yedek yükleme öncesinde mevcut çalışma (kaydedilmemiş değişiklikler dahil) tek yerel kurtarma kopyası olarak saklanır. Yeni çalışma ve kurtarma kopyası aynı IndexedDB işlemi içinde yazılır; kota/yazma hatasında ikisi de geri alınır. Normal otomatik kayıt kurtarma kopyasını değiştirmez. Eski sekme sürümü kontrolü korunur.
+- Ana sayfada önceki çalışmayı JSON indirme, zaman damgalı yedek dosya adı ve içe aktarmadan önce taslak/araştırma sayısı gösteren açık onay eklendi. Yeni başarılı içe aktarma önceki kurtarma kopyasını değiştirir; cihaz verileri silinirse kopya da silinir. Ayrı JSON yedeği önerilir.
+- PWA önbelleği v13; mevcut veritabanı adı, şema sürümü, ana kayıt anahtarı, tasarım editörü, PNG, mockup, kâr ve ilan işlevleri korunur. Android APK v0.10 olarak kaldı.
+- Doğrulama: depodaki `node tests/restore-recovery.cjs` kontrolü JavaScript ortamında sahte IndexedDB işlemleriyle yürütüldü, 15 kontrol başarılı; inline JS ve SW sözdizimi geçerli. Gerçek cihaz, gerçek IndexedDB ve canlı Pages yayın doğrulaması yapılamadı. Eski tam regresyon paketi henüz depoya taşınmadı.
+- Sonraki: gerçek tarayıcıda geri yükleme/kota/yeniden açma testi, eski regresyon paketini depoya kazandırma ve Android/web sürüm eşitleme.
+
 # v0.12 (web/PWA) — 13 Aralık 2026
 
 - Android APK derlemesinin tüm adımları başarılı (Actions 49122635647); POD-Studio-Android arşivi 1.172.591 bayt, 20 Aralık 2026 14:39 UTC'ye kadar geçerli. Android sürümü v0.10 debug; fiziksel cihaz kurulumu doğrulanmadı.
