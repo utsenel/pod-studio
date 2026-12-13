@@ -1,8 +1,14 @@
-# v0.18 — 13 Aralık 2026
+# v0.20 — 14 Aralık 2026
 
-- v0.17 mobil Chromium, Node kontrolleri ve APK derlemesi başarılı; #3 main'e birleştirildi. Son doğrulanmış APK bağlantısı v0.17 olarak güncellendi.
-- AI tasarım görevi 1–5 yapılandırılmış tipografi fikri, seçim ve renk/metin önizlemesi, açık onay ile ayrı taslak oluşturur. Kaynak değişmez; AI beyanı açık, hak ve inceleme onayları kapalı, fiyat/üretim/kargo sıfır, ilan alanları boş. Geçersiz/tekrarlı fikir ve değişen kaynak/yanıt reddedilir. Görsel API veya canlı yayın yok.
-- Her iki kaynakta 22 toplam yerel parser kontrolü, sözdizimi ve kaynak üretimi doğrulandı. Yeni Node ve gerçek mobil testleri CI'a eklendi; v0.18 CI/APK sonucu henüz doğrulanmadı. PWA cache v18; Android kaynak v0.18. Sonraki: gerçek PNG ve mockup indirme regresyonu, toplu taslak iş akışı.
+- v0.19 gerçek mobil Chromium, Node testleri ve Android APK başarılı; #5 main'e birleştirildi. v0.19 doğrulanmış APK bağlantısı güncellendi.
+- v0.18 AI tipografi taslak iş akışı, güncel v0.19 native mobil API ve statik PWA üzerine entegre edildi; v0.18 dalındaki başarısız mobil testte hak onayı yanlış ekranda aranıyordu, düzeltildi.
+- Gerçek mobil tarayıcı testine AI tasarımından PNG ve mockup indirme, PNG imzası ve boyut kontrolleri eklendi. Mevcut hak/AI/ilan kontrolü, orijinal taslak korunması ve offline yedek testleri sürüyor. Yeni CI sonucu ve fiziksel telefon kurulumu henüz doğrulanmadı; canlı API kurulmadı. Sonraki: toplu taslak UX ve güvenli PWA API erişimi.
+
+# v0.19 — Mobil API köprüsü
+
+- Android APK, ayrı bir özel HTTPS API köprüsüne native bağlantı ve Android Keystore ile şifreli, LLM kapsamlı eşleştirme kodu ekler. Gerçek sağlayıcı anahtarları sunucuda kalır. Kullanıcı onayı ve native gönderim onayı zorunlu. WebView dış ağ blokajı korunur; yalnız native HTTPS istemcisi izinli köprüye bağlanır.
+- Sunucu iki mobil LLM rotasını güvenilir ters proxy, ayrı token ve tarayıcı isteği reddiyle korur; mevcut istek limitleri korunur. PWA manuel modu ve v0.17 yerel ilan akışı değişmedi. v0.18 ayrı PR'da, mobil regresyon hatası nedeniyle bu dalın tabanı v0.17.
+- Yeni Node sahte sağlayıcı/kimlik doğrulama testleri ve CI kontrolü; cihaz ve canlı API henüz doğrulanmadı. Yeni ücretli servis veya sağlayıcı çağrısı yapılmadı.
 
 # v0.17 — 13 Aralık 2026
 

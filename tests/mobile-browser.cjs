@@ -17,7 +17,7 @@ async function main(){
  const nav=id=>p.locator('.nav [data-go="'+id+'"]').click();
  const saved=()=>p.waitForFunction(()=>document.querySelector('#globalSaveStatus').textContent.includes('IndexedDB'));
  await p.goto(address);await saved();await p.waitForFunction(()=>!!navigator.serviceWorker.controller);assert.equal(await p.locator('#installAddress').inputValue(),address);
- assert.equal(await p.locator('#verifiedApk').isVisible(),Date.now()<Date.parse('2026-12-20T19:41:48Z'));
+ assert.equal(await p.locator('#verifiedApk').isVisible(),Date.now()<Date.parse('2026-12-20T21:06:36Z'));
  await p.locator('#newProject').click();await p.locator('[data-field=name]').fill('Mobil regresyon');await p.locator('[data-field=theme]').fill('Original garden theme');await saved();
  await p.locator('#designLlm').click();assert.equal(await p.locator('#llmTask').inputValue(),'ideas');assert.match(await p.locator('#llmPrompt').inputValue(),/Original garden theme/);assert.ok(await p.locator('#llmApiControls').isHidden());
  await p.locator('#llmPrompt').fill('Keep this manual prompt');await nav('listing');p.once('dialog',d=>d.dismiss());await p.locator('#seoLlm').click();assert.ok(await p.locator('#listing').isVisible());
@@ -32,12 +32,17 @@ async function main(){
  await p.locator('#llmAnswer').fill(JSON.stringify(aiListing));await p.locator('#llmPreviewListing').click();await p.locator('#llmListingConfirm').check();await p.locator('#llmApplyListing').click();await saved();
  assert.ok(await p.locator('#listing').isVisible());assert.equal(await p.locator('[data-field=title]').inputValue(),aiListing.title);assert.equal(await p.locator('[data-field=tags]').inputValue(),'garden, gift');assert.ok(!(await p.locator('[data-field=reviewed]').isChecked()));
 
- await nav('studio');await p.locator('[data-field=rights]').check();await saved();await nav('connect');
+ await nav('listing');await p.locator('[data-field=rights]').check();await saved();await nav('connect');
  const aiDesign={ideas:[{name:'AI garden variant',text:'GROW\nSLOW',style:'minimal',ink:'#ffffff',base:'#123456'},{name:'Alternative',text:'PLANT JOY',style:'bold',ink:'#123456',base:'#ffffff'}]};
  await p.locator('#llmAnswer').fill(JSON.stringify(aiDesign));await p.locator('#llmPreviewDesign').click();assert.ok(await p.locator('#llmApplyDesign').isDisabled());await p.locator('#llmDesignConfirm').check();await p.locator('#llmDesignChoice').selectOption('1');assert.ok(await p.locator('#llmApplyDesign').isDisabled());await p.locator('#llmDesignChoice').selectOption('0');await p.locator('#llmDesignConfirm').check();await p.locator('#llmApplyDesign').click();await saved();
- assert.ok(await p.locator('#studio').isVisible());assert.equal(await p.locator('[data-field=name]').inputValue(),'AI garden variant');assert.equal(await p.locator('[data-field=text]').inputValue(),'GROW\nSLOW');assert.ok(await p.locator('[data-field=ai]').isChecked());assert.ok(!(await p.locator('[data-field=rights]').isChecked()));
- await nav('listing');assert.equal(Number(await p.locator('[data-field=price]').inputValue()),0);
- await nav('home');const oldRow=p.locator('#projects .listitem').filter({hasText:'Mobil regresyon'});await oldRow.getByRole('button',{name:'Aç',exact:true}).click();await saved();assert.equal(await p.locator('[data-field=name]').inputValue(),'Mobil regresyon');assert.ok(await p.locator('[data-field=rights]').isChecked());
+ assert.ok(await p.locator('#studio').isVisible());assert.equal(await p.locator('[data-field=name]').inputValue(),'AI garden variant');assert.equal(await p.locator('[data-field=text]').inputValue(),'GROW\nSLOW');assert.ok(await p.locator('[data-field=ai]').isChecked());
+ // Exercise real canvas exports for the new AI draft, not just the parser.
+ const artInfo=await p.locator('#artInfo').textContent(),dims=artInfo.match(/PNG: (\d+) × (\d+) px/);assert.ok(dims);
+ const png=async(id,w,h)=>{const pending=p.waitForEvent('download');await p.locator(id).click();const file=await pending;const b=fs.readFileSync(await file.path());assert.ok(b.length>100);assert.equal(b.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(b.readUInt32BE(16),w);assert.equal(b.readUInt32BE(20),h)};
+ await png('#downloadArt',Number(dims[1]),Number(dims[2]));await png('#downloadMockup',650,650);
+ await nav('listing');assert.ok(!(await p.locator('[data-field=rights]').isChecked()));
+assert.equal(Number(await p.locator('[data-field=price]').inputValue()),0);
+ await nav('home');const oldRow=p.locator('#projects .listitem').filter({hasText:'Mobil regresyon'});await oldRow.getByRole('button',{name:'Aç',exact:true}).click();await saved();assert.equal(await p.locator('[data-field=name]').inputValue(),'Mobil regresyon');await nav('listing');assert.ok(await p.locator('[data-field=rights]').isChecked());
  for(const id of ['home','research','studio','listing','connect']){await nav(id);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'mobile overflow '+id)}
  await nav('home');const backupPromise=p.waitForEvent('download');await p.locator('#backup').click();const backup=await backupPromise;const original=JSON.parse(fs.readFileSync(await backup.path(),'utf8'));assert.ok(original.projects.some(x=>x.name==='Mobil regresyon'&&x.title==='Garden AI draft'&&!x.reviewed));assert.ok(original.projects.some(x=>x.name==='AI garden variant'&&x.ai&&!x.rights&&x.price===0&&x.text==='GROW\nSLOW'));
  await ctx.setOffline(true);await p.reload();await saved();await nav('studio');assert.equal(await p.locator('[data-field=name]').inputValue(),'Mobil regresyon');await ctx.setOffline(false);

@@ -1,3 +1,5 @@
+**Android v0.19:** [Mobil API eşleştirme](MOBILE-API.md). Aşağıdaki eski çevrimdışı APK sınırlaması v0.17 ve öncesine aittir. Sunucu sağlayıcı anahtarı kuralları değişmedi.
+
 # Yapay zekâ bağlantısı (v0.16)
 
 Araştırma, Tasarım ve İlan ekranlarından doğrudan göreve uygun AI promptu hazırlayabilirsin. Eski promptu değiştirmeden önce onay alınır. ChatGPT bağlantısı yalnız resmi ana sayfayı açar; prompt otomatik olarak gönderilmez. Yanıtı elle yapıştır veya özel API modunu kullan.
