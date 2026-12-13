@@ -1,3 +1,9 @@
+# v0.20 — 14 Aralık 2026
+
+- v0.19 gerçek mobil Chromium, Node testleri ve Android APK başarılı; #5 main'e birleştirildi. v0.19 doğrulanmış APK bağlantısı güncellendi.
+- v0.18 AI tipografi taslak iş akışı, güncel v0.19 native mobil API ve statik PWA üzerine entegre edildi; v0.18 dalındaki başarısız mobil testte hak onayı yanlış ekranda aranıyordu, düzeltildi.
+- Gerçek mobil tarayıcı testine AI tasarımından PNG ve mockup indirme, PNG imzası ve boyut kontrolleri eklendi. Mevcut hak/AI/ilan kontrolü, orijinal taslak korunması ve offline yedek testleri sürüyor. Yeni CI sonucu ve fiziksel telefon kurulumu henüz doğrulanmadı; canlı API kurulmadı. Sonraki: toplu taslak UX ve güvenli PWA API erişimi.
+
 # v0.19 — Mobil API köprüsü
 
 - Android APK, ayrı bir özel HTTPS API köprüsüne native bağlantı ve Android Keystore ile şifreli, LLM kapsamlı eşleştirme kodu ekler. Gerçek sağlayıcı anahtarları sunucuda kalır. Kullanıcı onayı ve native gönderim onayı zorunlu. WebView dış ağ blokajı korunur; yalnız native HTTPS istemcisi izinli köprüye bağlanır.
