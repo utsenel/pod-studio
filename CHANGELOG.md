@@ -1,3 +1,9 @@
+# v0.16 (web/PWA + Android kaynak) — 13 Aralık 2026
+
+- Son doğrulanmış v0.15 Android derlemesi için süreli doğrudan indirme, güncel adresi kopyalama; eski APK indirme bağlantısı süresi dolduğunda gizlenir. Kalıcı Actions bağlantısı korunur. Fiziksel cihaz kurulumu doğrulanmadı.
+- Araştırma, tasarım ve ilan ekranından doğrudan AI görevine geçiş, mevcut promptu koruma onayı, ChatGPT ana sayfasına açık bağlantı. Android yalnız kullanıcı tıklamasıyla sabit HTTPS ChatGPT adresini dış tarayıcıda açabilir. Otomatik API çağrısı ve ilana yazma yok.
+- Gerçek Chromium mobil görünüm, service worker çevrimdışı yükleme, IndexedDB taslak/geri yükleme, JSON kurtarma, AI gezinme ve yatay taşma regresyon testi CI’a eklendi. Özel sunucu ve gerçek model denenmedi. PWA cache v16 ve APK kaynak v0.16.
+
 # v0.15 (web/PWA + Android kaynak) — 13 Aralık 2026
 
 - Ayarlar → Yapay zekâ: taslak verisinden düzenlenebilir özgün fikir / SEO / araştırma promptu, manuel ChatGPT kopyalama, yanıt alanı. Anahtar ve URL tarayıcıya konmaz; yanıt otomatik uygulanmaz.

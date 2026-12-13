@@ -1,4 +1,6 @@
-# Yapay zekâ bağlantısı (v0.15)
+# Yapay zekâ bağlantısı (v0.16)
+
+Araştırma, Tasarım ve İlan ekranlarından doğrudan göreve uygun AI promptu hazırlayabilirsin. Eski promptu değiştirmeden önce onay alınır. ChatGPT bağlantısı yalnız resmi ana sayfayı açar; prompt otomatik olarak gönderilmez. Yanıtı elle yapıştır veya özel API modunu kullan.
 
 **Ücretsiz PWA / çevrimdışı APK:** Ayarlar → Yapay zekâ → görev seç → taslaktan prompt hazırla veya kendin yaz → Promptu kopyala → ChatGPT uygulamasına yapıştır → yanıtı POD Studio'ya yapıştır. Hiçbir API anahtarı gerekmez. Abonelik oturum çerezi, parola, OAuth tokenı veya Codex oturum bilgisi alınmaz. ChatGPT aboneliği otomatik API kimliği değildir; uygun planların API kredi avantajı varsa resmi OpenAI API hesabında etkinleştirilir.
 

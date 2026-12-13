@@ -1,0 +1,33 @@
+'use strict';
+// Real Chromium mobile viewport; synthetic data only. No external traffic or paid API calls.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),prefix='/pod-studio/';
+const files={'':'index.html','index.html':'index.html','sw.js':'sw.js','manifest.webmanifest':'manifest.webmanifest','icon-192.png':'icon-192.png','icon-512.png':'icon-512.png'};
+const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript','.webmanifest':'application/manifest+json','.png':'image/png'};
+async function main(){
+ const server=http.createServer((req,res)=>{const relative=new URL(req.url,'http://localhost').pathname.slice(prefix.length);if(!req.url.startsWith(prefix)||!Object.hasOwn(files,relative)){res.writeHead(404);return res.end()}const file=files[relative];res.writeHead(200,{'Content-Type':mime[path.extname(file)],'Cache-Control':'no-store'});res.end(fs.readFileSync(path.join(root,file)))});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ let browser;
+ try{
+ browser=await chromium.launch({headless:true});const address='http://127.0.0.1:'+server.address().port+prefix;
+ const ctx=await browser.newContext({viewport:{width:360,height:800},isMobile:true,hasTouch:true,deviceScaleFactor:2,acceptDownloads:true});
+ await ctx.route('**/*',route=>route.request().url().startsWith(address)?route.continue():route.abort());
+ const p=await ctx.newPage();let errors=[];p.on('pageerror',e=>errors.push(e.message));
+ const nav=id=>p.locator('.nav [data-go="'+id+'"]').click();
+ const saved=()=>p.waitForFunction(()=>document.querySelector('#globalSaveStatus').textContent.includes('IndexedDB'));
+ await p.goto(address);await saved();await p.waitForFunction(()=>!!navigator.serviceWorker.controller);assert.equal(await p.locator('#installAddress').inputValue(),address);
+ assert.equal(await p.locator('#verifiedApk').isVisible(),Date.now()<Date.parse('2026-12-20T18:21:09Z'));
+ await p.locator('#newProject').click();await p.locator('[data-field=name]').fill('Mobil regresyon');await p.locator('[data-field=theme]').fill('Original garden theme');await saved();
+ await p.locator('#designLlm').click();assert.equal(await p.locator('#llmTask').inputValue(),'ideas');assert.match(await p.locator('#llmPrompt').inputValue(),/Original garden theme/);assert.ok(await p.locator('#llmApiControls').isHidden());
+ await p.locator('#llmPrompt').fill('Keep this manual prompt');await nav('listing');p.once('dialog',d=>d.dismiss());await p.locator('#seoLlm').click();assert.ok(await p.locator('#listing').isVisible());
+ await nav('connect');assert.equal(await p.locator('#llmPrompt').inputValue(),'Keep this manual prompt');await p.locator('#llmPrompt').fill('');await nav('listing');await p.locator('#seoLlm').click();assert.equal(await p.locator('#llmTask').inputValue(),'seo');
+ for(const id of ['home','research','studio','listing','connect']){await nav(id);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'mobile overflow '+id)}
+ await nav('home');const backupPromise=p.waitForEvent('download');await p.locator('#backup').click();const backup=await backupPromise;const original=JSON.parse(fs.readFileSync(await backup.path(),'utf8'));assert.ok(original.projects.some(x=>x.name==='Mobil regresyon'));
+ await ctx.setOffline(true);await p.reload();await saved();await nav('studio');assert.equal(await p.locator('[data-field=name]').inputValue(),'Mobil regresyon');await ctx.setOffline(false);
+ await nav('home');const replacement={projects:[{...original.projects[0],id:'replacement',name:'Restore regression'}],current:'replacement',keywords:[]};p.once('dialog',d=>d.accept());await p.locator('#restore').setInputFiles({name:'restore.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(replacement))});await p.waitForFunction(()=>document.querySelector('#projects').textContent.includes('Restore regression'));await saved();
+ await p.locator('details').filter({has:p.getByText('Yedek yükleme öncesi kurtarma',{exact:true})}).locator('summary').click();const recoveryPromise=p.waitForEvent('download');await p.locator('#recoveryExport').click();const recovery=await recoveryPromise;const prior=JSON.parse(fs.readFileSync(await recovery.path(),'utf8'));assert.ok(prior.projects.some(x=>x.name==='Mobil regresyon'));
+ assert.deepEqual(errors,[]);await ctx.close();console.log('Mobile Chromium: PWA scope, APK link expiry, draft persistence offline, LLM navigation/consent, layout, backup and real IndexedDB restore passed.');
+ }finally{await browser?.close();await new Promise(r=>server.close(r))}
+}
+main().catch(e=>{console.error(e);process.exitCode=1});
