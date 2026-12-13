@@ -4,6 +4,7 @@ const http=require('node:http');
 const fs=require('node:fs/promises');
 const path=require('node:path');
 const ROOT=path.resolve(__dirname,'..');
+const {createLlm,privateAccess,trustedProxy}=require('./llm.cjs');
 const MAX_BODY=8*1024*1024;
 const ASSETS=new Map([['/',['index.html','text/html; charset=utf-8']],['/index.html',['index.html','text/html; charset=utf-8']],['/sw.js',['sw.js','application/javascript']],['/manifest.webmanifest',['manifest.webmanifest','application/manifest+json']],['/icon-192.png',['icon-192.png','image/png']],['/icon-512.png',['icon-512.png','image/png']]]);
 function route(url){
@@ -35,14 +36,19 @@ async function readBounded(response){
  try{for(;;){const {done,value}=await reader.read();if(done)break;length+=value.length;if(length>MAX_BODY)throw Error('too large');chunks.push(Buffer.from(value))}}finally{await reader.cancel().catch(()=>{});reader.releaseLock()}
  return JSON.parse(Buffer.concat(chunks).toString('utf8'));
 }
-function createServer({token=process.env.PRINTIFY_API_TOKEN,fetchImpl=globalThis.fetch,now=Date.now}={}){
+function createServer({token=process.env.PRINTIFY_API_TOKEN,fetchImpl=globalThis.fetch,now=Date.now,llmEnv=process.env}={}){
+ const proxy=privateAccess(llmEnv),handleLlm=createLlm({env:llmEnv,fetchImpl,now});
  let busy=false,last=-Infinity;
  return http.createServer(async(req,res)=>{
   const send=(status,body,type='application/json; charset=utf-8')=>{res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Cross-Origin-Resource-Policy':'same-origin','X-Frame-Options':'DENY'});res.end(type.startsWith('application/json')?JSON.stringify(body):body)};
   const host=req.headers.host,port=req.socket.localPort;
-  if(![`127.0.0.1:${port}`,`localhost:${port}`].includes(host))return send(403,{error:'Host reddedildi.'});
+  const local=[`127.0.0.1:${port}`,`localhost:${port}`].includes(host),remote=trustedProxy(req,proxy);
+  if(!local&&!remote)return send(403,{error:'Host reddedildi.'});
+  const origin=remote?proxy.origin:`http://${host}`;
+  if(await handleLlm(req,send,origin))return;
   if(req.method!=='GET')return send(405,{error:'Yalnız GET desteklenir.'});
   if(ASSETS.has(req.url)){try{const [file,type]=ASSETS.get(req.url);return send(200,await fs.readFile(path.join(ROOT,file)),type)}catch{return send(500,{error:'Dosya okunamadı.'})}}
+  if(!local)return send(403,{error:'Printify kataloğu yalnız yerel cihazda.'});
   const target=route(req.url);if(!target)return send(404,{error:'Uç nokta yok.'});
   if(req.headers['x-pod-catalog']!=='1'||(req.headers.origin&&req.headers.origin!==`http://${host}`)||(req.headers['sec-fetch-site']&&req.headers['sec-fetch-site']!=='same-origin'))return send(403,{error:'Yalnız aynı kaynaklı uygulama isteği.'});
   if(typeof token!=='string'||!token.trim())return send(503,{error:'Sunucuda Printify anahtarı tanımlı değil.'});

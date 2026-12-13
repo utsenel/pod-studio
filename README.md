@@ -1,4 +1,6 @@
-# POD Studio v0.14 — statik PWA demo
+# POD Studio v0.15 — statik PWA demo
+
+**İsteğe bağlı LLM:** Ayarlar → Yapay zekâ. Manuel ChatGPT modu ücretsiz PWA ve APK'da; OpenAI/OpenRouter/Groq/özel uyumlu API için sunucu tarafı ortam değişkenleri ve isteğe bağlı kimlik doğrulamalı özel HTTPS erişimi. [Kurulum ve güvenlik](docs/LLM.md).
 
 GitHub Pages: ayrı `pod-studio` deposunda Settings > Pages > Deploy from a branch > main > /(root) > Save. ZIP içindeki dosyaları depo köküne yükleyin (ZIP dosyasını değil). `index.html`, manifest, ikonlar ve `sw.js` aynı dizinde olmalıdır. HTTPS adresini Android Chrome'da açıp tarayıcı menüsünden uygulamayı yükleyin. Bu kişisel prototip bir mağaza veya işlem hizmeti değildir; canlı ticari dağıtım için barındırma şartlarını ayrıca değerlendirin.
 
