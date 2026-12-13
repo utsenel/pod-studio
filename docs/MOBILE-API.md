@@ -19,3 +19,6 @@ Node 22 ile backend/server.cjs çalışır. Mevcut sunucu kullanılabilir; yeni 
 Sunucu 127.0.0.1:8787 üzerinde kalır. HTTPS ters proxy yalnız /api/mobile/llm/config ve /api/mobile/llm/generate rotalarına izin verebilir; diğer rotalar varsayılan olarak engellenmelidir veya mevcut ayrı kullanıcı kimlik doğrulamasına tabi olmalıdır. Proxy, istemciden gelen X-POD-Private-Proxy ve X-Forwarded-Proto başlıklarını silip kendi güvenilir değerlerini (proxy sırrı, https) yazmalı; Host özel origin hostu, Authorization ise mobil istekten sunucuya aktarılmalıdır. Sırrı istemciye verme, Authorization başlığını loglama. Dış erişimi mümkünse özel VPN ile sınırla. Sunucu mobil eşleştirme kodunu sabit zamanlı karşılaştırır, tarayıcı kaynaklı istekleri reddeder, yönlendirme takip edilmez. Kod yalnız iki LLM rotası içindir; mağaza ve katalog erişimi vermez. Mevcut 20 istek/saat sınırı ve 1200 token çıktı limiti korunur; kesin bütçe sınırı değildir.
 
 Bu turda sunucu, DNS, proxy, sağlayıcı hesabı veya gerçek API isteği kurulmadı. Android'de cihaz testi gerekli. GitHub Pages statik sürümünde manuel ChatGPT modu devam eder. Sunucu anahtarı hiçbir zaman mobil ayara girilmez.
+
+
+v0.22: Özel web/PWA erişimi ayrıca etkinleştirilebilir: [PRIVATE-PWA.md](PRIVATE-PWA.md). Android eşleştirme rotaları değişmedi.

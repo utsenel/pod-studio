@@ -1,3 +1,5 @@
+**v0.22:** Özel HTTPS web modu ek oturum doğrulaması olmadan kapalıdır. [Mobil PWA kurulum kılavuzu](PRIVATE-PWA.md). Native APK ve yerel sunucu akışı korunur.
+
 **Android v0.19:** [Mobil API eşleştirme](MOBILE-API.md). Aşağıdaki eski çevrimdışı APK sınırlaması v0.17 ve öncesine aittir. Sunucu sağlayıcı anahtarı kuralları değişmedi.
 
 # Yapay zekâ bağlantısı (v0.16)

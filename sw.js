@@ -1,5 +1,5 @@
 const PREFIX='pod-studio-'+new URL(self.registration.scope).pathname+'-';
-const CACHE=PREFIX+'v21';
+const CACHE=PREFIX+'v22';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const allowed=new Set(ASSETS.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));

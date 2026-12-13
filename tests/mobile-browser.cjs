@@ -7,7 +7,7 @@ const files={'':'index.html','index.html':'index.html','sw.js':'sw.js','version.
 const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png'};
 async function main(){
  let simulatedNext=false;
- const server=http.createServer((req,res)=>{const relative=new URL(req.url,'http://localhost').pathname.slice(prefix.length);if(!req.url.startsWith(prefix)||!Object.hasOwn(files,relative)){res.writeHead(404);return res.end()}const file=files[relative];res.writeHead(200,{'Content-Type':mime[path.extname(file)],'Cache-Control':'no-store'});let content=fs.readFileSync(path.join(root,file));if(simulatedNext&&file==='version.json')content=Buffer.from('{"version":"0.22"}');if(simulatedNext&&file==='index.html')content=Buffer.from(content.toString().replaceAll('0.21','0.22'));if(simulatedNext&&file==='sw.js')content=Buffer.from(content.toString().replace("PREFIX+'v21'","PREFIX+'v22'"));res.end(content)});
+ const server=http.createServer((req,res)=>{const relative=new URL(req.url,'http://localhost').pathname.slice(prefix.length);if(!req.url.startsWith(prefix)||!Object.hasOwn(files,relative)){res.writeHead(404);return res.end()}const file=files[relative];res.writeHead(200,{'Content-Type':mime[path.extname(file)],'Cache-Control':'no-store'});let content=fs.readFileSync(path.join(root,file));if(simulatedNext&&file==='version.json')content=Buffer.from('{"version":"0.23"}');if(simulatedNext&&file==='index.html')content=Buffer.from(content.toString().replaceAll('0.22','0.23'));if(simulatedNext&&file==='sw.js')content=Buffer.from(content.toString().replace("PREFIX+'v22'","PREFIX+'v23'"));res.end(content)});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  let browser;
  try{
@@ -18,9 +18,9 @@ async function main(){
  const nav=id=>p.locator('.nav [data-go="'+id+'"]').click();
  const saved=()=>p.waitForFunction(()=>document.querySelector('#globalSaveStatus').textContent.includes('IndexedDB'));
  await p.goto(address);await saved();await p.waitForFunction(()=>!!navigator.serviceWorker.controller);assert.equal(await p.locator('#installAddress').inputValue(),address);
- assert.equal(await p.locator('#verifiedApk').isVisible(),Date.now()<Date.parse('2026-12-20T21:35:59Z'));
+ assert.equal(await p.locator('#verifiedApk').isVisible(),Date.now()<Date.parse('2026-12-20T22:36:58Z'));
  await p.locator('#newProject').click();await p.locator('[data-field=name]').fill('Mobil regresyon');await p.locator('[data-field=theme]').fill('Original garden theme');await saved();
- await p.locator('#designLlm').click();assert.equal(await p.locator('#llmTask').inputValue(),'ideas');assert.match(await p.locator('#llmPrompt').inputValue(),/Original garden theme/);assert.ok(await p.locator('#llmApiControls').isHidden());
+ await p.locator('#designLlm').click();assert.equal(await p.locator('#llmTask').inputValue(),'ideas');assert.match(await p.locator('#llmPrompt').inputValue(),/Original garden theme/);assert.ok(await p.locator('#llmApiControls').isHidden());assert.ok(await p.locator('#llmCheck').isDisabled());assert.ok(await p.locator('#pwaApiGuide').isVisible());
  await p.locator('#llmPrompt').fill('Keep this manual prompt');await nav('listing');p.once('dialog',d=>d.dismiss());await p.locator('#seoLlm').click();assert.ok(await p.locator('#listing').isVisible());
  await nav('connect');assert.equal(await p.locator('#llmPrompt').inputValue(),'Keep this manual prompt');await p.locator('#llmPrompt').fill('');await nav('listing');await p.locator('#seoLlm').click();assert.equal(await p.locator('#llmTask').inputValue(),'seo');
 
@@ -52,11 +52,11 @@ assert.equal(Number(await p.locator('[data-field=price]').inputValue()),0);
  // Version check remains accessible and never reloads on its own.
  await nav('home');await p.locator('#checkUpdate').click();await p.waitForFunction(()=>document.querySelector('#updateStatus').textContent.includes('Yayımdaki güncel sürüm'));assert.ok(await p.locator('#applyUpdate').isHidden());
  await ctx.setOffline(true);await p.locator('#checkUpdate').click();await p.waitForFunction(()=>document.querySelector('#updateStatus').textContent.includes('Yayın doğrulanamadı'));assert.ok(await p.locator('#applyUpdate').isHidden());await ctx.setOffline(false);
- simulatedNext=true;await p.locator('#checkUpdate').click();await p.waitForFunction(()=>document.querySelector('#updateStatus').textContent.includes('v0.22 yayınlandı'));assert.ok(await p.locator('#applyUpdate').isVisible());
- p.once('dialog',d=>d.dismiss());await p.locator('#applyUpdate').click();assert.ok(await p.locator('#updateStatus').textContent().then(x=>x.startsWith('Sürüm v0.21')));
+ simulatedNext=true;await p.locator('#checkUpdate').click();await p.waitForFunction(()=>document.querySelector('#updateStatus').textContent.includes('v0.23 yayınlandı'));assert.ok(await p.locator('#applyUpdate').isVisible());
+ p.once('dialog',d=>d.dismiss());await p.locator('#applyUpdate').click();assert.ok(await p.locator('#updateStatus').textContent().then(x=>x.startsWith('Sürüm v0.22')));
  // A failed save must block an explicit reload.
  await p.evaluate(()=>{setUnsaved(true)});await p.locator('#applyUpdate').click();await p.waitForFunction(()=>document.querySelector('#updateStatus').textContent.includes('Kayıt doğrulanamadı'));await p.evaluate(()=>{setUnsaved(false)});
- p.once('dialog',d=>d.accept());await Promise.all([p.waitForNavigation(),p.locator('#applyUpdate').click()]);await saved();assert.match(await p.locator('#updateStatus').textContent(),/Sürüm v0.22/);await nav('studio');assert.equal(await p.locator('[data-field=name]').inputValue(),'Restore regression');
+ p.once('dialog',d=>d.accept());await Promise.all([p.waitForNavigation(),p.locator('#applyUpdate').click()]);await saved();assert.match(await p.locator('#updateStatus').textContent(),/Sürüm v0.23/);await nav('studio');assert.equal(await p.locator('[data-field=name]').inputValue(),'Restore regression');
  assert.deepEqual(errors,[]);await ctx.close();console.log('Mobile Chromium: PWA scope, APK link expiry, draft persistence offline, LLM navigation/consent, layout, backup and real IndexedDB restore passed.');
  }finally{await browser?.close();await new Promise(r=>server.close(r))}
 }

@@ -58,3 +58,7 @@ AI tipografi fikirleri: 1–5 fikir önizle, ayrı yerel taslak oluştur. PNG ve
 
 ### PWA güncellemesi
 Ana panel → Uygulama sürümü → Güncellemeyi kontrol et. Yeni yayın varsa yeniden açma onayı alınır. Taslakları korumak için tarayıcı verisini silme. AI promptu/yanıtı kaydedilmez; önce kopyala. Sürüm yayımlarken version.json, HTML APP_VERSION, SW cache ve Android sürümünü birlikte artır; CI bunu doğrular.
+
+
+### v0.22 — Telefonda özel PWA API
+Ücretsiz Pages manuel modda kalır; kendi kimlik doğrulamalı HTTPS adresinden PWA ve model API'si kullanılabilir. Kurulum ve varsayılan kapalı güvenlik katmanı: [PRIVATE-PWA.md](docs/PRIVATE-PWA.md).

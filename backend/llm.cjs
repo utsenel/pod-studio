@@ -17,6 +17,12 @@ function trustedProxy(req,config){
  const a=Buffer.from(provided),b=Buffer.from(config.secret);
  return a.length===b.length&&timingSafeEqual(a,b);
 }
+// Separate proof of proxy-side user authentication; off unless explicitly configured.
+function trustedWebSession(req,env){
+ const expected=env.POD_WEB_SESSION_SECRET,provided=req.headers['x-pod-web-session'];
+ if(typeof expected!=='string'||!/^[a-f0-9]{64}$/.test(expected)||expected===env.POD_PROXY_SECRET||expected===env.POD_MOBILE_TOKEN||typeof provided!=='string'||!/^[a-f0-9]{64}$/.test(provided))return false;
+ return timingSafeEqual(Buffer.from(provided),Buffer.from(expected));
+}
 function upstream(raw){
  try{const u=new URL(raw);const local=['localhost','127.0.0.1','[::1]'].includes(u.hostname);
  if(!(u.protocol==='https:'||u.protocol==='http:'&&local)||u.username||u.password||u.search||u.hash)return null;
@@ -100,4 +106,4 @@ function createLlm({env=process.env,fetchImpl=globalThis.fetch,now=Date.now}={})
   return true;
  };
 }
-module.exports={createLlm,privateAccess,trustedProxy,configuredProviders,upstream,mobileAuthorized};
+module.exports={createLlm,privateAccess,trustedProxy,configuredProviders,upstream,mobileAuthorized,trustedWebSession};

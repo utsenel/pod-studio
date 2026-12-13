@@ -1,3 +1,9 @@
+# v0.22 — 14 Aralık 2026
+
+- v0.21 CI başarılı, PR #6 main'e birleştirildi; doğrulanmış v0.21 APK bağlantısı güncellendi.
+- Özel HTTPS PWA için ayrı, varsayılan kapalı proxy oturum doğrulaması. Web rotaları ikinci sunucu tarafı sır olmadan kapalı; native eşleştirme ve yerel loopback ayrı kalır. Pages manuel modu, taslak aktarım kılavuzu ve API yönlendirme reddi eklendi.
+- Yeni HTTP sahte upstream testleri ve mobil statik mod kontrolleri. Eski özel web kurulumları yeni proxy kuralı gerektirir. Canlı Pages bu ortamdan erişilemedi; gerçek proxy/sağlayıcı ve telefon kurulumu henüz doğrulanmadı. Sonraki: toplu taslak UX.
+
 # v0.21 — 14 Aralık 2026
 
 - v0.20 PR #4 gerçek mobil Chromium (PNG/mockup dahil), Node ve APK derlemesi başarılı; main'e birleştirildi. Son doğrulanmış v0.20 APK bağlantısı güncellendi.
