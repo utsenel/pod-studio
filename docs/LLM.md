@@ -29,3 +29,7 @@ Test: node --test tests/llm.cjs (sahte upstream; ücretli istek yok).
 ## v0.17 — Yerel ilan aktarımı
 
 SEO görevini seç, JSON yanıtını üret veya ChatGPT'den yapıştır. İlan önizlemesi hazırla; seçili taslağı ve yeni üç alanı kontrol et. Onay kutusundan sonra yalnız başlık, açıklama, etiketler değişir; ilan inceleme onayı sıfırlanır. Eski metnin üzerine yazılır; önceden JSON yedeği al. Taslak/yanıt değişirse önizleme geçersiz olur. Biçim kontrolü Etsy'nin onayı değildir. Gerçek ilan yayımlanmaz. Test: node --test tests/llm-listing.cjs.
+
+## v0.18 — AI fikrinden yeni tipografi tasarımı
+
+Tasarım ekranından AI görevine geç, promptu kullan ve JSON yanıtını yapıştır. 1–5 fikirden birini seç; metin, stil ve renk önizlemesini incele. Onaydan sonra kaynak taslağa dokunmadan yeni taslak açılır; fiyat ve üretim/kargo sıfır, ilan alanları boş, AI işareti açık ve hak/inceleme onayları kapalıdır. Görsel üretim değildir; PNG mevcut tipografi editöründen alınır. Değişen yanıt veya kaynak için yeniden önizleme gerekir. Test: node --test tests/llm-design.cjs.

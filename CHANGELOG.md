@@ -1,3 +1,9 @@
+# v0.18 — 13 Aralık 2026
+
+- v0.17 mobil Chromium, Node kontrolleri ve APK derlemesi başarılı; #3 main'e birleştirildi. Son doğrulanmış APK bağlantısı v0.17 olarak güncellendi.
+- AI tasarım görevi 1–5 yapılandırılmış tipografi fikri, seçim ve renk/metin önizlemesi, açık onay ile ayrı taslak oluşturur. Kaynak değişmez; AI beyanı açık, hak ve inceleme onayları kapalı, fiyat/üretim/kargo sıfır, ilan alanları boş. Geçersiz/tekrarlı fikir ve değişen kaynak/yanıt reddedilir. Görsel API veya canlı yayın yok.
+- Her iki kaynakta 22 toplam yerel parser kontrolü, sözdizimi ve kaynak üretimi doğrulandı. Yeni Node ve gerçek mobil testleri CI'a eklendi; v0.18 CI/APK sonucu henüz doğrulanmadı. PWA cache v18; Android kaynak v0.18. Sonraki: gerçek PNG ve mockup indirme regresyonu, toplu taslak iş akışı.
+
 # v0.17 — 13 Aralık 2026
 
 - v0.16 gerçek mobil Chromium/IndexedDB ve Android APK CI başarılı; ana dala birleştirildi. v0.16 doğrulanmış APK bağlantısı ve son kullanma tarihi güncellendi.

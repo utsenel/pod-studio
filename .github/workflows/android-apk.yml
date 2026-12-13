@@ -9,6 +9,7 @@ on:
       - 'tests/restore-recovery.cjs'
       - 'tests/llm.cjs'
       - 'tests/llm-listing.cjs'
+      - 'tests/llm-design.cjs'
       - 'tests/mobile-browser.cjs'
       - 'sw.js'
       - 'manifest.webmanifest'
@@ -30,7 +31,7 @@ jobs:
           node scripts/sync-android.cjs --check
           node tests/restore-recovery.cjs
           node tests/restore-recovery.cjs --android
-          node --test tests/llm.cjs tests/llm-listing.cjs
+          node --test tests/llm.cjs tests/llm-listing.cjs tests/llm-design.cjs
       - name: Real mobile Chromium regression
         run: |
           npm install --no-save --package-lock=false playwright@1.57.0
