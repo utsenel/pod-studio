@@ -1,3 +1,10 @@
+# v0.14 (web/PWA + Android kaynak) — 13 Aralık 2026
+
+- Android HTML artık ana web kaynağından `node scripts/sync-android.cjs` ile üretilir; yerel dosya kaydetme köprüsü korunur, PWA kurulum ekranı ve service worker Android içinde devre dışı kalır. APK kaynak sürümü 0.14; veritabanı adı, şeması ve uygulama kimliği değişmedi. v0.13 kurtarma kopyası ve zaman damgalı JSON yedekleri Android'e taşındı.
+- Android Actions derlemesi kaynak eşitliği ile web ve Android kurtarma testlerini kontrol eder; web HTML değişiklikleri de derlemeyi tetikler. PWA önbelleği v14. Canlı API veya ücretli hizmet açılmadı.
+- Doğrulama: 14 üretim/sözdizimi kontrolü; her iki HTML üzerinde 15 recovery checks passed / 15 recovery checks passed. Sahte IndexedDB kullanıldı; gerçek cihaz, Pages ve yeni APK derleme sonucu henüz doğrulanmadı. Debug imzası farklı olabileceğinden güncelleme öncesi JSON yedeği alın.
+- Sonraki: gerçek tarayıcıda kayıt ve geri yükleme regresyonu, eski testlerin geri kazanılması, APK derleme sonucunun doğrulanması.
+
 # v0.13 (web/PWA) — 13 Aralık 2026
 
 - Yedek yükleme öncesinde mevcut çalışma (kaydedilmemiş değişiklikler dahil) tek yerel kurtarma kopyası olarak saklanır. Yeni çalışma ve kurtarma kopyası aynı IndexedDB işlemi içinde yazılır; kota/yazma hatasında ikisi de geri alınır. Normal otomatik kayıt kurtarma kopyasını değiştirmez. Eski sekme sürümü kontrolü korunur.

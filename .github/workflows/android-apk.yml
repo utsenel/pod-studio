@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - 'android/**'
+      - 'index.html'
+      - 'scripts/sync-android.cjs'
+      - 'tests/restore-recovery.cjs'
       - '.github/workflows/android-apk.yml'
 permissions:
   contents: read
@@ -13,6 +16,14 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify web/Android source and recovery
+        run: |
+          node scripts/sync-android.cjs --check
+          node tests/restore-recovery.cjs
+          node tests/restore-recovery.cjs --android
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs');
 const path=require('node:path');
-const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const html=fs.readFileSync(path.join(__dirname,'..',process.argv.includes('--android')?'android/app/src/main/assets/index.html':'index.html'),'utf8');
 const js=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 new Function(js);
 const extract=(a,b)=>js.slice(js.indexOf(a),js.indexOf(b,js.indexOf(a)));

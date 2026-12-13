@@ -9,3 +9,6 @@
 GitHub Pages için kök dizindeki mevcut PWA aynı kalmıştır. Pages üzerinden HTTPS yayınlandığında Chrome menüsünden uygulama kurulabilir. Android kabuğu statik çevrimdışı işlevlerle sınırlıdır; canlı Printify/Etsy bağlantısı yoktur. APK için ağ izni eklenmemiştir; Etsy ve Printify bağlantıları harici tarayıcıda açılır. API anahtarı saklanmaz. Tasarım ve yedek dışa aktarımı Android'in sistem dosya kaydetme penceresini kullanmak üzere hazırlanmıştır.
 
 GitHub'ın ücretli servisleri veya ücretli mağaza işlemleri açılmamıştır. Public repoda standart GitHub-hosted runner ücretsizdir; özel depo kotaları ve kullanım koşulları geçerlidir.
+
+## v0.14 kaynak güncellemesi
+Android/web kaynakları eşitlendi; yeni APK sonucu henüz doğrulanmadı. v0.10 APK bağlantısı eski test sürümüdür. v0.14 için güncel başarılı derlemeyi ve sürümü kontrol et. Yükseltmeden önce JSON yedeği al; CI debug imzası farklıysa mevcut APK'nın üzerine kurulamayabilir. Verileri silmeden önce yedeğin geçerli olduğunu doğrula.

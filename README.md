@@ -1,4 +1,4 @@
-# POD Studio v0.10 — statik PWA demo
+# POD Studio v0.14 — statik PWA demo
 
 GitHub Pages: ayrı `pod-studio` deposunda Settings > Pages > Deploy from a branch > main > /(root) > Save. ZIP içindeki dosyaları depo köküne yükleyin (ZIP dosyasını değil). `index.html`, manifest, ikonlar ve `sw.js` aynı dizinde olmalıdır. HTTPS adresini Android Chrome'da açıp tarayıcı menüsünden uygulamayı yükleyin. Bu kişisel prototip bir mağaza veya işlem hizmeti değildir; canlı ticari dağıtım için barındırma şartlarını ayrıca değerlendirin.
 
@@ -40,3 +40,7 @@ API dokümantasyonu: https://developers.printify.com/ (13 Aralık 2026 kontrolü
 Bağlantı > ürün > sağlayıcı > varyant > baskı alanı seç. Hedef taslağın adını ve ürün tipini kontrol et, **Seçili ölçüyü taslağa uygula** düğmesine bas ve onayla. Tasarım ekranında çıktı ölçüsü ve kaynak özeti görünür. Katalog kaydı yalnız seçilen ürün/sağlayıcı/varyant kimlikleri ve adları, baskı konumu/yöntemi ve okuma zamanı ile sınırlıdır. Bu anlık kopya genel yedekte kalır; ilan JSON'una girmez. Yeni kaynak seçimi ilan ve üretim ortağı onayını sıfırlar, fiyatları ve tasarım hakları onayını değiştirmez. Manuel ölçü veya varsayılan seçimi kaynak kaydını kaldırır. Ürün tipi değişince kaynak ve özel ölçü kaldırılır. Dijital taslaklar ve desteklenen piksel sınırları dışındaki ölçüler için aktarım kapalıdır. Ürün tipi eşleşmesi, maliyet, gerçek baskı alanı ve DPI kullanıcı tarafından doğrulanmalıdır. Gerçek katalog verisi ve fiyatlar doğrulanmadı. Kargo entegrasyonu, uzak mobil bağlantı ve yayın henüz yok.
 
 Test: `node tests/catalog-output.cjs`, `python tests/mobile-catalog.py`. Statik Pages modunda API kapalıdır; eski taslaklar ve önceki işlevler korunur.
+
+## v0.14 — Android kaynak eşitleme
+
+Ana kaynak `index.html`. Değişiklikten sonra `node scripts/sync-android.cjs` çalıştır; `node scripts/sync-android.cjs --check` ile eşitliği doğrula. `node tests/restore-recovery.cjs` ve `node tests/restore-recovery.cjs --android` iki platformun kurtarma kodunu sahte IndexedDB ile test eder. Android kaynak sürümü 0.14; yeni APK'nın derleme sonucu ayrıca doğrulanmalı. Eski README'deki tam regresyon komutlarının bir kısmı henüz depoya aktarılmamıştır.
