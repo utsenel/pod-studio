@@ -61,7 +61,7 @@ public final class MainActivity extends Activity {
             }
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 Uri u=r.getUrl(); if(local(u))return false;
-                if(r.isForMainFrame() && r.hasGesture() && "https".equals(u.getScheme()) && Set.of("www.etsy.com","printify.com").contains(u.getHost())) {
+                if(r.isForMainFrame() && r.hasGesture() && "https".equals(u.getScheme()) && (Set.of("www.etsy.com","printify.com").contains(u.getHost()) || ("chatgpt.com".equals(u.getHost()) && u.getPort()==-1 && "/".equals(u.getPath()) && u.getQuery()==null && u.getFragment()==null && u.getUserInfo()==null))) {
                     try {startActivity(new Intent(Intent.ACTION_VIEW,u));}catch(Exception e){notifyUser("Tarayıcı açılamadı.");}
                 }
                 return true;

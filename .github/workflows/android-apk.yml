@@ -8,6 +8,9 @@ on:
       - 'scripts/sync-android.cjs'
       - 'tests/restore-recovery.cjs'
       - 'tests/llm.cjs'
+      - 'tests/mobile-browser.cjs'
+      - 'sw.js'
+      - 'manifest.webmanifest'
       - 'backend/**'
       - '.github/workflows/android-apk.yml'
 permissions:
@@ -27,6 +30,11 @@ jobs:
           node tests/restore-recovery.cjs
           node tests/restore-recovery.cjs --android
           node --test tests/llm.cjs
+      - name: Real mobile Chromium regression
+        run: |
+          npm install --no-save --package-lock=false playwright@1.57.0
+          npx playwright install chromium
+          node tests/mobile-browser.cjs
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

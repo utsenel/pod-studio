@@ -1,4 +1,6 @@
-# POD Studio v0.15 — statik PWA demo
+# POD Studio v0.16 — statik PWA demo
+
+**Android:** v0.15 APK [doğrulanmış derleme](https://github.com/utsenel/pod-studio/actions/runs/49146181714/artifacts/16689896618) (20 Aralık 2026 21:21 TSİ’ye kadar, GitHub girişi gerekebilir). Sonraki sürümler için Actions → Android APK → başarılı main derlemesi. Debug APK; JSON yedeği al. Fiziksel kurulum teyit edilmedi.
 
 **İsteğe bağlı LLM:** Ayarlar → Yapay zekâ. Manuel ChatGPT modu ücretsiz PWA ve APK'da; OpenAI/OpenRouter/Groq/özel uyumlu API için sunucu tarafı ortam değişkenleri ve isteğe bağlı kimlik doğrulamalı özel HTTPS erişimi. [Kurulum ve güvenlik](docs/LLM.md).
 
