@@ -1,3 +1,11 @@
+# v0.11 (web/PWA) — 13 Aralık 2026
+
+- Ana ekrana sürekli erişilebilir telefon kurulum kartı, tarayıcı gerçek kurulum olayı sunduğunda iki yükleme düğmesi, Android/iOS alternatif adımları, seçilebilir uygulama adresi ve çevrimdışı altyapı tanısı eklendi. Yükleme onayı gerçek kurulumla karıştırılmıyor. Taslakların silinmesini gerektirmiyor.
+- PWA önbelleği v11; taslak depolama şeması ve işlevleri değiştirilmedi. Android yerel HTML sürümü v0.10 olarak korunuyor.
+- Android APK ilk Actions çalışması 49120029794, SDK adımında `sdkmanager: command not found` ile durdu. SDK kurulum eylemi eklendi. Yeni derleme sonucu ayrıca doğrulanmalı; APK varmış gibi sunulmaz.
+- Doğrulama: tam inline JS ve SW sözdizimi başarılı; sahte tarayıcı olaylarıyla 11 kontrol geçti (kurulum seçeneği yok, olay geldi, iptal, çift tetikleme, kabul, kuruldu, standalone, HTTPS, zaman aşımı, SW hazır ve benzersiz ID). Gerçek Android/Pages erişimi ve önceki tam regresyon paketi bu turda doğrulanmadı.
+- Sonraki: APK derlemesini ve canlı PWA kurulumunu doğrula, önceki testleri depoya taşı. Ardından güvenilir taslak yönetimi ve kargo maliyeti geliştirmesi.
+
 # v0.10 — 13 Aralık 2026
 
 Temel: v0.9 ZIP ve değişiklik kaydı incelendi. GitHub API `utsenel/pod-studio` yine 404 döndürdü; başka depoya yazılmadı.
