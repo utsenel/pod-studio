@@ -1,11 +1,10 @@
-# POD Studio v0.10 – Android hazırlığı
+# POD Studio – Android kurulum
 
-Bu paket v0.10 web uygulamasını değiştirmeden Android'e özel bir WebView kabuğu ve GitHub Actions APK derleme tarifi ekler. **APK değildir; Android SDK bulunmayan hazırlık ortamında derlenememiştir.** Android cihaz testi yapılmamıştır.
+## Hazır test APK'sı (v0.10)
+13 Aralık 2026: [Android derlemesi](https://github.com/utsenel/pod-studio/actions/run/49122635647) başarılı; APK arşivi [POD-Studio-Android](https://github.com/utsenel/pod-studio/actions/runs/49122635647/artifacts/16678969122) 20 Aralık 2026 14:39 UTC'ye kadar saklanır. GitHub oturumu gerekebilir. ZIP'i çıkar ve app-debug.apk dosyasını aç. Yalnız kendi güvenilir derlemene kurulum izni ver. Bu debug APK'sıdır; fiziksel cihaz kurulumu ve işlev testi henüz yapılmadı.
 
-## APK oluşturma
-1. Yalnız `utsenel/pod-studio` deposuna bu ZIP'in içeriğini (gizli `.github` dizini dahil) yükle. Mevcut dosyalar varsa karşılaştırıp koru.
-2. GitHub Actions > Android APK > Run workflow; derleme başarılı olursa Artifacts > POD-Studio-Android ZIP'ini indir ve aç.
-3. `app-debug.apk` dosyasına dokun. Android uyarısını okuyup yalnız güvenilir kendi derlemene kurulum izni ver. Debug imzası deneme içindir; üretim/Play Store için ayrı kalıcı imza gerekir. CI ortamında yeniden oluşturulan debug anahtarı ileride APK güncellemesine engel olabilir. Güncelleme öncesi JSON yedeği al.
+## Güncel APK derlemeleri
+[Android APK workflow](https://github.com/utsenel/pod-studio/actions/workflows/android-apk.yml) → başarılı çalıştırma → Artifacts. Yeni derleme gerektiğinde Run workflow. Web PWA ve Android sürümleri farklı olabilir. Debug imzası CI çalıştırmaları arasında değişebilir; üretim/Play Store için ayrı kalıcı imza gerekir. Güncelleme öncesi JSON yedeği al. PWA ve APK'nın taslak depoları ayrıdır; yedek dışa aktarımı ve içe aktarımı gerekir.
 
 GitHub Pages için kök dizindeki mevcut PWA aynı kalmıştır. Pages üzerinden HTTPS yayınlandığında Chrome menüsünden uygulama kurulabilir. Android kabuğu statik çevrimdışı işlevlerle sınırlıdır; canlı Printify/Etsy bağlantısı yoktur. APK için ağ izni eklenmemiştir; Etsy ve Printify bağlantıları harici tarayıcıda açılır. API anahtarı saklanmaz. Tasarım ve yedek dışa aktarımı Android'in sistem dosya kaydetme penceresini kullanmak üzere hazırlanmıştır.
 
