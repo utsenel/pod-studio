@@ -25,3 +25,7 @@ Araştırma, Tasarım ve İlan ekranlarından doğrudan göreve uygun AI promptu
 Her çağrıda yalnız düzenlediğin prompt gönderilir. Sağlayıcı kendi veri politikası ve ücret/kotasına tabidir. Süreç başına aynı anda bir, en az 3 saniye aralıklı, saatte en fazla 20 çağrı ve 1200 çıktı tokenı sınırı vardır; yeniden başlatmayla sıfırlanır, kesin parasal bütçe değildir. Sağlayıcının harcama sınırlarını ayrıca ayarla. Canlı model ve özel proxy kurulumu doğrulanmamıştır. Görsel API, otomatik ilan uygulama ve gerçek mağaza yayını kapsam dışıdır.
 
 Test: node --test tests/llm.cjs (sahte upstream; ücretli istek yok).
+
+## v0.17 — Yerel ilan aktarımı
+
+SEO görevini seç, JSON yanıtını üret veya ChatGPT'den yapıştır. İlan önizlemesi hazırla; seçili taslağı ve yeni üç alanı kontrol et. Onay kutusundan sonra yalnız başlık, açıklama, etiketler değişir; ilan inceleme onayı sıfırlanır. Eski metnin üzerine yazılır; önceden JSON yedeği al. Taslak/yanıt değişirse önizleme geçersiz olur. Biçim kontrolü Etsy'nin onayı değildir. Gerçek ilan yayımlanmaz. Test: node --test tests/llm-listing.cjs.

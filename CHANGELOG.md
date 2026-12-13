@@ -1,3 +1,9 @@
+# v0.17 — 13 Aralık 2026
+
+- v0.16 gerçek mobil Chromium/IndexedDB ve Android APK CI başarılı; ana dala birleştirildi. v0.16 doğrulanmış APK bağlantısı ve son kullanma tarihi güncellendi.
+- SEO promptu üç alanlı JSON ister; elle yapıştırılan veya API yanıtından yerel ilan önizlemesi, biçim kontrolü, açık onay ve hedef taslak/yanıt değişikliği koruması. Başlık, açıklama, etiketler dışında alan değişmez (ilan inceleme onayı sıfırlanır). Eski ilan metni üzerine yazılır; önce yedek alın. Gerçek yayın yok.
+- Yerel 12 parser kontrolü ve iki HTML sözdizimi geçti; CI'a parser ve gerçek mobil aktarım testi eklendi. Yeni APK, canlı API, Pages ve fiziksel cihaz henüz doğrulanmadı. PWA cache v17; Android kaynak v0.17.
+
 # v0.16 (web/PWA + Android kaynak) — 13 Aralık 2026
 
 - Son doğrulanmış v0.15 Android derlemesi için süreli doğrudan indirme, güncel adresi kopyalama; eski APK indirme bağlantısı süresi dolduğunda gizlenir. Kalıcı Actions bağlantısı korunur. Fiziksel cihaz kurulumu doğrulanmadı.

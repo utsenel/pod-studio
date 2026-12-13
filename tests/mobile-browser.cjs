@@ -17,13 +17,22 @@ async function main(){
  const nav=id=>p.locator('.nav [data-go="'+id+'"]').click();
  const saved=()=>p.waitForFunction(()=>document.querySelector('#globalSaveStatus').textContent.includes('IndexedDB'));
  await p.goto(address);await saved();await p.waitForFunction(()=>!!navigator.serviceWorker.controller);assert.equal(await p.locator('#installAddress').inputValue(),address);
- assert.equal(await p.locator('#verifiedApk').isVisible(),Date.now()<Date.parse('2026-12-20T18:21:09Z'));
+ assert.equal(await p.locator('#verifiedApk').isVisible(),Date.now()<Date.parse('2026-12-20T18:41:00Z'));
  await p.locator('#newProject').click();await p.locator('[data-field=name]').fill('Mobil regresyon');await p.locator('[data-field=theme]').fill('Original garden theme');await saved();
  await p.locator('#designLlm').click();assert.equal(await p.locator('#llmTask').inputValue(),'ideas');assert.match(await p.locator('#llmPrompt').inputValue(),/Original garden theme/);assert.ok(await p.locator('#llmApiControls').isHidden());
  await p.locator('#llmPrompt').fill('Keep this manual prompt');await nav('listing');p.once('dialog',d=>d.dismiss());await p.locator('#seoLlm').click();assert.ok(await p.locator('#listing').isVisible());
  await nav('connect');assert.equal(await p.locator('#llmPrompt').inputValue(),'Keep this manual prompt');await p.locator('#llmPrompt').fill('');await nav('listing');await p.locator('#seoLlm').click();assert.equal(await p.locator('#llmTask').inputValue(),'seo');
+
+ assert.match(await p.locator('#llmPrompt').inputValue(),/JSON object/);
+ await p.locator('#llmAnswer').fill('invalid');await p.locator('#llmPreviewListing').click();assert.ok(await p.locator('#llmListingPreview').isHidden());
+ const aiListing={title:'Garden AI draft',description:'Original garden design, review details.',tags:['garden','gift']};
+ await p.locator('#llmAnswer').fill(JSON.stringify(aiListing));await p.locator('#llmPreviewListing').click();assert.ok(await p.locator('#llmApplyListing').isDisabled());assert.equal(await p.locator('#llmListingTitle').inputValue(),aiListing.title);
+ await p.locator('#llmListingConfirm').check();await p.locator('#llmAnswer').fill(JSON.stringify({...aiListing,title:'Changed'}));assert.ok(await p.locator('#llmListingPreview').isHidden());
+ await nav('listing');await p.locator('[data-field=reviewed]').check();await saved();await nav('connect');
+ await p.locator('#llmAnswer').fill(JSON.stringify(aiListing));await p.locator('#llmPreviewListing').click();await p.locator('#llmListingConfirm').check();await p.locator('#llmApplyListing').click();await saved();
+ assert.ok(await p.locator('#listing').isVisible());assert.equal(await p.locator('[data-field=title]').inputValue(),aiListing.title);assert.equal(await p.locator('[data-field=tags]').inputValue(),'garden, gift');assert.ok(!(await p.locator('[data-field=reviewed]').isChecked()));
  for(const id of ['home','research','studio','listing','connect']){await nav(id);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'mobile overflow '+id)}
- await nav('home');const backupPromise=p.waitForEvent('download');await p.locator('#backup').click();const backup=await backupPromise;const original=JSON.parse(fs.readFileSync(await backup.path(),'utf8'));assert.ok(original.projects.some(x=>x.name==='Mobil regresyon'));
+ await nav('home');const backupPromise=p.waitForEvent('download');await p.locator('#backup').click();const backup=await backupPromise;const original=JSON.parse(fs.readFileSync(await backup.path(),'utf8'));assert.ok(original.projects.some(x=>x.name==='Mobil regresyon'&&x.title==='Garden AI draft'&&!x.reviewed));
  await ctx.setOffline(true);await p.reload();await saved();await nav('studio');assert.equal(await p.locator('[data-field=name]').inputValue(),'Mobil regresyon');await ctx.setOffline(false);
  await nav('home');const replacement={projects:[{...original.projects[0],id:'replacement',name:'Restore regression'}],current:'replacement',keywords:[]};p.once('dialog',d=>d.accept());await p.locator('#restore').setInputFiles({name:'restore.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(replacement))});await p.waitForFunction(()=>document.querySelector('#projects').textContent.includes('Restore regression'));await saved();
  await p.locator('details').filter({has:p.getByText('Yedek yükleme öncesi kurtarma',{exact:true})}).locator('summary').click();const recoveryPromise=p.waitForEvent('download');await p.locator('#recoveryExport').click();const recovery=await recoveryPromise;const prior=JSON.parse(fs.readFileSync(await recovery.path(),'utf8'));assert.ok(prior.projects.some(x=>x.name==='Mobil regresyon'));
