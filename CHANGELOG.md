@@ -1,3 +1,9 @@
+# v0.21 — 14 Aralık 2026
+
+- v0.20 PR #4 gerçek mobil Chromium (PNG/mockup dahil), Node ve APK derlemesi başarılı; main'e birleştirildi. Son doğrulanmış v0.20 APK bağlantısı güncellendi.
+- Kurulu PWA dahil ana panelde yayın sürümünü çevrimiçi kontrol etme ve açık onayla yeniden açma. Başarısız/çevrimdışı kontrol güncel sürüm iddiasında bulunmaz. Kayıt hatası veya devam eden işlem güncellemeyi durdurur; kaydedilmemiş AI metinleri için uyarı; veriler ve önbellek zorla silinmez. PWA kurulumunda HTTP önbelleğinden eski dosya alma riski azaltıldı.
+- Yeni sürüm tutarlılığı testi ve gerçek mobil tarayıcıda simüle edilen yayın yükseltme, çevrimdışı kontrol, iptal, kaydedilmemiş değişiklik engeli ve taslak korunması senaryoları. CI ve fiziksel cihaz sonucu henüz doğrulanmadı; canlı Pages adresine bu ortamdan erişilemedi. Sonraki: özel HTTPS PWA API köprüsünün kurulum/doğrulama kılavuzu ve toplu taslak UX.
+
 # v0.20 — 14 Aralık 2026
 
 - v0.19 gerçek mobil Chromium, Node testleri ve Android APK başarılı; #5 main'e birleştirildi. v0.19 doğrulanmış APK bağlantısı güncellendi.

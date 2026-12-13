@@ -6,7 +6,7 @@ const path=require('node:path');
 const ROOT=path.resolve(__dirname,'..');
 const {createLlm,privateAccess,trustedProxy}=require('./llm.cjs');
 const MAX_BODY=8*1024*1024;
-const ASSETS=new Map([['/',['index.html','text/html; charset=utf-8']],['/index.html',['index.html','text/html; charset=utf-8']],['/sw.js',['sw.js','application/javascript']],['/manifest.webmanifest',['manifest.webmanifest','application/manifest+json']],['/icon-192.png',['icon-192.png','image/png']],['/icon-512.png',['icon-512.png','image/png']]]);
+const ASSETS=new Map([['/',['index.html','text/html; charset=utf-8']],['/index.html',['index.html','text/html; charset=utf-8']],['/sw.js',['sw.js','application/javascript']],['/version.json',['version.json','application/json; charset=utf-8']],['/manifest.webmanifest',['manifest.webmanifest','application/manifest+json']],['/icon-192.png',['icon-192.png','image/png']],['/icon-512.png',['icon-512.png','image/png']]]);
 function route(url){
  if(url==='/api/catalog/blueprints')return {kind:'blueprints',path:'/v1/catalog/blueprints.json'};
  let m=/^\/api\/catalog\/blueprints\/([1-9]\d{0,9})\/providers$/.exec(url);

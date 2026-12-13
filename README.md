@@ -1,4 +1,4 @@
-# POD Studio v0.20 — mobil API köprüsü
+# POD Studio v0.21
 
 **Android:** v0.16 APK [doğrulanmış derleme](https://github.com/utsenel/pod-studio/actions/runs/49148232358/artifacts/16690277233) (20 Aralık 2026 21:41 TSİ’ye kadar, GitHub girişi gerekebilir). Sonraki sürümler için Actions → Android APK → başarılı main derlemesi. Debug APK; JSON yedeği al. Fiziksel kurulum teyit edilmedi.
 
@@ -54,3 +54,7 @@ Android mobil API: [Güvenli eşleştirme kılavuzu](docs/MOBILE-API.md).
 
 
 AI tipografi fikirleri: 1–5 fikir önizle, ayrı yerel taslak oluştur. PNG ve mockup editörden indirilir; orijinal taslak korunur.
+
+
+### PWA güncellemesi
+Ana panel → Uygulama sürümü → Güncellemeyi kontrol et. Yeni yayın varsa yeniden açma onayı alınır. Taslakları korumak için tarayıcı verisini silme. AI promptu/yanıtı kaydedilmez; önce kopyala. Sürüm yayımlarken version.json, HTML APP_VERSION, SW cache ve Android sürümünü birlikte artır; CI bunu doğrular.
