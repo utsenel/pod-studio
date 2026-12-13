@@ -1,3 +1,9 @@
+# v0.19 — Mobil API köprüsü
+
+- Android APK, ayrı bir özel HTTPS API köprüsüne native bağlantı ve Android Keystore ile şifreli, LLM kapsamlı eşleştirme kodu ekler. Gerçek sağlayıcı anahtarları sunucuda kalır. Kullanıcı onayı ve native gönderim onayı zorunlu. WebView dış ağ blokajı korunur; yalnız native HTTPS istemcisi izinli köprüye bağlanır.
+- Sunucu iki mobil LLM rotasını güvenilir ters proxy, ayrı token ve tarayıcı isteği reddiyle korur; mevcut istek limitleri korunur. PWA manuel modu ve v0.17 yerel ilan akışı değişmedi. v0.18 ayrı PR'da, mobil regresyon hatası nedeniyle bu dalın tabanı v0.17.
+- Yeni Node sahte sağlayıcı/kimlik doğrulama testleri ve CI kontrolü; cihaz ve canlı API henüz doğrulanmadı. Yeni ücretli servis veya sağlayıcı çağrısı yapılmadı.
+
 # v0.17 — 13 Aralık 2026
 
 - v0.16 gerçek mobil Chromium/IndexedDB ve Android APK CI başarılı; ana dala birleştirildi. v0.16 doğrulanmış APK bağlantısı ve son kullanma tarihi güncellendi.

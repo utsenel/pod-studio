@@ -45,6 +45,10 @@ function createServer({token=process.env.PRINTIFY_API_TOKEN,fetchImpl=globalThis
   const local=[`127.0.0.1:${port}`,`localhost:${port}`].includes(host),remote=trustedProxy(req,proxy);
   if(!local&&!remote)return send(403,{error:'Host reddedildi.'});
   const origin=remote?proxy.origin:`http://${host}`;
+  if(req.url==='/api/mobile/llm/config'||req.url==='/api/mobile/llm/generate'){
+   if(!remote)return send(403,{error:'Mobil bağlantı yalnız güvenilir HTTPS köprüsünden.'});
+   await handleLlm(req,send,origin,true);return;
+  }
   if(await handleLlm(req,send,origin))return;
   if(req.method!=='GET')return send(405,{error:'Yalnız GET desteklenir.'});
   if(ASSETS.has(req.url)){try{const [file,type]=ASSETS.get(req.url);return send(200,await fs.readFile(path.join(ROOT,file)),type)}catch{return send(500,{error:'Dosya okunamadı.'})}}

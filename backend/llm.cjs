@@ -59,14 +59,21 @@ async function responseJson(r){
  finally{await reader.cancel().catch(()=>{});reader.releaseLock()}
  return JSON.parse(Buffer.concat(chunks).toString('utf8'));
 }
+// Mobile pairing token is scoped to the LLM routes, never a provider credential.
+function mobileAuthorized(req,env){
+ const expected=env.POD_MOBILE_TOKEN,authorization=req.headers.authorization;
+ if(typeof expected!=='string'||!/^[a-f0-9]{64}$/.test(expected)||typeof authorization!=='string'||!/^Bearer [a-f0-9]{64}$/.test(authorization)||req.headers.origin||req.headers['sec-fetch-site'])return false;
+ return timingSafeEqual(Buffer.from(authorization.slice(7)),Buffer.from(expected));
+}
 function createLlm({env=process.env,fetchImpl=globalThis.fetch,now=Date.now}={}){
  const providers=configuredProviders(env);
  let busy=false,last=-Infinity,calls=[];
- return async function handle(req,send,origin){
-  if(req.url!=='/api/llm/config'&&req.url!=='/api/llm/generate')return false;
-  const config=req.url==='/api/llm/config',method=config?'GET':'POST';
+ return async function handle(req,send,origin,mobile=false){
+  const url=mobile?req.url.replace('/api/mobile/llm/','/api/llm/'):req.url;
+  if(url!=='/api/llm/config'&&url!=='/api/llm/generate')return false;
+  const config=url==='/api/llm/config',method=config?'GET':'POST';
   if(req.method!==method){send(405,{error:'Desteklenmeyen yöntem.'});return true}
-  if(req.headers['x-pod-llm']!=='1'||(req.headers.origin&&req.headers.origin!==origin)||(!config&&req.headers.origin!==origin)||(req.headers['sec-fetch-site']&&req.headers['sec-fetch-site']!=='same-origin')){
+  if(mobile?!mobileAuthorized(req,env):(req.headers['x-pod-llm']!=='1'||(req.headers.origin&&req.headers.origin!==origin)||(!config&&req.headers.origin!==origin)||(req.headers['sec-fetch-site']&&req.headers['sec-fetch-site']!=='same-origin'))){
    send(403,{error:'Yalnız aynı kaynaklı uygulama isteği.'});return true;
   }
   if(config){send(200,{providers:[...providers.values()].map(({id,label,model})=>({id,label,model})),maxPrompt:MAX_PROMPT,maxOutputTokens:1200,hourlyRequests:20});return true}
@@ -93,4 +100,4 @@ function createLlm({env=process.env,fetchImpl=globalThis.fetch,now=Date.now}={})
   return true;
  };
 }
-module.exports={createLlm,privateAccess,trustedProxy,configuredProviders,upstream};
+module.exports={createLlm,privateAccess,trustedProxy,configuredProviders,upstream,mobileAuthorized};

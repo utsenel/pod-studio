@@ -24,6 +24,7 @@ public final class MainActivity extends Activity {
     private static final long MAX_BYTES = 128L * 1024 * 1024;
     private static final Set<String> MIME = Set.of("image/png", "application/json", "text/plain");
     private WebView web;
+    private MobileLlm mobileLlm;
     private ValueCallback<Uri[]> picker;
     private File pending;
     private FileOutputStream stream;
@@ -76,6 +77,11 @@ public final class MainActivity extends Activity {
             @Override public boolean onJsConfirm(WebView view,String url,String message,JsResult result){new AlertDialog.Builder(MainActivity.this).setMessage(message).setPositiveButton("Onayla",(d,w)->result.confirm()).setNegativeButton("İptal",(d,w)->result.cancel()).setOnCancelListener(d->result.cancel()).show();return true;}
         });
         if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
+            mobileLlm=new MobileLlm(this);
+            WebViewCompat.addWebMessageListener(web,"PodLlm",Collections.singleton(ORIGIN),(v,message,source,isMain,reply)-> {
+                if(!isMain || !ORIGIN.equals(source.toString()) || !START.equals(v.getUrl()) || message.getData()==null)return;
+                mobileLlm.handle(message.getData(),reply);
+            });
             WebViewCompat.addWebMessageListener(web,"PodAndroid",Collections.singleton(ORIGIN),(v,message,source,isMain,reply)-> {
                 if(!isMain || !ORIGIN.equals(source.toString()) || message.getData()==null) {return;}
                 try { reply.postMessage(handle(new JSONObject(message.getData()))); }
@@ -110,5 +116,5 @@ public final class MainActivity extends Activity {
         if(req==SAVE){if(result!=RESULT_OK||data==null||data.getData()==null||pending==null){cleanup();return;}
             File file=pending;Uri uri=data.getData();new Thread(()->{boolean ok=false;try(InputStream in=new FileInputStream(file);OutputStream out=getContentResolver().openOutputStream(uri,"w")){if(out==null)throw new IOException();byte[] buffer=new byte[65536];int n;while((n=in.read(buffer))!=-1)out.write(buffer,0,n);ok=true;}catch(IOException|SecurityException ignored){}final boolean done=ok;runOnUiThread(()->{cleanup();notifyUser(done?"Dosya kaydedildi.":"Dosya kaydedilemedi.");});}).start();}
     }
-    @Override protected void onDestroy(){if(picker!=null)picker.onReceiveValue(null);cleanup();if(web!=null)web.destroy();super.onDestroy();}
+    @Override protected void onDestroy(){if(mobileLlm!=null)mobileLlm.close();if(picker!=null)picker.onReceiveValue(null);cleanup();if(web!=null)web.destroy();super.onDestroy();}
 }
