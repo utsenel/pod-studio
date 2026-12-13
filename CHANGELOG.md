@@ -1,3 +1,9 @@
+# v0.15 (web/PWA + Android kaynak) — 13 Aralık 2026
+
+- Ayarlar → Yapay zekâ: taslak verisinden düzenlenebilir özgün fikir / SEO / araştırma promptu, manuel ChatGPT kopyalama, yanıt alanı. Anahtar ve URL tarayıcıya konmaz; yanıt otomatik uygulanmaz.
+- İsteğe bağlı OpenAI, OpenRouter, Groq ve özel OpenAI uyumlu Chat Completions bağlantısı; sunucu ortam değişkenleri, açık kullanıcı onayı, aynı kaynak kontrolü, sınırlı istek ve çıktı. Varsayılan loopback; özel HTTPS erişimi için kimlik doğrulamalı ters proxy ve sunucu sırrı zorunlu. Statik Pages ve native APK manuel modda kalır. Canlı API, ücretli çağrı ve proxy kurulumu yapılmadı.
+- PWA önbelleği v15, Android kaynak v0.15; taslak şeması aynı. Yeni Node testleri ve Android CI kontrolü eklendi. Canlı cihaz ve yayın testi ayrıca gerekli.
+
 # v0.14 (web/PWA + Android kaynak) — 13 Aralık 2026
 
 - Android HTML artık ana web kaynağından `node scripts/sync-android.cjs` ile üretilir; yerel dosya kaydetme köprüsü korunur, PWA kurulum ekranı ve service worker Android içinde devre dışı kalır. APK kaynak sürümü 0.14; veritabanı adı, şeması ve uygulama kimliği değişmedi. v0.13 kurtarma kopyası ve zaman damgalı JSON yedekleri Android'e taşındı.

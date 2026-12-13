@@ -7,6 +7,8 @@ on:
       - 'index.html'
       - 'scripts/sync-android.cjs'
       - 'tests/restore-recovery.cjs'
+      - 'tests/llm.cjs'
+      - 'backend/**'
       - '.github/workflows/android-apk.yml'
 permissions:
   contents: read
@@ -24,6 +26,7 @@ jobs:
           node scripts/sync-android.cjs --check
           node tests/restore-recovery.cjs
           node tests/restore-recovery.cjs --android
+          node --test tests/llm.cjs
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
