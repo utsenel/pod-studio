@@ -51,7 +51,7 @@ function createServer({token=process.env.PRINTIFY_API_TOKEN,fetchImpl=globalThis
   }
   if(await handleLlm(req,send,origin))return;
   if(req.method!=='GET')return send(405,{error:'Yalnız GET desteklenir.'});
-  if(ASSETS.has(req.url)){try{const [file,type]=ASSETS.get(req.url);return send(200,await fs.readFile(path.join(ROOT,file)),type)}catch{return send(500,{error:'Dosya okunamadı.'})}}
+  if(ASSETS.has(req.url)){try{const [file,type]=ASSETS.get(req.url);const content=await fs.readFile(path.join(ROOT,file));return send(200,type.startsWith('application/json')?JSON.parse(content.toString('utf8')):content,type)}catch{return send(500,{error:'Dosya okunamadı.'})}}
   if(!local)return send(403,{error:'Printify kataloğu yalnız yerel cihazda.'});
   const target=route(req.url);if(!target)return send(404,{error:'Uç nokta yok.'});
   if(req.headers['x-pod-catalog']!=='1'||(req.headers.origin&&req.headers.origin!==`http://${host}`)||(req.headers['sec-fetch-site']&&req.headers['sec-fetch-site']!=='same-origin'))return send(403,{error:'Yalnız aynı kaynaklı uygulama isteği.'});

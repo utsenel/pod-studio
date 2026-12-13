@@ -8,3 +8,7 @@ test('version metadata, HTML, APK and PWA cache agree; mobile update check stays
  assert.ok(android.includes('Kişisel mağaza asistanı · v'+v));assert.ok(!android.includes('const APP_VERSION='));
  assert.ok(read('android/app/build.gradle').includes("versionName '"+v+"'"));assert.ok(sw.includes("PREFIX+'v"+v.slice(2)+"'"));assert.ok(!sw.includes('version.json'));assert.ok(sw.includes("cache:'reload'"));
 });
+test('optional backend serves real version JSON without cache or credentials',async()=>{
+ const {createServer}=require('../backend/server.cjs');const server=createServer({llmEnv:{}});await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ try{const r=await fetch('http://127.0.0.1:'+server.address().port+'/version.json');assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store');assert.deepEqual(await r.json(),JSON.parse(read('version.json')))}finally{await new Promise(r=>server.close(r))}
+});
