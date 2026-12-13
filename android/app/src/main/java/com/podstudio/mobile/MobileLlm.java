@@ -1,0 +1,168 @@
+package com.podstudio.mobile;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.security.keystore.KeyGenParameterSpec;
+import android.security.keystore.KeyProperties;
+import android.text.InputType;
+import android.util.Base64;
+import android.view.WindowManager;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import androidx.webkit.JavaScriptReplyProxy;
+import org.json.JSONObject;
+import org.json.JSONArray;
+import javax.crypto.Cipher;
+import javax.crypto.KeyGenerator;
+import javax.crypto.SecretKey;
+import javax.crypto.spec.GCMParameterSpec;
+import javax.net.ssl.HttpsURLConnection;
+import java.net.URI;
+import java.net.URL;
+import java.security.KeyStore;
+import java.nio.charset.StandardCharsets;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+// Native-only pairing with a private POD Studio HTTPS bridge. Never accepts provider API keys.
+final class MobileLlm {
+    private static final String ALIAS="pod-studio-mobile-pair-v1";
+    private static final String[] PROVIDERS={"openai","openrouter","groq","custom"};
+    private final Activity activity;
+    private final SharedPreferences prefs;
+    private final ExecutorService executor=Executors.newSingleThreadExecutor();
+    private boolean busy,closed;
+    private AlertDialog dialog;
+    MobileLlm(Activity activity){this.activity=activity;this.prefs=activity.getSharedPreferences("pod-mobile-pair",Context.MODE_PRIVATE);}
+    static String origin(String raw) throws Exception {
+        URI u=new URI(raw.trim());
+        if(!"https".equalsIgnoreCase(u.getScheme())||u.getHost()==null||u.getUserInfo()!=null||u.getQuery()!=null||u.getFragment()!=null||!(u.getPath().isEmpty()||"/".equals(u.getPath()))||u.getPort()==0||u.getPort()>65535)throw new Exception("origin");
+        return new URI("https",null,u.getHost(),u.getPort(),null,null,null).toASCIIString();
+    }
+    private static boolean tokenValid(String token){return token!=null&&token.matches("[a-f0-9]{64}");}
+    private SecretKey key() throws Exception {
+        KeyStore store=KeyStore.getInstance("AndroidKeyStore");store.load(null);
+        if(store.containsAlias(ALIAS))return (SecretKey)store.getKey(ALIAS,null);
+        KeyGenerator gen=KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES,"AndroidKeyStore");
+        gen.init(new KeyGenParameterSpec.Builder(ALIAS,KeyProperties.PURPOSE_ENCRYPT|KeyProperties.PURPOSE_DECRYPT)
+          .setBlockModes(KeyProperties.BLOCK_MODE_GCM).setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE).setKeySize(256).build());
+        return gen.generateKey();
+    }
+    private void store(String origin,String token) throws Exception {
+        if(!tokenValid(token))throw new Exception("token");
+        Cipher c=Cipher.getInstance("AES/GCM/NoPadding");c.init(Cipher.ENCRYPT_MODE,key());
+        byte[] ciphertext=c.doFinal(new JSONObject().put("origin",origin).put("token",token).toString().getBytes(StandardCharsets.UTF_8));
+        if(!prefs.edit().putString("iv",Base64.encodeToString(c.getIV(),Base64.NO_WRAP)).putString("sealed",Base64.encodeToString(ciphertext,Base64.NO_WRAP)).commit())throw new Exception("storage");
+    }
+    private JSONObject read() throws Exception {
+        String data=prefs.getString("sealed",null),iv=prefs.getString("iv",null);
+        if(data==null||iv==null)throw new Exception("not paired");
+        Cipher c=Cipher.getInstance("AES/GCM/NoPadding");c.init(Cipher.DECRYPT_MODE,key(),new GCMParameterSpec(128,Base64.decode(iv,Base64.DEFAULT)));
+        JSONObject pair=new JSONObject(new String(c.doFinal(Base64.decode(data,Base64.DEFAULT)),StandardCharsets.UTF_8));
+        if(!origin(pair.getString("origin")).equals(pair.getString("origin"))||!tokenValid(pair.getString("token")))throw new Exception("pair");
+        return pair;
+    }
+    private void forget() throws Exception {
+        if(!prefs.edit().clear().commit())throw new Exception("storage");
+        KeyStore store=KeyStore.getInstance("AndroidKeyStore");store.load(null);if(store.containsAlias(ALIAS))store.deleteEntry(ALIAS);
+    }
+    private static JSONObject msg(String k,String v){try{return new JSONObject().put(k,v);}catch(Exception e){return new JSONObject();}}
+    private void complete(JavaScriptReplyProxy reply,JSONObject result){
+        busy=false;if(!closed)try{reply.postMessage(result.toString());}catch(Exception ignored){}
+    }
+    void handle(String raw,JavaScriptReplyProxy reply){
+        if(closed)return;
+        if(busy){reply.postMessage(msg("error","Önceki mobil işlem sürüyor.").toString());return;}
+        try{
+            if(raw.length()>20000)throw new Exception("request");
+            JSONObject req=new JSONObject(raw);String op=req.getString("op");
+            if("settings".equals(op)&&req.length()==1){busy=true;settings(reply);return;}
+            if("config".equals(op)&&req.length()==1){busy=true;network(reply,null,null);return;}
+            if("generate".equals(op)&&req.length()==3){
+                String provider=req.getString("provider"),prompt=req.getString("prompt").trim();
+                boolean valid=false;for(String p:PROVIDERS)if(p.equals(provider))valid=true;
+                if(!valid||prompt.isEmpty()||prompt.length()>4000)throw new Exception("prompt");
+                busy=true;
+                String host;try{host=read().getString("origin");}catch(Exception e){complete(reply,msg("error","Önce Mobil API bağlantısını eşleştir."));return;}
+                dialog=new AlertDialog.Builder(activity).setTitle("Model isteğini onayla")
+                 .setMessage(host+"\nSağlayıcı: "+provider+"\nBu istek ücret oluşturabilir.\n\n"+prompt)
+                 .setPositiveButton("Gönder",(d,w)->network(reply,provider,prompt))
+                 .setNegativeButton("İptal",(d,w)->complete(reply,msg("error","İstek iptal edildi.")))
+                 .setOnCancelListener(d->complete(reply,msg("error","İstek iptal edildi."))).create();
+                dialog.show();return;
+            }
+            throw new Exception("operation");
+        }catch(Exception e){complete(reply,msg("error","Geçersiz mobil API işlemi."));}
+    }
+    private void settings(JavaScriptReplyProxy reply){
+        LinearLayout layout=new LinearLayout(activity);layout.setOrientation(LinearLayout.VERTICAL);int pad=(int)(20*activity.getResources().getDisplayMetrics().density);layout.setPadding(pad,0,pad,0);
+        TextView info=new TextView(activity);info.setText("Kendi POD Studio HTTPS köprüsünün adresini ve 64 karakterlik mobil eşleştirme kodunu gir. OpenAI/Groq/OpenRouter anahtarını buraya yazma.");
+        EditText address=new EditText(activity);address.setSingleLine(true);address.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_URI);address.setHint("https://pod.example.com");
+        try{address.setText(read().getString("origin"));}catch(Exception ignored){}
+        EditText code=new EditText(activity);code.setSingleLine(true);code.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD);code.setHint("Mobil eşleştirme kodu");
+        layout.addView(info);layout.addView(address);layout.addView(code);
+        dialog=new AlertDialog.Builder(activity).setTitle("Mobil API bağlantısı").setView(layout)
+          .setPositiveButton("Kaydet",null).setNeutralButton("Bağlantıyı sil",null)
+          .setNegativeButton("İptal",(d,w)->complete(reply,msg("message","Ayarlar değiştirilmedi.")))
+          .setOnCancelListener(d->complete(reply,msg("message","Ayarlar değiştirilmedi."))).create();
+        if(dialog.getWindow()!=null)dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        dialog.show();
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
+            try{String o=origin(address.getText().toString()),t=code.getText().toString().trim();if(!tokenValid(t)){code.setError("64 küçük harfli hex karakter gerekli.");return;}
+                store(o,t);code.setText("");dialog.dismiss();complete(reply,msg("message","Mobil bağlantı kaydedildi. API bağlantısını kontrol et."));
+            }catch(Exception e){address.setError("Geçerli HTTPS köprüsü veya güvenli kayıt gerekli.");}
+        });
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(v->{try{forget();code.setText("");dialog.dismiss();complete(reply,msg("message","Mobil bağlantı silindi."));}catch(Exception e){code.setError("Bağlantı silinemedi.");}});
+    }
+    private void network(JavaScriptReplyProxy reply,String provider,String prompt){
+        executor.execute(()->{
+            JSONObject result;
+            try{
+                JSONObject pair=read();result=request(pair,provider,prompt);
+            }catch(Exception e){result=msg("error","Mobil API bağlantısı başarısız. HTTPS adresini, eşleştirme kodunu ve sunucuyu kontrol et.");}
+            final JSONObject output=result;
+            activity.runOnUiThread(()->complete(reply,output));
+        });
+    }
+    private JSONObject request(JSONObject pair,String provider,String prompt) throws Exception {
+        String endpoint=origin(pair.getString("origin"))+"/api/mobile/llm/"+(provider==null?"config":"generate");
+        HttpsURLConnection conn=(HttpsURLConnection)new URL(endpoint).openConnection();
+        try{
+            conn.setInstanceFollowRedirects(false);conn.setConnectTimeout(10000);conn.setReadTimeout(40000);conn.setUseCaches(false);
+            conn.setRequestProperty("Accept","application/json");conn.setRequestProperty("Authorization","Bearer "+pair.getString("token"));
+            conn.setRequestMethod(provider==null?"GET":"POST");
+            if(provider!=null){
+                byte[] body=new JSONObject().put("provider",provider).put("prompt",prompt).toString().getBytes(StandardCharsets.UTF_8);
+                conn.setDoOutput(true);conn.setRequestProperty("Content-Type","application/json");conn.setFixedLengthStreamingMode(body.length);
+                try(OutputStream out=conn.getOutputStream()){out.write(body);}
+            }
+            int status=conn.getResponseCode();
+            if(status!=200)return msg("error",status==401||status==403?"Mobil bağlantı yetkisi reddedildi.":status==429?"İstek sınırı veya model kotası doldu.":"API köprüsü yanıt veremedi ("+status+").");
+            String type=conn.getContentType();if(type==null||!type.toLowerCase(java.util.Locale.ROOT).startsWith("application/json"))throw new Exception("type");
+            long deadline=android.os.SystemClock.elapsedRealtime()+45000;
+            ByteArrayOutputStream bytes=new ByteArrayOutputStream();
+            try(InputStream in=conn.getInputStream()){byte[] b=new byte[4096];int n;while((n=in.read(b))!=-1){if(bytes.size()+n>524288||android.os.SystemClock.elapsedRealtime()>deadline)throw new Exception("bound");bytes.write(b,0,n);}}
+            JSONObject raw=new JSONObject(new String(bytes.toByteArray(),StandardCharsets.UTF_8));
+            if(provider==null){
+                JSONArray items=raw.getJSONArray("providers"),clean=new JSONArray();if(items.length()>4)throw new Exception("providers");
+                for(int i=0;i<items.length();i++){
+                    JSONObject item=items.getJSONObject(i);String id=item.getString("id"),label=item.getString("label"),model=item.getString("model");
+                    boolean allowed=false;for(String p:PROVIDERS)if(p.equals(id))allowed=true;
+                    if(!allowed||label.length()>120||model.length()>160)throw new Exception("provider");
+                    clean.put(new JSONObject().put("id",id).put("label",label).put("model",model));
+                }
+                return new JSONObject().put("providers",clean);
+            }
+            String text=raw.getString("text"),model=raw.getString("model");if(text.trim().isEmpty()||text.length()>16000||model.length()>160||!provider.equals(raw.getString("provider")))throw new Exception("answer");
+            JSONObject usage=new JSONObject(),u=raw.optJSONObject("usage");if(u!=null){long t=u.optLong("total_tokens",-1);if(t>=0&&t<=10000000)usage.put("total_tokens",t);}
+            return new JSONObject().put("text",text).put("model",model).put("usage",usage);
+        }finally{conn.disconnect();}
+    }
+    void close(){closed=true;executor.shutdownNow();if(dialog!=null)dialog.dismiss();}
+}

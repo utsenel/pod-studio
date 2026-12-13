@@ -1,4 +1,4 @@
-# POD Studio v0.17 — statik PWA demo
+# POD Studio v0.19 — mobil API köprüsü
 
 **Android:** v0.16 APK [doğrulanmış derleme](https://github.com/utsenel/pod-studio/actions/runs/49148232358/artifacts/16690277233) (20 Aralık 2026 21:41 TSİ’ye kadar, GitHub girişi gerekebilir). Sonraki sürümler için Actions → Android APK → başarılı main derlemesi. Debug APK; JSON yedeği al. Fiziksel kurulum teyit edilmedi.
 
@@ -48,3 +48,6 @@ Test: `node tests/catalog-output.cjs`, `python tests/mobile-catalog.py`. Statik 
 ## v0.14 — Android kaynak eşitleme
 
 Ana kaynak `index.html`. Değişiklikten sonra `node scripts/sync-android.cjs` çalıştır; `node scripts/sync-android.cjs --check` ile eşitliği doğrula. `node tests/restore-recovery.cjs` ve `node tests/restore-recovery.cjs --android` iki platformun kurtarma kodunu sahte IndexedDB ile test eder. Android kaynak sürümü 0.14; yeni APK'nın derleme sonucu ayrıca doğrulanmalı. Eski README'deki tam regresyon komutlarının bir kısmı henüz depoya aktarılmamıştır.
+
+
+Android mobil API: [Güvenli eşleştirme kılavuzu](docs/MOBILE-API.md).
