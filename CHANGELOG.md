@@ -1,3 +1,10 @@
+# v0.12 (web/PWA) — 13 Aralık 2026
+
+- Android APK derlemesinin tüm adımları başarılı (Actions 49122635647); POD-Studio-Android arşivi 1.172.591 bayt, 20 Aralık 2026 14:39 UTC'ye kadar geçerli. Android sürümü v0.10 debug; fiziksel cihaz kurulumu doğrulanmadı.
+- Ana sayfada PWA kurulumuna alternatif kalıcı Android derleme ekranı bağlantısı, indirme adımları, 7 günlük saklama süresi, debug imzası ve ayrı taslak depoları uyarısı eklendi. PWA önbelleği v12. İş mantığı ve önceki HTML'nin geri kalanı değişmedi.
+- Doğrulama: 12 kontrol başarılı; inline JS ve SW sözdizimi, iş mantığı ve mevcut HTML'nin korunması, bağlantı güvenliği ve kurulum metni. Canlı Pages adresine bu ortamdan erişilemedi; fiziksel cihaz veya tam regresyon testi yapılmadı.
+- Sonraki: orijinal regresyon testlerini depoya geri kazandır; gerçek cihazda taslak yedekleme/aktarım ve APK kurulumunu doğrula; güvenilir taslak yönetimine devam et.
+
 # v0.11 (web/PWA) — 13 Aralık 2026
 
 - Ana ekrana sürekli erişilebilir telefon kurulum kartı, tarayıcı gerçek kurulum olayı sunduğunda iki yükleme düğmesi, Android/iOS alternatif adımları, seçilebilir uygulama adresi ve çevrimdışı altyapı tanısı eklendi. Yükleme onayı gerçek kurulumla karıştırılmıyor. Taslakların silinmesini gerektirmiyor.
