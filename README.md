@@ -1,0 +1,42 @@
+# POD Studio v0.10 — statik PWA demo
+
+GitHub Pages: ayrı `pod-studio` deposunda Settings > Pages > Deploy from a branch > main > /(root) > Save. ZIP içindeki dosyaları depo köküne yükleyin (ZIP dosyasını değil). `index.html`, manifest, ikonlar ve `sw.js` aynı dizinde olmalıdır. HTTPS adresini Android Chrome'da açıp tarayıcı menüsünden uygulamayı yükleyin. Bu kişisel prototip bir mağaza veya işlem hizmeti değildir; canlı ticari dağıtım için barındırma şartlarını ayrıca değerlendirin.
+
+Statik GitHub Pages sürümünde canlı Etsy/Printify API bağlantısı kapalı. İsteğe bağlı yerel katalog köprüsü aşağıda açıklanmıştır. API anahtarı yüklemeyin. Taslaklar cihazın tarayıcı depolamasındadır; JSON yedekleri tasarım görselini de içerebilir ve özel tutulmalıdır. v0.4, aynı uygulama adresindeki eski `pod-studio-v1` kaydını IndexedDB’ye tek işlemde taşır; eski kaydı silmez veya güncellemez. Eski sürümün açık sekmelerini kapatın. Yeni kayıt varsa eski kopya üzerine otomatik geri dönülmez. Kayıt engellenirse JSON yedeği alın; farklı web adresleri ve tarayıcılar ayrı depolama kullanır. Tek görsel 8 MiB, yeni görseller ve kopyalar toplamda 100 MiB base64 karakter bütçesi ile sınırlıdır. JSON yedek yükleme sınırı 128 MiB; tarayıcı kotası daha düşük olabilir.
+
+Test: `node tests/storage.cjs`, `node tests/sw.cjs` ve `node tests/batch.cjs`. Mobil tarayıcı testi: Playwright ve Chromium mevcutsa `python tests/mobile.py` ve `python tests/mobile-storage.py`. Node testleri harici paket gerektirmez. Depolama testleri bir IndexedDB test çiftini kullanır; gerçek HTTPS/Android üzerinde doğrulama ayrıca gereklidir. Ayrıntılar: CHANGELOG.md.
+
+Toplu ilan: Panel > taslakları filtrele > Görünen hazır taslakları indir. Yerel kontrol göstergesi Etsy onayı değildir; JSON paketi görselleri içermez. PNG dosyalarını ayrıca kaydet ve aynı adlı dosyaları ayır.
+
+Araştırma (v0.5): izinli 30 günlük veriyi kelime, kaynak, kapsam ve tarih ile gir. Yalnız aynı ölçüm grubundaki oranları kıyasla; tarih/kaynak bulunmayan eski kayıtlar ayrı gruptadır. JSON şablonunu kendi verinle doldurup içe aktarabilirsin (en fazla 100 toplam kayıt, 256 KiB dosya; geçersiz ya da çakışan ölçümde toplu aktarım reddedilir). Araştırma dışa aktarımı yalnız yeni şemalı kayıtları, genel yedek tüm kayıtları içerir. Sayılar kullanıcı beyanıdır, satış tahmini veya doğrulanmış canlı Etsy verisi değildir. Yeni testler: `node tests/research.cjs` ve `python tests/mobile-research.py`.
+
+Fikirden ürüne (v0.6): Araştırma > kaynak/tarihi belirli bir ölçümde Fikir oluştur > ürün tipi, hedef kitle ve tasarım yaklaşımı seç. Mevcut ürünü değiştirmeden boş bir yeni taslak açılır. Kaynak ölçümünün bağımsız bir kopyası tasarım ekranında ve genel JSON yedeğinde tutulur; ilan JSON'una eklenmez. Araştırma verisi doğrulanmış satış tahmini değildir. Yeni taslakta fiyat/üretim/kargo sıfır başlar; gerçek değerleri gir ve diğer ücret varsayımlarını kontrol et. Özgün metin/görsel eklenmeden adaydan baskı PNG'si veya ilan çıktısı alınamaz. Marka/ticari hak kontrolü satıcının sorumluluğundadır; tasarım değişiklikleri hak onayını sıfırlar. Yeni testler: `node tests/ideas.cjs` ve `python tests/mobile-ideas.py`.
+
+Tedarikçi teklifi (v0.7): İlan & kârlılık > Tedarikçi ve ürün doğrulama. Fiziksel ürün için tedarikçi, varyant, gönderim pazarı, kaynak, tarih, USD üretim/kargo ve baskı şablonu piksel ölçülerini kaydet. Bu kullanıcı beyanıdır; API doğrulaması değildir. Uygula düğmesi maliyetleri değiştirir ve ilan/üretim ortağı onaylarını sıfırlar. Teklif varsa maliyet veya piksel uyumsuzluğu yerel hazır durumunu engeller; bireysel JSON taslağı yine indirilebilir ama inceleme tamamlanmamış işaretlenir. Eski taslaklar teklif olmadan çalışır, maliyetler varsayım olarak gösterilir. Tasarım ekranında teklif ölçüsünü seçerek çıktıyı eşleştirebilirsin; DPI ve gerçek baskı alanı ayrıca kontrol edilmeli. Kaynak ve varyant genel yedekte kalır, Etsy ilan çıktısına girmez. Teklifi kaldırınca maliyetler korunur. +%10 üretim/kargo senaryosu tahmin değil duyarlılık hesabıdır. Testler: `node tests/quotes.cjs`, `python tests/mobile-quotes.py`.
+
+Baskı ölçüsü ve ön kontrol (v0.8): Tasarım > Baskı çıktı ölçüsü. Özel ölçüyü veya kayıtlı teklif ölçüsünü uygula, gerekirse varsayılana dön. 64–8192 piksel kenar, en fazla 25 milyon toplam piksel. Cihaz bellek sınırı daha düşük olabilir. Değişiklik ilan incelemesini sıfırlar; ürün tipi değişince varsayılan boyut kullanılır. PNG, mockup, prompt ve ilan dosya adı aynı ölçüyü kullanır. Kaynak görsel kayıtlı piksel ölçülerine göre büyütme uyarısı verir; DPI, gerçek baskı alanı, çözünürlük ve ticari uygunluk ayrıca incelenmelidir. Testler: `node tests/output.cjs`, `python tests/mobile-output.py`.
+
+
+## v0.9 — İsteğe bağlı Printify katalog köprüsü (yerel, salt okunur)
+
+Node.js 22+ olan kişisel cihazda ZIP'i açın. Bash terminalinde, depo kökünde:
+
+```bash
+read -rsp 'Printify API token: ' PRINTIFY_API_TOKEN; echo
+export PRINTIFY_API_TOKEN
+node backend/server.cjs
+unset PRINTIFY_API_TOKEN
+```
+
+Anahtarın yalnızca gerekli katalog okuma izinleri olmalı. Anahtarı kaynak dosyaya, komut argümanına, tarayıcıya, GitHub'a veya yedeğe koymayın. Sunucu açıkken aynı cihazda `http://127.0.0.1:8787/` adresini açın; Bağlantı > Kataloğu getir > ürün > sağlayıcı > varyant. Yalnız açık düğme tıklamasıyla istek yapılır. Fiyat, kargo, mağaza/sipariş verisi veya ilan yayınlama yoktur. Katalog sonuçları geçicidir; v0.10 ile seçili baskı alanı kullanıcı onayıyla taslağa aktarılabilir. Örnek/fikstür sonuçları gerçek katalog verisi değildir.
+
+Sunucu yalnız 127.0.0.1 üzerinde dinler; aynı kaynak, özel istek başlığı, sabit Printify HTTPS uç noktaları, yönlendirme reddi, istek sınırı, zaman aşımı ve sınırlı JSON boyutu uygulanır. Çok kullanıcılı veya internet üzerinden erişilen bir servis değildir: internete açmayın, proxy/tünel ile yayımlamayın. Mobil cihazdan uzak bağlantı için kimlik doğrulamalı, TLS'li ayrı bir dağıtım tasarımı gerekir. Statik Pages uygulamasının API modu kapalı kalır. Yerel adres ile Pages farklı depolamaya sahiptir; taslak aktarımı için özel JSON yedeği kullanın.
+
+API dokümantasyonu: https://developers.printify.com/ (13 Aralık 2026 kontrolü). `node tests/catalog.cjs`: HTTP sunucu + taklit upstream, `python tests/mobile-catalog.py`: Chromium + taklit API; gerçek anahtar ve ağ üzerinden Printify doğrulaması yapılmamıştır.
+
+
+## v0.10 — Katalogdan tasarıma ölçü aktarımı
+
+Bağlantı > ürün > sağlayıcı > varyant > baskı alanı seç. Hedef taslağın adını ve ürün tipini kontrol et, **Seçili ölçüyü taslağa uygula** düğmesine bas ve onayla. Tasarım ekranında çıktı ölçüsü ve kaynak özeti görünür. Katalog kaydı yalnız seçilen ürün/sağlayıcı/varyant kimlikleri ve adları, baskı konumu/yöntemi ve okuma zamanı ile sınırlıdır. Bu anlık kopya genel yedekte kalır; ilan JSON'una girmez. Yeni kaynak seçimi ilan ve üretim ortağı onayını sıfırlar, fiyatları ve tasarım hakları onayını değiştirmez. Manuel ölçü veya varsayılan seçimi kaynak kaydını kaldırır. Ürün tipi değişince kaynak ve özel ölçü kaldırılır. Dijital taslaklar ve desteklenen piksel sınırları dışındaki ölçüler için aktarım kapalıdır. Ürün tipi eşleşmesi, maliyet, gerçek baskı alanı ve DPI kullanıcı tarafından doğrulanmalıdır. Gerçek katalog verisi ve fiyatlar doğrulanmadı. Kargo entegrasyonu, uzak mobil bağlantı ve yayın henüz yok.
+
+Test: `node tests/catalog-output.cjs`, `python tests/mobile-catalog.py`. Statik Pages modunda API kapalıdır; eski taslaklar ve önceki işlevler korunur.

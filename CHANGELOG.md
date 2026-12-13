@@ -1,0 +1,171 @@
+# v0.10 — 13 Aralık 2026
+
+Temel: v0.9 ZIP ve değişiklik kaydı incelendi. GitHub API `utsenel/pod-studio` yine 404 döndürdü; başka depoya yazılmadı.
+
+- Katalogda varyantın baskı alanı ayrıca seçilebilir; hedef fiziksel taslak adı/ürün tipi gösterilir. Açık onayla ölçü tasarıma aktarılır ve ölçü paneli açılır. İptal taslağı değiştirmez. Dijital ürün, geçersiz kaynak veya desteklenmeyen piksel ölçüsü engellenir; ürün/sağlayıcı değişince önceki katalog seçimi temizlenir.
+- Seçilen ürün/sağlayıcı/varyant kimliği ve adı, konum, baskı yöntemi ve okuma zamanı `output.catalog` alanında sınırlı bir anlık kopya olarak saklanır; genel yedekte kalır, ilan JSON'una girmez. Boyutla birlikte yeni kaynak değişikliği ilan ve üretim ortağı onayını sıfırlar. Maliyet, hak onayı ve diğer taslaklar korunur. Manuel ölçü, teklif ölçüsü, varsayılan veya ürün tipi değişimi katalog kaynağını kaldırır. Kaynak kaydı imzalı doğrulama değildir. Fiziksel ürün tipinin katalog ürünüyle eşleşmesi kullanıcı onayına bırakıldı. PWA önbelleği v10, depolama anahtarı aynı.
+- Bu tur yeni Printify API rotası, kargo maliyeti, uzak erişim, ücretli servis veya gerçek mağaza işlemi eklenmedi. Yerel salt okunur bağlantı korunur; statik Pages modu API'ye erişmez.
+
+## Doğrulama
+- 49 önceki Node kontrolü ve 4 yeni katalog aktarım test grubu geçti: maliyet ve hakların korunması, kaynak ayrımı ve yedek, boyut/tip/kaynak doğrulaması, manuel değişiklikte kaynağın temizlenmesi ve eşit boyutta kaynak değişiminin onayı sıfırlaması. Inline JS ve SW sözdizimi geçerli.
+- 7 Chromium mobil senaryosu geçti. Genişletilen katalog senaryosu taklit API ve IndexedDB test çifti ile onay/iptal, hedef taslak, ölçü, kaynak yedeği, dijital engeli ve eski seçimin temizlenmesini doğruladı. İlk mobil katalog testinde filtre nedeniyle bulunmayan seçeneğe ilişkin test adımı düzeltildi ve yeniden geçti. Önceki PNG, toplu ilan, depolama, araştırma, fikir, teklif ve özel PNG senaryoları da geçti.
+- Gerçek yerel origin navigasyonu tekrar `ERR_BLOCKED_BY_ADMINISTRATOR` döndürdü. Gerçek IndexedDB kalıcılığı, canlı Printify, Android ve GitHub Pages doğrulanmadı.
+
+## Sonraki öncelik
+Depo erişimini yeniden kontrol et; resmi Printify dokümantasyonuna göre ülke ve varyant bazlı salt okunur kargo maliyeti akışını tasarla, para birimini ve kaynak tarihini açıkça göster. Maliyet aktarımı ayrı kullanıcı onayı gerektirmeli. Uzak mobil erişim güvenli kimlik doğrulama ve TLS olmadan açılmamalı.
+
+---
+
+# v0.9 — 13 Aralık 2026
+
+Temel: v0.8 ZIP ve önceki rapor incelendi. GitHub `utsenel/pod-studio` API sonucu 404; başka depoya yazılmadı.
+
+- İsteğe bağlı, harici bağımlılıksız Node.js 22 yerel katalog köprüsü eklendi. Printify resmi API'sindeki blueprint, print provider ve variant GET uç noktaları kullanılır. Token yalnız sunucu ortam değişkeninden okunur. Sabit upstream, yalnız izinli GET rotaları, loopback bağlama, Host/origin ve özel başlık denetimi, yönlendirme reddi, 12 saniye timeout, 8 MiB yanıt sınırı, tek eşzamanlı istek ve 1 saniye aralık; yanıt alanları sınırlandırıldı, hata gövdesi/anahtar iletilmez. CORS izni verilmez.
+- Bağlantı ekranında ürün arama, sağlayıcı ve varyant seçimi, konum/yöntem bazlı piksel ölçüleri eklendi. Gerçek veri olmadan örnek katalog gösterilmez. Fiyat ve taslaklar otomatik değiştirilmez. Yalnız aynı cihazdaki yerel modda etkin; statik PWA'da kapalı. Mağaza, sipariş, ürün oluşturma/yayınlama ve ücretli işlemler bu sürümde yok. Katalog sonuçları yedek veya tarayıcı kalıcı depolamasına yazılmaz; SW API'yi önbelleğe almaz. PWA önbelleği v9.
+- Kullanım kararı: çok kullanıcılı/ağ üzerinden erişilen backend yerine güvenli yerel salt-okunur prototip. Telefon üzerinden uzak sunucu bağlantısı henüz desteklenmez; bu prototipi internete açmayın.
+
+## Doğrulama
+- Önceki 42 Node kontrolü ve 7 yeni katalog kontrol grubu başarılı. Yerel gerçek HTTP sunucusu ve taklit Printify yanıtı ile rotalar, şema, yanıt sınırları, yetkisiz isteklere ret, anahtarın tarayıcıya iletilmemesi, fiyat/mağaza alanlarının dışlanması, hız sınırı, hata ve anahtarsız mod doğrulandı. JS sözdizimi geçerli.
+- Chromium 360 px: yeni katalog arayüzü test fikstürüyle doğrulandı. Statik modun kapalı kalması, üç seviyeli seçim, ölçü gösterimi ve yatay taşma kontrolü başarılı. Önceki altı mobil senaryo tekrar başarılı (ilk seri depolama testi sırasında zaman aşımına uğradı; depolama ve temel mobil test ayrı yeniden çalıştırıldı ve geçti).
+- Gerçek Printify anahtarı, gerçek API yanıtı, Android cihaz, HTTPS Pages ve gerçek IndexedDB kalıcılığı doğrulanmadı. Ücretli servis, mağaza verisi, gerçek ilan/sipariş yok.
+
+## Sonraki öncelik
+Depo erişimini tekrar kontrol et. Katalog çıktısından kullanıcı onaylı taslak baskı ölçüsü seçimi ve kaynak kaydı; sonrasında gönderim maliyeti için para birimi/ülke bazlı salt okunur akış. Uzak mobil erişim için ayrı kimlik doğrulamalı güvenli sunucu tasarımı; gerçek yayın kapalı kalmalı.
+
+---
+
+# v0.8 — 13 Aralık 2026
+
+Temel: v0.7 ZIP ve önceki rapor incelendi. GitHub API `utsenel/pod-studio` için yine 404 döndürdü; başka depoya yazılmadı.
+
+- Tasarım > Baskı çıktı ölçüsü: ürün başına özel piksel genişliği/yüksekliği veya kayıtlı tedarikçi ölçüsü seçilebilir. Varsayılanlar ve eski kayıtlar korunur. Ürün tipi değişince özel ölçü sıfırlanır. Boyutlar 64–8192 px ve toplam 25 milyon piksel ile sınırlandırıldı; cihaz kapasitesi daha düşük olabilir. Ölçü değişikliği ilan inceleme onayını sıfırlar, tasarım hakları ve maliyetler korunur.
+- Seçili ölçü baskı PNG'si, temsili mockup, AI görsel promptu, ilan JSON'undaki PNG adı ve teklif uyumluluğunda ortak kullanılır. Özel ölçüler genel yedekte saklanır, geçersiz boyutlu yedekler reddedilir. PNG üretimi paralel tetiklenemez; başarılı/başarısız kodlama sonrası çıktı canvas'ı küçültülür.
+- Kaynak görselin kayıtlı piksel boyutlarından, en-boy oranı korunarak hedefe yerleştiğinde gereken büyütme katsayısı ve düşük çözünürlük uyarısı hesaplanır. Bu ön kontrol uyarıdır, kalite onayı veya DPI/gerçek baskı alanı doğrulaması değildir. Tipografi hedef çözünürlükte çizilir. Varsa gerçek tedarikçi şablonunun piksel ölçüsü kullanıcı tarafından seçilir; canlı katalog yoktur.
+- PWA önbelleği v8; depolama anahtarı ve mevcut işlevler korunur.
+
+## Doğrulama
+- Node: önceki 37 kontrol ve 5 yeni test grubu geçti (boyut/PNG adı/onay, sınırlar ve geçersiz yedek, eski kayıt ve ürün tipi, teklif eşleşmesi, ölçek hesabı). Inline JS ve SW sözdizimi geçerli.
+- Chromium 360 px: yeni mobil senaryo ve önceki 5 senaryo geçti. Yeni testte 100 × 200 PNG içe aktarıldı, 8× büyütme uyarısı görüldü, gerçek 1200 × 1600 PNG indirildi; dosya başlığı ve ilan dosya adı doğrulandı. Varsayılan 4500 × 5400 PNG, yedek, geçersiz boyut reddi, ürün değişimi, teklif uyumu ve yatay taşma kontrol edildi. Depolama simülasyonu kullanıldı.
+- Gerçek HTTPS origin navigasyonu yine `ERR_BLOCKED_BY_ADMINISTRATOR`; gerçek IndexedDB, Android cihaz, canlı Pages yayını ve cihaz bellek sınırı doğrulanmadı. Ücretli servis, gerçek ilan, sipariş veya API çağrısı yok.
+
+## Sonraki öncelik
+Depo erişimini tekrar kontrol et. İsteğe bağlı, sunucu tarafında anahtar saklayan Printify bağlantısı için güvenli salt-okunur katalog/mağaza akışı, demo etiketleri ve testler; canlı yayın için ayrı açık onay. Gerçek origin doğrulaması mümkün olursa IndexedDB/PWA testlerini çalıştır.
+
+---
+
+# v0.7 — 13 Aralık 2026
+
+Temel: v0.6 ZIP ve değişiklik kaydı incelendi. GitHub API `utsenel/pod-studio` için 404 döndürdü; başka depoya yazılmadı.
+
+- Fiziksel ürün başına kullanıcı kaynaklı tedarikçi, varyant, hedef pazar, kaynak, teklif tarihi, USD üretim ve kargo maliyeti ile baskı şablonu piksel boyutları kaydedilebilir. Gerekli alanlar, tarih, negatif/geçersiz maliyetler ve tam sayı boyutlar doğrulanır. Canlı katalog veya fiyat doğrulaması yoktur.
+- Teklifi açıkça uygulamak mevcut üretim/kargo maliyetlerini değiştirir ve ilan/üretim ortağı onaylarını sıfırlar. Satış fiyatı ve diğer ücretler korunur. Sonradan maliyet veya ürün tipi değişirse uyuşmazlık belirtilir. Piksel ölçüsü uyuşmazlığı da yerel hazır durumunu engeller. Bireysel ilan taslağı indirilebilir; inceleme bayrağı yanlış biçimde tamamlanmış görünmez. Gerçek DPI/baskı alanı kontrolü ve yeni boyutlarda otomatik çıktı üretimi bu sürümde yoktur.
+- Teklif kaydı ve kaynak genel JSON yedeğinde kalır; bireysel/toplu ilan çıktısına eklenmez. Eski taslaklar teklif olmadan çalışır; maliyetlerin varsayım olduğu belirtilir. Dijital ürünlerde teklif paneli gizlenir. Üretim/kargo %10 artışının katkı kârına etkisi ayrı bir senaryo olarak gösterilir. Bu oran varsayımsal, fiyat tahmini değildir.
+- Tasarım, PNG, mockup, araştırma, toplu ilan ve depolama yapısı korunur. PWA önbelleği v7.
+
+## Doğrulama
+- Node: önceki 32 kontrol ve 5 yeni teklif test grubu geçti (maliyet uygulama/onay, uyumsuzluk ve geriye uyumluluk, geçersiz veri reddi, yedek/ilan ayrımı, maliyet duyarlılığı). Inline JS ve SW sözdizimi geçerli.
+- Chromium 360 px: beş mobil senaryo geçti; yeni teklif uygulama, maliyet farkı, ürün tipi geçişi, yedekte kaynak ve yatay taşma testleri başarılı. Mevcut PNG (4500 × 5400), toplu ilan, araştırma, fikir üretimi ve depolama simülasyonu yeniden çalıştırıldı.
+- Gerçek HTTPS origin navigasyonu (Playwright yerel fixture üzerinden) `ERR_BLOCKED_BY_ADMINISTRATOR` ile engellendi. Gerçek IndexedDB kalıcılığı, canlı Pages yayını, Android kurulumu ve gerçek tedarikçi fiyatları doğrulanmadı. Mobil teklif senaryosu IndexedDB test çiftiyle yürütüldü. Ücretli servis veya gerçek ilan yayını yok.
+
+## Sonraki öncelik
+Depo erişimini tekrar kontrol et; gerçek origin testlerini mümkün olduğunda çalıştır. Ürün/baskı şablonu uyumluluğu için özel çıktı boyutları ve görsel çözünürlük ön kontrolü; sonrasında güvenli Printify/Etsy bağlantı protokolü ve yayın öncesi onay.
+
+---
+
+# v0.6 — 13 Aralık 2026
+
+Temel: v0.5 ZIP ve önceki rapor doğrulandı. GitHub API `utsenel/pod-studio` için yine 404 döndürdü; başka depoya yazılmadı.
+
+- Kaynak/tarih/kapsamı bulunan araştırma ölçümü artık mevcut taslağı değiştirmek yerine yeni, bağımsız bir ürün fikrine dönüştürülebiliyor. Kullanıcı ürün tipini, hedef kitleyi ve üç yaratıcı yaklaşım arasından tercihini belirliyor; otomatik trend veya satış iddiası yok. Kaynağı bilinmeyen eski ölçümler fikir üretimi için kullanılmıyor.
+- Araştırma ölçümünün bir anlık kopyası ve yaklaşım yeni taslağın içinde saklanır; araştırma kaydı silinse/değişse bile başlangıç bağlamı korunur. Kaynak bilgisi yalnız yerel stüdyo ve genel yedekte bulunur, Etsy ilan JSON'una aktarılmaz. Depolama adı değişmedi.
+- Yeni fikirde tasarım metni boş, fiyat/üretim/kargo sıfır, hak/ilan/üretim ortağı onayları kapalı. Diğer ücret varsayımları kullanıcı tarafından doğrulanmalı. Özgün metin ya da görsel yoksa adayın baskı PNG'si, ilan üretimi ve ilan dışa aktarımı engellenir. Stil/renk/AI beyanı değişiminde hak onayı sıfırlanır. Tasarım yaklaşımı görsel üretim promptuna eklenir; canlı AI veya otomatik hukuki hak doğrulaması yok.
+- Önceki ürün editörü, kâr hesabı, toplu ilan, yedekleme ve PWA yapısı korunur. Önbellek v6.
+
+## Doğrulama
+- Node: önceki 28 kontrol ve 4 yeni fikir test grubu geçti (bağımsız taslak, kaynak kopyası ve normalizasyon, geçersiz seçim/kaynak reddi, boş tasarım engeli ve geriye uyumluluk). Inline JS ve SW sözdizimi geçerli.
+- Chromium 360 px: yeni fikir senaryosu geçti; zorunlu hedef kitle, eski taslağın değişmemesi, boş PNG engeli, ilan üretimi, hak onayının sıfırlanması, yedekte kaynak ve yatay taşma kontrolü. Önceki 3 mobil senaryo da tekrar geçti (ilan/toplu çıktı/4500×5400 PNG, depolama simülasyonu, araştırma). Gerçek origin navigasyonu tekrar `ERR_BLOCKED_BY_ADMINISTRATOR`; IndexedDB kalıcılığı ve Android/Pages yayını uçtan uca doğrulanmadı. Yeni fikir testi IndexedDB test çifti kullandı.
+
+## Sonraki öncelik
+Depo erişimi ve gerçek origin testi; tasarım ve ilan için tedarikçi/ürün spesifikasyonu doğrulama, fiyat varsayımları ve telif/marka kontrolünü daha açık hale getirme. Gerçek API/yayın olmadan yerel güvenli taslaklar korunmalı.
+
+---
+
+# v0.5 — 13 Aralık 2026
+
+Temel: v0.4 ZIP ve önceki değişiklik kaydı. GitHub API `utsenel/pod-studio` için tekrar 404 döndürdü; başka depoya yazılmadı.
+
+- Araştırma ekranında 30 günlük arama, ilan sayısı, kaynak adı, pazar/kapsam ve dönem bitiş tarihiyle kullanıcı tarafından sağlanan ölçümler kaydedilir. Aynı kaynak/kapsam/tarihteki kayıtlar ayrı grupta karşılaştırılır. Sıfır ilan için oran hesaplanmaz; bu oran satış tahmini değildir.
+- Aynı anahtar kelime, kaynak ve kapsam için en az 30 gün aralıklı önceki ölçümden mutlak ve yüzdesel değişim hesaplanır. Önceki arama sayısı sıfırsa yüzde gösterilmez. Eksik veya kaynağı belirsiz eski ölçümler korunur ancak kıyas dışında tutulur; veri uydurulmaz.
+- 256 KiB sınırı olan JSON araştırma içe aktarımı, boş şablon ve kaynak bilgili JSON dışa aktarımı eklendi. Toplam 100 ölçüm sınırı. Tam tekrarlar atlanır; çakışan sayı, geçersiz tarih veya ölçüm tüm içe aktarımı reddeder. Genel uygulama yedeği eski tarihsiz kayıtları da içerir; araştırma aktarımı yalnız yeni şemalı kayıtları kapsar.
+- AI araştırma promptu kaynak/kapsam/tarih ayrımını ve verinin kullanıcı beyanı olduğunu içerir. Otomatik Etsy taraması, canlı veri doğrulaması veya AI API çağrısı yok.
+- IndexedDB adı ve genel yedek yapısı değişmedi. PWA önbelleği v5. Ürün tasarım, PNG, mockup, ilan ve kâr akışları değiştirilmedi.
+
+## Doğrulama
+- Node: önceki 21 kontrol (8 depolama/fiyat, 12 toplu işlem, 1 SW simülasyonu) ve 7 yeni araştırma test grubu başarılı. İlk yeni test çalıştırmasında test VM'inde eksik `nonneg` yardımcı fonksiyonu düzeltildi; tekrarında tüm gruplar geçti. JS sözdizimi kontrolü başarılı.
+- Chromium 360 px: manuel araştırma girişi, toplu JSON aktarımı, sıfır ilan, dönem değişimi, çakışma reddi ve JSON indirme başarılı. Yatay taşma ve JS hatası yok. Önceki mobil ilan/PNG ve depolama/geri yükleme senaryoları da tekrar başarılı.
+- Gerçek origin navigasyonu yine `ERR_BLOCKED_BY_ADMINISTRATOR`; bu nedenle gerçek IndexedDB kalıcılığı, Android yükleme ve Pages yayını doğrulanmadı. Mobil araştırma ve depolama testleri IndexedDB test çiftiyle çalıştı. Kaynağı belirtilen arama sayıları kullanıcı beyanıdır, dış kaynaktan doğrulanmaz.
+
+## Sonraki öncelik
+Depo erişimini tekrar kontrol et; gerçek origin testi mümkünse kalıcılık ve sekme çakışması testlerini çalıştır. Araştırma verisine dayalı tasarım/ilan adayları ve özgün tasarım hak kontrolü iş akışını iyileştir. Canlı mağaza bağlantısı için güvenli backend gereklilikleri ve kullanıcı onayını koru.
+
+---
+
+# v0.4 — 13 Aralık 2026
+
+Temel: v0.3 ZIP ve önceki değişiklik kaydı incelendi. GitHub API `utsenel/pod-studio` için yeniden 404 döndürdü. Başka depoya yazılmadı.
+
+- Taslaklar, araştırma kayıtları ve özgün görsel data URL’leri artık uygulama yoluna ayrılmış IndexedDB deposunda tek işlemle kaydedilir. İlk açılışta eski localStorage verisi doğrulanır ve kayıpsız taşınır; eski kayıt silinmez veya değiştirilmez. Mevcut yeni kayıt her zaman önceliklidir. Geçersiz görsel içeren yedek sessizce kırpılmaz, reddedilir.
+- Sıralı ve birleştirilen otomatik kayıt kuyruğu, sürüm kontrolüyle eski sekmenin daha yeni kaydı ezmesini önler. Başarısız yazmada son başarılı kayıt korunur; kayıt uyarısı tüm ekranlarda görünür. Kaydedilmemiş değişiklikler için desteklenen tarayıcılarda ayrılma uyarısı vardır. IndexedDB engellenirse eski kayıt yalnız kurtarma kopyası olarak gösterilir; düzenlemeler kalıcı yazılmaz.
+- Yedek yükleme ancak başarılı işlemden sonra ekrandaki taslakları değiştirir. Yedek yükleme sınırı 128 MiB, yeni görsel ve çoğaltma için toplam 100 MiB base64 karakter bütçesi. Tek görsel sınırı 8 MiB olarak korundu. Gerçek tarayıcı kotası daha düşük olabilir; düzenli yedek önerilir. PWA önbelleği v4.
+- Önceki tasarım, PNG, mockup, fiyat, yerel ilan/SEO, toplu işlem ve çevrimdışı altyapısı korunuyor; canlı API kapalı.
+
+## Doğrulama
+- Node: 8 depolama/fiyat test grubu (asenkron IndexedDB test çifti), 12 toplu işlem kontrolü, 1 servis çalışanı simülasyonu başarılı. JS sözdizimi geçerli.
+- Chromium 360 px: mevcut mobil ilan akışı, filtre, toplu JSON ve 4500 × 5400 PNG testi başarılı. Ayrı mobil testte IndexedDB test çiftiyle eski görselin yedek içeriğinde korunması, başarılı geri yükleme ve başarısız geri yüklemede önceki kaydın korunması başarılı. Sayfa JS hatası yok.
+- Gerçek origin navigasyonu `ERR_BLOCKED_BY_ADMINISTRATOR` ile engellendi. Bu nedenle gerçek IndexedDB kalıcılığı, tarayıcı kotası, çok sekmeli yarış, Android kurulumu ve HTTPS yayını henüz uçtan uca doğrulanmadı. Test çiftinin başarısı gerçek tarayıcı veritabanı garantisi değildir. Eski sürüm sekmeleri kapatılmalı; yeni sürümün kayıtları eski sürümle eşzamanlanmaz.
+
+## Sonraki öncelik
+Depo erişimini kontrol et. Kaynak/tarih bilgili anahtar kelime verileri, arama hacmi ve rekabet oranının güvenilir yorumlanması; izinli veri içe aktarımı. Gerçek HTTPS testi mümkün olunca IndexedDB migrasyonu, kalıcılık, kota ve çok sekme testi ekle.
+
+---
+
+# v0.3 — 13 Aralık 2026
+
+Temel: önceki doğrulanmış v0.2 paketi. GitHub API `utsenel/pod-studio` için yeniden 404 döndürdü; başka depoya yazılmadı.
+
+- Mobil panel: ürün adı, tema, başlık ve hedef kitle üzerinden taslak arama; yerel kontrol durumuna göre filtreleme; taslağın eksik kontrollerinin açıkça gösterimi ve doğrudan ilan ekranına geçiş.
+- Toplu JSON dışa aktarımı: yalnız görünen ve yerel kontrolü tamamlanmış taslaklar, kullanıcı onayı ile indirilir. Başlık/açıklama, etiket sınırı/tekrarı, pozitif fiyat ve hak/inceleme/üretim ortağı beyanı kontrol edilir. AI açıklaması mevcut bireysel dışa aktarımla aynı şekilde korunur. Bu, Etsy'nin onayı veya tüm yasal/platform şartlarının doğrulanması değildir.
+- Paket ilan metinlerini içerir; baskı PNG'leri ayrı indirilir. Aynı adlı PNG'ler için çakışma uyarısı eklenir. Canlı API çağrısı ve ilan yayını yoktur.
+- Mockup indirmenin önizleme hazır olmadan çalışması engellendi; hızlı taslak geçişlerinde yanlış dosya adı riski azaltıldı.
+- PWA önbelleği v3; yerel taslak veri anahtarı ve yedek şeması korunuyor.
+
+## Doğrulama
+- Node: mevcut 5 kayıt/fiyat kontrolü, 1 servis çalışanı simülasyonu ve 12 yeni toplu işlem/filtre kontrolü geçti. Inline JS ve servis çalışanı sözdizimi geçerli.
+- Chromium, 360 px: yatay taşma yok; ilan oluşturma ve kontrol işaretleme, taslak arama ve filtre, JSON indirme (içerik kontrolü), 4500 × 5400 PNG indirme başarılı; sayfa JS hatası yok. Test HTML enjekte edilerek çalıştırıldı; navigasyon ERR_BLOCKED_BY_ADMINISTRATOR nedeniyle mümkün olmadı. Gerçek kalıcılık, Android kurulumu ve canlı Pages yayını doğrulanmadı.
+- Görsel depolama halen localStorage; yüksek çözünürlüklü görseller kotaya takılabilir. Bu tur daha az riskli toplu taslak ve arama işlevleri önceliklendirildi. IndexedDB geçişi yapılmadı.
+
+## Sonraki öncelik
+Depo erişimini kontrol et. Görseller için kayıpsız IndexedDB geçişi, kota/geri yükleme testleri; sonrasında kaynak ve tarih bilgili anahtar kelime kayıtları. Kullanıcı verilerini koru; gerçek API/yayın yetkisi yoksa demo olarak kal.
+
+---
+
+# v0.2 — 13 Aralık 2026
+
+Temel: POD-Studio-GitHub-Pages.zip (v0.1). Önceki yerel sunucu sürümü değiştirilmedi; bu paket statik demo içindir.
+
+- Mobil taslak listesi artık taşmadan sarılır; mevcut taslak kopyalanabilir, yeni kimlik alır ve ilan incelemesi sıfırlanır.
+- Kalıcı kayıt durum göstergesi; kayıt başarısız olursa yedek alma uyarısı. Okunamayan eski verinin otomatik üzerine yazılması engellendi.
+- Yedek yükleme doğrulaması: 1–100 taslak, benzersiz kimlikler ve geçerli aktif taslak. Depolamaya yazma başarısızsa mevcut taslaklar korunur.
+- Kurulum durum göstergesi ve PWA servis çalışanı önbelleğinin kapsam bazlı izolasyonu. Yalnız uygulama statik dosyaları önbelleğe alınır; diğer projelerin önbellekleri ve API istekleri etkilenmez.
+- Mevcut tasarım, PNG, mockup, fiyat ve ilan işlevleri korunur. Canlı bağlantı kapalı.
+
+## Doğrulama
+- Node: inline JS ve servis çalışanı sözdizimi geçerli.
+- Node: 5 kontrol geçti (yerel kayıt, kimlik düzeltme, bozuk ve aşırı büyük yedek reddi, kota hatası göstergesi, kâr formülü).
+- Node: servis çalışanı simülasyonu geçti (kapsam, önbellek ayrımı, çevrimdışı geri dönüş, API hariç tutma).
+- Chromium: 360 px mobil viewport, taşma yok; taslak çoğaltma, ilan oluşturma, örnek kâr $6.84; sayfa JS hatası yok. HTML doğrudan test sayfasına enjekte edildi.
+- Gerçek HTTP navigasyonu test ortamı tarafından ERR_BLOCKED_BY_ADMINISTRATOR ile engellendi. Gerçek çevrimdışı kurulum, Android cihaz ve tarayıcı kalıcılığı uçtan uca doğrulanmadı. PNG akışı değiştirilmedi, bu tur PNG çıktısı yeniden doğrulanmadı.
+- GitHub API `utsenel/pod-studio` için 404 döndürdü. Canlı yayın/URL doğrulanmadı.
+
+## Sonraki öncelik
+Depo erişimi yeniden kontrolü; depolama kapasitesini görseller için IndexedDB ile iyileştirme, taslak arama/filtre ve toplu ilan kontrolü. Yeni paket tek kaynak kabul edilebilir; kullanıcı kaynaklarıyla çakışırsa onları koru.
