@@ -1,3 +1,10 @@
+# v0.31 — 14 Aralık 2026
+
+- v0.30 PR #14 mobil Chromium ve APK CI başarılı; main'e birleştirildi. APK bağlantısı: https://github.com/utsenel/pod-studio/actions/runs/49237575548/artifacts/16726349832
+- Araştırma varsayılanı: aynı kaynak/kapsam/tarihte Pareto fırsat katmanları, katman içinde karşılaştırılabilir büyüme ve arama/ilan sırası. Çakışan, eski ve sıfır aramalı ölçümler öncelik dışı; sıfır ilan geçerli sayıdır, oran uydurulmaz. Filtre katmanları değiştirmez.
+- Maliyet kanıtı: aynı fırsat portföyündeki fiyat ve eşleşen pazar/teklif/baskı ölçüsüne sahip fiziksel ürünler için mevcut hesapla senaryo kârı; eksik/uyumsuz/dijital durumlar ayrı. Gerçek kazanç veya satış tahmini değil; maliyet farklı ürünlerde tek sıralama puanına karıştırılmaz.
+- Web/Android toplam 40 saf JS kontrolü ve inline sözdizimi geçti. Mobil Chromium ve APK CI bekleniyor. Sonraki: fırsat portföyü için devam ettirilebilir parti kuyruğu. Canlı API/telefon doğrulanmadı.
+
 # v0.30 — 14 Aralık 2026
 
 - v0.29 PR #13 mobil Chromium ve APK başarılı; main'e birleştirildi. Doğrulanmış APK bağlantısı yenilendi.

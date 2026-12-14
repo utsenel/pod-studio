@@ -24,6 +24,7 @@ async function main(){
  await nav('research');
  const observations=[{word:'Garden gift',searches:100,competition:20,source:'marketplace',scope:'US',date:'2026-10-31'},{word:'Garden gift',searches:300,competition:30,source:'marketplace',scope:'US',date:'2026-11-30'},{word:'Flower gift',searches:500,competition:100,source:'marketplace',scope:'US',date:'2026-11-30'}];
  p.once('dialog',d=>d.accept());await p.locator('#kwImport').setInputFiles({name:'research.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:'pod-studio-research-v1',observations}))});await p.waitForFunction(()=>document.querySelector('#kwSummary').textContent.includes('2 / 2'));await saved();
+ await p.locator('#kwSort').selectOption('opportunity');assert.match(await p.locator('#keywords .listitem').first().innerText(),/Garden gift/);assert.match(await p.locator('#keywords .listitem').first().innerText(),/Fırsat önceliği 1/);assert.match(await p.locator('#keywords .listitem').first().innerText(),/Maliyet kanıtı yok/);
  await p.locator('#kwFilter').fill('garden');assert.equal(await p.locator('#keywords .listitem').count(),1);
  await p.locator('#keywords details summary').click();assert.match(await p.locator('#keywords details').innerText(),/2026-10-31/);assert.match(await p.locator('#keywords').innerText(),/200\.0%/);
  await p.locator('#kwFilter').fill('');await p.locator('#kwSort').selectOption('searches');assert.match(await p.locator('#keywords .listitem').first().innerText(),/Flower gift/);
