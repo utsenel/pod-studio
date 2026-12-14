@@ -1,3 +1,7 @@
+## v0.40 — Gerçek model bağlantı testi
+
+API bağlantısını kontrol et yalnız sunucu yapılandırmasını okur; ardından sağlayıcı/modeli seçip **Modeli test et (1 istek)** düğmesini kullan. Açık onaydan sonra yalnız sabit test mesajı gönderilir. Gerçek model yanıtı ve kimliği doğrulanır; taslak, prompt, önceki yanıt ve kontrol noktaları değişmez. Hata durumunda model/anahtar/kota veya Android eşleştirmesini kontrol et ve yeniden dene. Test de sağlayıcı kotasını ve olası ücreti tüketebilir; otomatik çağrı yok. GitHub Pages'te bu kontrol kapalıdır. Gerçek sağlayıcı erişimi ve fiziksel cihaz henüz doğrulanmadı.
+
 **v0.22:** Özel HTTPS web modu ek oturum doğrulaması olmadan kapalıdır. [Mobil PWA kurulum kılavuzu](PRIVATE-PWA.md). Native APK ve yerel sunucu akışı korunur.
 
 **Android v0.19:** [Mobil API eşleştirme](MOBILE-API.md). Aşağıdaki eski çevrimdışı APK sınırlaması v0.17 ve öncesine aittir. Sunucu sağlayıcı anahtarı kuralları değişmedi.
