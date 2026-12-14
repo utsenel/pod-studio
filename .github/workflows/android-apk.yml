@@ -43,7 +43,7 @@ jobs:
           node scripts/sync-android.cjs --check
           node tests/restore-recovery.cjs
           node tests/restore-recovery.cjs --android
-          node --test tests/llm.cjs tests/llm-listing.cjs tests/batch-seo.cjs tests/selected-export.cjs tests/research-history.cjs tests/research-context.cjs tests/seo-quality.cjs tests/portfolio.cjs tests/opportunity-ranking.cjs tests/mobile-api.cjs tests/llm-design.cjs tests/release-version.cjs tests/private-pwa.cjs
+          node --test tests/llm.cjs tests/llm-listing.cjs tests/batch-seo.cjs tests/selected-export.cjs tests/research-history.cjs tests/research-context.cjs tests/seo-quality.cjs tests/portfolio.cjs tests/opportunity-ranking.cjs tests/mobile-api.cjs tests/llm-design.cjs tests/release-version.cjs tests/private-pwa.cjs tests/mobile-bridge.cjs
       - name: Real mobile Chromium regression
         run: |
           npm install --no-save --package-lock=false playwright@1.57.0
