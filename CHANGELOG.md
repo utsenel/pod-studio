@@ -1,3 +1,9 @@
+# v0.33 — 14 Aralık 2026
+
+- v0.32 PR #16 mobil Chromium ve APK CI başarılı; main'e birleştirildi. APK: https://github.com/utsenel/pod-studio/actions/runs/49256619527/artifacts/16735587333
+- Fırsat/ürün/hedef kitle bazlı 1–50 benzersiz metin hedefi; IndexedDB ve JSON yedeğinde kalıcı, mevcut taslaklardan hesaplanan 1–5 fikir partileri. Önceki metinler prompt boyutu dahilinde eklenir; tüm portföy tekrar kontrolü, kapasite ve eski yanıt koruması. Kullanıcı onayı, manuel mod ve mevcut taslaklar korunur.
+- Web/Android yeni 34 saf JS kontrolü ve iki inline sözdizimi başarılı; mobil regresyon CI'a eklendi, sonuç bekleniyor. Canlı Pages/telefon/API doğrulanmadı. Sonraki: parti yanıtı güvenli kayıt/geri dönüş ve otomasyon adımlarını tek ekranda devam ettirme.
+
 # v0.32 — 14 Aralık 2026
 
 - v0.31 PR #15 gerçek mobil Chromium ve APK başarılı; main'e birleştirildi.
