@@ -37,3 +37,7 @@ SEO görevini seç, JSON yanıtını üret veya ChatGPT'den yapıştır. İlan �
 ## v0.18 — AI fikrinden yeni tipografi tasarımı
 
 Tasarım ekranından AI görevine geç, promptu kullan ve JSON yanıtını yapıştır. 1–5 fikirden birini seç; metin, stil ve renk önizlemesini incele. Onaydan sonra kaynak taslağa dokunmadan yeni taslak açılır; fiyat ve üretim/kargo sıfır, ilan alanları boş, AI işareti açık ve hak/inceleme onayları kapalıdır. Görsel üretim değildir; PNG mevcut tipografi editöründen alınır. Değişen yanıt veya kaynak için yeniden önizleme gerekir. Test: node --test tests/llm-design.cjs.
+
+## v0.24 — Toplu AI SEO
+
+1–5 taslak seç ve tek prompt hazırla. Yalnız seçilen ürün tipi, hedef kitle, tema ve baskı metni kullanılır; yerel kimlik ve görseller gönderilmez. Manuel ChatGPT veya mevcut onaylı API akışını kullan. Yanıtta her sıra numarası tam bir kez bulunmalı. Tüm başlık/açıklama/etiketleri incele ve onayla; değişen taslak, seçim veya promptta yeniden hazırlama gerekir. Tek kayıt kuyruğu, ilan inceleme onayı sıfırlanır, fiyat ve hak alanları korunur. Hatalı ya da eksik yanıt tümüyle reddedilir. API çıktı sınırı nedeniyle kısa yanıt istenir; gerekirse daha az taslak seç. Etsy'ye yayın yapılmaz.

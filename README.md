@@ -1,4 +1,4 @@
-# POD Studio v0.23
+# POD Studio v0.24
 
 **Android:** [Son başarılı derlemeler](https://github.com/utsenel/pod-studio/actions/workflows/android-apk.yml) → Artifacts → POD-Studio-Android. Debug APK; JSON yedeği al. Fiziksel kurulum teyit edilmedi.
 
@@ -64,3 +64,5 @@ Ana panel → Uygulama sürümü → Güncellemeyi kontrol et. Yeni yayın varsa
 Ücretsiz Pages manuel modda kalır; kendi kimlik doğrulamalı HTTPS adresinden PWA ve model API'si kullanılabilir. Kurulum ve varsayılan kapalı güvenlik katmanı: [PRIVATE-PWA.md](docs/PRIVATE-PWA.md).
 
 AI tasarım önizlemesinde tek fikri veya tüm 1–5 fikri ayrı yerel taslaklara dönüştür. Kaynak korunur; fiyat ve hak onayları yeni taslaklarda sıfırlanır. Yayın yapılmaz.
+
+Toplu AI SEO: Ayarlar → Yapay zekâ → Toplu AI ilan metni. 1–5 taslak seç, promptu hazırla, JSON yanıtını incele, açık onayla yerel kaydet. Gerçek yayın yok.

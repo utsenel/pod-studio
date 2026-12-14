@@ -1,3 +1,9 @@
+# v0.24 — 14 Aralık 2026
+
+- v0.23 gerçek mobil Chromium ve Android APK CI başarılı, PR #8 main'e alındı. APK bağlantısı güncellendi.
+- Seçilen 1–5 taslağa toplu AI SEO promptu, numaralı JSON yanıtı, tüm ilanlar için önizleme ve açık onay. Yanlış/eksik/tekrarlanan sıra, hatalı etiket ve değişmiş taslak reddi. Yerel kimlik ve görsel prompta eklenmez. Fiyat, görsel, hak alanları korunur; inceleme onayı sıfırlanır. Tek kayıt kuyruğu, başarısız kayıt uyarısı. Yayın yok.
+- Web/Android eşitlendi, parser/izolasyon ve gerçek mobil regresyon testleri eklendi. Canlı Pages, fiziksel telefon ve özel API doğrulanmadı. Sonraki: seçilebilir yerel ilan ihracatı ve Etsy uygunluk kontrolü.
+
 # v0.23 — 14 Aralık 2026
 
 - v0.22 sunucu, mobil Chromium ve Android APK CI başarılı; PR #7 main'e birleştirildi.
