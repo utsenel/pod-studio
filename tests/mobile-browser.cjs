@@ -20,7 +20,7 @@ async function main(){
  const nav=id=>p.locator('.nav [data-go="'+id+'"]').click();
  const saved=()=>p.waitForFunction(()=>document.querySelector('#globalSaveStatus').textContent.includes('IndexedDB'));
  await p.goto(address);await saved();await p.waitForFunction(()=>!!navigator.serviceWorker.controller);assert.equal(await p.locator('#installAddress').inputValue(),address);assert.equal(await p.locator('#updateStatus').textContent(),'Sürüm v'+version+' · Henüz kontrol edilmedi.');
- assert.equal(await p.locator('#verifiedApk').isVisible(),Date.now()<Date.parse('2026-12-21T06:32:48Z'));
+ assert.equal(await p.locator('#verifiedApk').isVisible(),Date.now()<Date.parse('2026-12-21T09:41:26Z'));
  await nav('research');
  const observations=[{word:'Garden gift',searches:100,competition:20,source:'marketplace',scope:'US',date:'2026-10-31'},{word:'Garden gift',searches:300,competition:30,source:'marketplace',scope:'US',date:'2026-11-30'},{word:'Flower gift',searches:500,competition:100,source:'marketplace',scope:'US',date:'2026-11-30'}];
  p.once('dialog',d=>d.accept());await p.locator('#kwImport').setInputFiles({name:'research.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:'pod-studio-research-v1',observations}))});await p.waitForFunction(()=>document.querySelector('#kwSummary').textContent.includes('2 / 2'));await saved();
@@ -39,7 +39,10 @@ async function main(){
  await p.locator('#llmAnswer').fill(JSON.stringify(portfolioDesign));await p.locator('#llmPreviewDesign').click();await p.locator('#llmDesignConfirm').check();await p.locator('#llmApplyDesign').click();await saved();
  assert.ok(await p.locator('#home').isVisible());assert.match(await p.locator('#portfolioStatus').textContent(),/2 taslak · 1 tasarım var/);assert.equal(await p.locator('#projects .listitem').count(),2);
  const queueKey=await p.locator('#portfolioFilter').inputValue();assert.match(await p.locator('#portfolioQueueStatus').innerText(),/1 SEO bekliyor/);
+ await p.locator('#campaignTarget').fill('6');await p.locator('#campaignSave').click();await saved();
  await p.reload();await saved();await p.locator('#portfolioFilter').selectOption(queueKey);assert.match(await p.locator('#portfolioQueueStatus').innerText(),/1 SEO bekliyor/);
+ assert.equal(await p.locator('#campaignTarget').inputValue(),'6');assert.match(await p.locator('#campaignStatus').textContent(),/1\/6 benzersiz metin/);
+ await p.locator('#campaignNext').click();assert.match(await p.locator('#llmPrompt').inputValue(),/exactly 5 NEW/);assert.match(await p.locator('#llmPrompt').inputValue(),/ORIGINAL GARDEN/);assert.ok(await p.locator('#llmApiControls').isHidden());await p.locator('#llmPrompt').fill('');await nav('home');
  await p.locator('#portfolioNext').click();assert.ok(await p.locator('#connect').isVisible());assert.ok((await p.locator('#llmPrompt').inputValue()).includes('ORIGINAL GARDEN'));
  await p.locator('#llmPrompt').fill('');await nav('home');
  await p.locator('#portfolioSeo').click();assert.equal(await p.locator('#llmBatchChoices input:checked').count(),1);assert.match(await p.locator('#llmBatchChoices label').filter({has:p.locator('input:checked')}).textContent(),/Portfolio garden/);
