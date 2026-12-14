@@ -1,4 +1,4 @@
-# POD Studio v0.27
+# POD Studio v0.28
 
 **Android:** [Son başarılı derlemeler](https://github.com/utsenel/pod-studio/actions/workflows/android-apk.yml) → Artifacts → POD-Studio-Android. Debug APK; JSON yedeği al. Fiziksel kurulum teyit edilmedi.
 
@@ -68,3 +68,5 @@ AI tasarım önizlemesinde tek fikri veya tüm 1–5 fikri ayrı yerel taslaklar
 Toplu AI SEO: Ayarlar → Yapay zekâ → Toplu AI ilan metni. 1–5 taslak seç, promptu hazırla, JSON yanıtını incele, açık onayla yerel kaydet. Gerçek yayın yok.
 
 Araştırma v0.26: grup içinde kelime filtresi, arama/ilan, arama hacmi, rakip ilan ve karşılaştırılabilir arama değişimi sıralaması. Her kelimenin aynı kaynak/kapsam ölçüm geçmişi açılabilir. Çakışan veya örtüşen ölçümler trend hesabında kullanılmaz; eksik oran ve yüzde sona gider. Canlı veri veya satış tahmini değildir.
+
+Araştırma bağlamlı AI (v0.28): araştırmadan açılmış taslağın Tasarım ekranında Araştırmayla fikir geliştir veya Araştırmayla SEO hazırla. Yalnız kendi başlangıç ölçümü ve varsa aynı kapsamda çakışmayan dönem karşılaştırması düzenlenebilir prompta eklenir. Tema değişmişse veya ölçüm çakışıyorsa kullanılmaz. Normal AI seçenekleri değişmez. Otomatik gönderim/yayın yok; ölçümler satış garantisi veya canlı doğrulanmış veri değildir.
