@@ -17,6 +17,7 @@ on:
       - 'tests/portfolio.cjs'
       - 'tests/opportunity-ranking.cjs'
       - 'tests/mobile-api.cjs'
+      - 'tests/MobileConnectionErrorsTest.java'
       - 'tests/llm-design.cjs'
       - 'tests/vector-art.cjs'
       - 'tests/mobile-browser.cjs'
@@ -55,6 +56,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Verify native LLM connection diagnostics
+        run: |
+          mkdir -p /tmp/pod-native-test
+          javac --release 17 -d /tmp/pod-native-test android/app/src/main/java/com/podstudio/mobile/MobileConnectionErrors.java tests/MobileConnectionErrorsTest.java
+          java -cp /tmp/pod-native-test com.podstudio.mobile.MobileConnectionErrorsTest
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
