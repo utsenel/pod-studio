@@ -42,6 +42,7 @@ async function main(){
  await p.locator('#campaignTarget').fill('6');await p.locator('#campaignSave').click();await saved();
  await p.reload();await saved();await p.locator('#portfolioFilter').selectOption(queueKey);assert.match(await p.locator('#portfolioQueueStatus').innerText(),/1 SEO bekliyor/);
  assert.equal(await p.locator('#campaignTarget').inputValue(),'6');assert.match(await p.locator('#campaignStatus').textContent(),/1\/6 benzersiz metin/);
+ assert.match(await p.locator('#campaignWorkflowStatus').innerText(),/1 SEO/);await p.locator('#campaignWorkflowNext').click();assert.ok(await p.locator('#connect').isVisible());assert.match(await p.locator('#llmPrompt').inputValue(),/ORIGINAL GARDEN/);await p.locator('#llmPrompt').fill('');await nav('home');
  await p.locator('#campaignNext').click();assert.match(await p.locator('#llmPrompt').inputValue(),/exactly 5 NEW/);assert.match(await p.locator('#llmPrompt').inputValue(),/ORIGINAL GARDEN/);assert.ok(await p.locator('#llmApiControls').isHidden());await p.locator('#llmPrompt').fill('');await nav('home');
  await p.locator('#portfolioNext').click();assert.ok(await p.locator('#connect').isVisible());assert.ok((await p.locator('#llmPrompt').inputValue()).includes('ORIGINAL GARDEN'));
  await p.locator('#llmPrompt').fill('');await nav('home');
