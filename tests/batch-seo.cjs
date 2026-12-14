@@ -27,14 +27,17 @@ async function apiBatchChecks(html,assert){
  const source={id:'one',text:'original'},data={projects:[source],campaignGoals:[]},plan={source,target:5,count:2};
  let campaignPrepared=scenario.kind==='design'?{key:'k',id:'one',target:5,count:2,prompt:'batch'}:null;
  let batchSeoPrepared=scenario.kind==='seo'?[{target:source}]:null;
- let llmBusy=false,llmReady=true,nativeLlm=true;
+ let llmBusy=false,llmReady=true,nativeLlm=true,llmDesignSaving=false,llmListingSaving=false,blockedStore=!!scenario.blocked,db={};
  const current=()=>source,designFingerprint=p=>p.text,campaignPlan=()=>plan,campaignPrompt=()=>({prompt:'batch'}),batchSeoCurrent=()=>!scenario.stale&&source.text==='original',batchSeoPrompt=()=> 'batch';
  const llmHint=()=>{},llmStatus=s=>state.status=s,clearLlmListing=()=>{},clearLlmDesign=()=>{},clearBatchSeo=()=>{},confirm=()=>true;
+ const parseLlmDesign=()=>[{}],validateCampaignResponse=()=>{},makeCampaignCheckpoint=()=>({key:'k',ideas:[{}]}),makeSeoCheckpoint=()=>{if(scenario.ineligible)throw Error('ineligible');return {ids:['one'],rows:[{}]}},renderCampaignProgress=()=>{},renderSeoCheckpoint=()=>{},save=async()=>{state.saves=(state.saves||0)+1;return !scenario.saveFail};
+ if(scenario.existing)data[scenario.kind==='design'?'campaignCheckpoint':'seoCheckpoint']={original:true};
+ $('llmKeepBatch').checked=!!scenario.keep;
  const nativeLlmCall=async()=>{state.calls++;if(scenario.changed)source.text='modified';if(scenario.error)throw Error('mock');return {text:'valid model response',model:'fixture'}};
  $('llmPrompt').value='batch';$('llmProvider').value='custom';$('llmConsent').checked=!scenario.noConsent;$('llmAnswer').value='old response';
  if(scenario.stale&&scenario.kind==='design')plan.target=6;
  `;
- const finish=`return (async()=>{await $('llmSend').onclick();return {...state,answer:$('llmAnswer').value,consent:$('llmConsent').checked,busy:llmBusy}})();`;
+ const finish=`return (async()=>{await $('llmSend').onclick();return {...state,answer:$('llmAnswer').value,consent:$('llmConsent').checked,keep:$('llmKeepBatch').checked,busy:llmBusy,checkpoint:data.campaignCheckpoint||data.seoCheckpoint,locked:llmDesignSaving||llmListingSaving}})();`;
  const run=scenario=>new Function('scenario',setup+code+finish)(scenario);
  for(const kind of ['design','seo']){
   let r=await run({kind});assert.equal(r.calls,1);assert.deepEqual(r.previews,[kind==='design'?'llmPreviewDesign':'llmBatchPreviewButton']);assert.equal(r.answer,'valid model response');assert.equal(r.consent,false);assert.equal(r.busy,false);assert.match(r.status,/ayrı onay/);
@@ -43,8 +46,15 @@ async function apiBatchChecks(html,assert){
   r=await run({kind,changed:true});assert.equal(r.calls,1);assert.deepEqual(r.previews,[]);assert.equal(r.answer,'old response');assert.match(r.status,/önceki yanıt korundu/);
   r=await run({kind,error:true});assert.equal(r.calls,1);assert.deepEqual(r.previews,[]);assert.equal(r.answer,'old response');assert.equal(r.busy,false);
   r=await run({kind,invalid:true});assert.equal(r.calls,1);assert.equal(r.previews.length,1);assert.match(r.status,/önizleme doğrulanamadı/);
+  r=await run({kind,keep:true});assert.equal(r.calls,1);assert.equal(r.saves,1);assert.equal(r.keep,false);assert.equal(r.locked,false);assert.match(r.status,/bu cihazda kaydedildi/);
+  r=await run({kind,keep:true,existing:true});assert.equal(r.saves,undefined);assert.deepEqual(r.checkpoint,{original:true});
+  r=await run({kind,keep:true,invalid:true});assert.equal(r.saves,undefined);assert.equal(r.checkpoint,undefined);
+  r=await run({kind,keep:true,changed:true});assert.equal(r.saves,undefined);
+  r=await run({kind,keep:true,blocked:true});assert.equal(r.saves,undefined);
+  r=await run({kind,keep:true,saveFail:true});assert.equal(r.saves,1);assert.equal(r.locked,false);assert.match(r.status,/kalıcı kayıt doğrulanmadı/);
  }
- const manual=await run({kind:'other'});assert.equal(manual.calls,1);assert.deepEqual(manual.previews,[]);assert.equal(manual.answer,'valid model response');
+ const ineligible=await run({kind:'seo',keep:true,ineligible:true});assert.equal(ineligible.saves,undefined);assert.match(ineligible.status,/uygun değil/);
+ const manual=await run({kind:'other',keep:true});assert.equal(manual.saves,undefined);assert.equal(manual.calls,1);assert.deepEqual(manual.previews,[]);assert.equal(manual.answer,'valid model response');
 }
 
 for(const file of ['index.html','android/app/src/main/assets/index.html'])test(file+' explicit paid batch request auto-preview and stale isolation',async()=>{await apiBatchChecks(fs.readFileSync(path.join(__dirname,'..',file),'utf8'),assert)});
