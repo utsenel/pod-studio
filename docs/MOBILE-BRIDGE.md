@@ -33,6 +33,16 @@ node --env-file="$HOME/.pod-mobile.env" backend/mobile-bridge.cjs
 
 İlk komut sadece yapılandırmayı, sertifika adresini/süresini ve anahtar eşleşmesini kontrol eder; Android güven zinciri veya gerçek model erişimi testi değildir. İkinci komut yalnız belirtilen özel IPv4/portu dinler; başka hizmetleri değiştirmez. Kalıcı servis gerekiyorsa mevcut sunucu yöneticinle ayrı servis olarak çalıştır.
 
+## Model çağrısı yapmadan çalışan köprüyü doğrula
+
+Köprü çalışırken aynı özel ağdaki yetkili Node 22 ortamında mevcut özel env dosyasıyla:
+
+```sh
+node --env-file="$HOME/.pod-mobile.env" backend/mobile-probe.cjs
+```
+
+Bu komut HTTPS güven zinciri, gerçek config rotası, mobil eşleştirme ve sunucudaki sağlayıcı listesini kontrol eder. Yalnız sağlayıcı kimlikleri gösterilir; API anahtarı, eşleştirme kodu ve yanıt gövdesi yazdırılmaz. TLS güveni atlanmaz, yönlendirme takip edilmez ve model çağrısı yapılmaz. Başarılı olsa bile fiziksel telefon ve canlı model kabulü değildir. Kendi sunucunda ağ erişimini doğrulamadan telefon kurulumuna geçme. Yerel test: `node --test tests/mobile-probe.cjs` (taklit HTTP yanıtları).
+
 ## Android kabul testi
 
 1. Güncel APK → Ayarlar → Mobil API bağlantısı → özel HTTPS adresi ve ayrı mobil eşleştirme kodu.
