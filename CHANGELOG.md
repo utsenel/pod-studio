@@ -1,3 +1,13 @@
+# v0.40 — 14 Aralık 2026
+
+- v0.39 PR #23 doğrulanan head 7f57e225 üzerinde kaynak, gerçek mobil Chromium ve APK CI başarılı (https://github.com/utsenel/pod-studio/actions/runs/49337425371); main'e birleştirildi.
+- Ayarlar: yapılandırma kontrolü ile gerçek model denemesi ayrıldı. Seçili modele tek sabit ve taslaksız test mesajı, açık olası ücret onayı, model kimliği ve yanıt doğrulaması, hata/yeniden deneme; mevcut taslak/prompt/yanıt korunur. Android aynı güvenli native köprüyü kullanır. Pages manuel mod korunur.
+- Yeni Chromium testi gerçek yerel backend ve tamamen sahte upstream ile model bağlantısı/ret/hata/tekrar ve tasarım→SEO akışını sınar. Canlı sağlayıcı veya fiziksel Android doğrulaması değildir; CI sonucu bekleniyor. Sonraki: tek kampanya onayıyla kalıcı otomatik yürütme; gerçek özel backend kurulum ve model bağlantısı kullanıcı yetkisi gerektirir.
+
+# v0.39–v0.38 — 14 Aralık 2026
+
+- PR #22 ve #23: mevcut parti doğrulayıcılarıyla otomatik önizleme ve isteğe bağlı yerel kontrol noktası; kapsam değişiminde uygulanmaz, eski kayıt korunur.
+
 # v0.37 — 14 Aralık 2026
 
 - v0.36 PR #20 Android APK CI başarılı (https://github.com/utsenel/pod-studio/actions/runs/49299318785); main'e birleştirildi.
