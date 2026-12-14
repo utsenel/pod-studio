@@ -1,3 +1,9 @@
+# v0.23 — 14 Aralık 2026
+
+- v0.22 sunucu, mobil Chromium ve Android APK CI başarılı; PR #7 main'e birleştirildi.
+- AI tasarım önizlemesinden tek fikir veya tüm 1–5 fikir: ayrı renk/metin önizlemeleri, seçim değiştiğinde yeniden onay, toplu kapasite kontrolü (100 taslak), kaynak taslağın korunması, yeni taslaklarda maliyet/fiyat ve hak/ilan onayı sıfırlama. Tek IndexedDB kayıt kuyruğu kullanılır; başarısız kayıt açıkça belirtilir. Gerçek ilan veya model çağrısı yapılmaz.
+- Web ve Android kaynakları eşitlendi, sürüm/cache 0.23, Node parser/izolasyon ve mobil Chromium toplu kayıt regresyonları genişletildi. Canlı Pages, fiziksel cihaz ve özel API köprüsü teyidi bekliyor. Sonraki: toplu ilan metni hazırlama ve daha seçilebilir yerel ihracat.
+
 # v0.22 — 14 Aralık 2026
 
 - v0.21 CI başarılı, PR #6 main'e birleştirildi; doğrulanmış v0.21 APK bağlantısı güncellendi.

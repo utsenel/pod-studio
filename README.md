@@ -1,6 +1,6 @@
-# POD Studio v0.21
+# POD Studio v0.23
 
-**Android:** v0.16 APK [doğrulanmış derleme](https://github.com/utsenel/pod-studio/actions/runs/49148232358/artifacts/16690277233) (20 Aralık 2026 21:41 TSİ’ye kadar, GitHub girişi gerekebilir). Sonraki sürümler için Actions → Android APK → başarılı main derlemesi. Debug APK; JSON yedeği al. Fiziksel kurulum teyit edilmedi.
+**Android:** [Son başarılı derlemeler](https://github.com/utsenel/pod-studio/actions/workflows/android-apk.yml) → Artifacts → POD-Studio-Android. Debug APK; JSON yedeği al. Fiziksel kurulum teyit edilmedi.
 
 **İsteğe bağlı LLM:** Ayarlar → Yapay zekâ. Manuel ChatGPT modu ücretsiz PWA ve APK'da; OpenAI/OpenRouter/Groq/özel uyumlu API için sunucu tarafı ortam değişkenleri ve isteğe bağlı kimlik doğrulamalı özel HTTPS erişimi. [Kurulum ve güvenlik](docs/LLM.md).
 
@@ -62,3 +62,5 @@ Ana panel → Uygulama sürümü → Güncellemeyi kontrol et. Yeni yayın varsa
 
 ### v0.22 — Telefonda özel PWA API
 Ücretsiz Pages manuel modda kalır; kendi kimlik doğrulamalı HTTPS adresinden PWA ve model API'si kullanılabilir. Kurulum ve varsayılan kapalı güvenlik katmanı: [PRIVATE-PWA.md](docs/PRIVATE-PWA.md).
+
+AI tasarım önizlemesinde tek fikri veya tüm 1–5 fikri ayrı yerel taslaklara dönüştür. Kaynak korunur; fiyat ve hak onayları yeni taslaklarda sıfırlanır. Yayın yapılmaz.
