@@ -1,4 +1,4 @@
-# POD Studio v0.37
+# POD Studio v0.38
 
 **Android:** [Son başarılı derlemeler](https://github.com/utsenel/pod-studio/actions/workflows/android-apk.yml) → Artifacts → POD-Studio-Android. Debug APK; JSON yedeği al. Fiziksel kurulum teyit edilmedi.
 
@@ -97,3 +97,6 @@ Toplu SEO yanıtını önizle → boş ilanlı, görselsiz tipografi taslakları
 
 ### v0.37 — Kampanyada kayıtlı partiden devam
 Panel → Portföy → Kampanya → Sıradaki iş: aynı kampanyaya ait doğrulanmış SEO kaydı varsa önce onu, yoksa doğrulanmış tasarım kaydını açar. Karışık kampanyalı SEO kayıtları yalnız Yapay zekâ ekranından manuel açılır. Kayıtlı yanıtı tekrar modele göndermeden incele; taslak/ilan değişiklikleri açık onay gerektirir. Kayıt yoksa normal iş sırasına döner. Yeni API çağrısı veya yayın yapılmaz.
+
+
+v0.38: Panelden hazırlanan tasarım veya toplu SEO partisi için yapılandırılmış API'de açık ücret onayıyla tek isteği gönder. Yanıt aynı partiye aitse mevcut doğrulayıcı ile otomatik inceleme açılır; yerel kayıt, değişiklik ve yayın otomatik yapılmaz. İstek öncesi/sonrası kapsam değişirse eski yanıt korunur, otomatik tekrar yoktur. Manuel ChatGPT modu değişmez. Sonraki: doğrulanmış yanıtın açık kullanıcı tercihiyle dayanıklı kontrol noktası ve tedarikçi karşılaştırması.
