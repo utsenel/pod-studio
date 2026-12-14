@@ -1,4 +1,4 @@
-# POD Studio v0.36
+# POD Studio v0.37
 
 **Android:** [Son başarılı derlemeler](https://github.com/utsenel/pod-studio/actions/workflows/android-apk.yml) → Artifacts → POD-Studio-Android. Debug APK; JSON yedeği al. Fiziksel kurulum teyit edilmedi.
 
@@ -93,3 +93,7 @@ v0.35: Kampanya tasarım partisi oluşturulduktan sonra Ayarlar'da **Kampanya fi
 
 ### v0.36 — Yerel toplu SEO parti kaydı
 Toplu SEO yanıtını önizle → boş ilanlı, görselsiz tipografi taslakları için parti kaydet. Bağlantı/Yapay zekâ ekranından kayıtlı partiye dön veya sil. Bir parti saklanır, 1–5 öneri; kayıt ve genel JSON yedeği cihazda tutulur. Taslak değişir, silinir veya ilan doldurulursa kayıt geçersizleşir. Yeniden açma uygulama veya yayın onayı değildir; tüm ilan metinlerini kaydetmek için tekrar açık onay gerekir. Görselli veya dolu ilanlarda normal manuel önizleme çalışır. Gerçek API çağrısı yapılmaz.
+
+
+### v0.37 — Kampanyada kayıtlı partiden devam
+Panel → Portföy → Kampanya → Sıradaki iş: aynı kampanyaya ait doğrulanmış SEO kaydı varsa önce onu, yoksa doğrulanmış tasarım kaydını açar. Karışık kampanyalı SEO kayıtları yalnız Yapay zekâ ekranından manuel açılır. Kayıtlı yanıtı tekrar modele göndermeden incele; taslak/ilan değişiklikleri açık onay gerektirir. Kayıt yoksa normal iş sırasına döner. Yeni API çağrısı veya yayın yapılmaz.

@@ -1,3 +1,9 @@
+# v0.37 — 14 Aralık 2026
+
+- v0.36 PR #20 Android APK CI başarılı (https://github.com/utsenel/pod-studio/actions/runs/49299318785); main'e birleştirildi.
+- Kampanya sıradaki iş düğmesi, aynı kapsamdaki geçerli SEO veya tasarım kontrol noktasını yeni prompt yerine açar. Öncelik SEO, ardından tasarım; karışık kampanyalı SEO yalnız manuel olarak açılır. Var olan önizleme/onay, veri modeli ve ücretsiz mod korunur. Yeni API çağrısı veya yayın yok.
+- 12 saf yönlendirme kontrolü araç ortamında başarılı; Web/Android toplam 24 kaynak içi kontrol ve mobil yeniden açma senaryosu CI'a eklendi, sonuç bekleniyor. Sonraki: tek kampanyada açık model çalıştırma onayını ve güvenli hata yönetimini birleştirme. Canlı Pages/telefon/API doğrulanmadı.
+
 # v0.36 — 14 Aralık 2026
 
 - v0.35 PR #19 ilk CI hatasından sonra düzeltilen head 80e7f976 üzerinde gerçek mobil Chromium ve APK başarılı; main'e alındı (https://github.com/utsenel/pod-studio/actions/runs/49287684347).
