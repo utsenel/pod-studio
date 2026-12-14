@@ -12,3 +12,13 @@ test('optional backend serves real version JSON without cache or credentials',as
  const {createServer}=require('../backend/server.cjs');const server=createServer({llmEnv:{}});await new Promise(r=>server.listen(0,'127.0.0.1',r));
  try{const r=await fetch('http://127.0.0.1:'+server.address().port+'/version.json');assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store');assert.deepEqual(await r.json(),JSON.parse(read('version.json')))}finally{await new Promise(r=>server.close(r))}
 });
+
+test('initial update status is derived from APP_VERSION, not stale static markup',()=>{
+ const html=read('index.html'),version=JSON.parse(read('version.json')).version;
+ assert.match(html,/<p class="status" id="updateStatus" role="status">Sürüm bilgisi hazırlanıyor…<\/p>/);
+ const begin=html.indexOf('const APP_VERSION='),end=html.indexOf("$('pwaUpdateCard').hidden",begin);
+ assert.ok(begin>=0&&end>begin);
+ const state={textContent:''};new Function('$',html.slice(begin,end))(id=>{assert.equal(id,'updateStatus');return state});
+ assert.equal(state.textContent,'Sürüm v'+version+' · Henüz kontrol edilmedi.');
+ const mobile=read('tests/mobile-browser.cjs');assert.ok(mobile.includes("const nextVersion='0.'+(Number(version.slice(2))+1)"));assert.ok(mobile.includes("version=JSON.parse(fs.readFileSync(path.join(root,'version.json')"));
+});
