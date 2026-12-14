@@ -1,3 +1,9 @@
+# v0.41 — mobil bağlantı kurtarma adayı (sürüm numarası değişmedi)
+
+- PR #25 tam head SHA 6c88a06288eb74921edd50b2172a4fd22587b5ea Android APK, kaynak ve mobil Chromium CI başarılı; main'e 28bb701871ddfc1aea8ed7e7dae89e604b966daf olarak birleştirildi. Canlı kullanıcı kabulü başarısız; MVP açık.
+- Ayrı, yalnız native Android LLM HTTPS giriş noktası mevcut LLM işleyicisini kullanır; özel IPv4, mevcut TLS sertifikası, mobil kod ve sunucu tarafı sağlayıcı yapılandırması zorunlu. Başka rotalar kapalı. [Kurulum](docs/MOBILE-BRIDGE.md).
+- Yerel 3/3 test (gerçek HTTPS, taklit upstream), CI adayı. Gerçek sağlayıcı, fiziksel cihaz ve barındırma yetkisi henüz yok. Sonraki: yetkili özel sunucu/model ile bir ürünün tasarım ve ilan kabul testi; AI baskı grafiği kalitesini doğrula.
+
 # v0.41 — 14 Aralık 2026
 
 - v0.40 PR #24 head 4fdef62f: mobil Chromium/sahte upstream, kaynak ve APK CI başarılı (https://github.com/utsenel/pod-studio/actions/runs/49349856549); main'e birleştirildi.
