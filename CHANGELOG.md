@@ -1,3 +1,16 @@
+# v0.42 — çalışır mobil köprü ön kontrolü (15 Aralık 2026, sürüm numarası değişmedi)
+
+- Mevcut PR #28 üzerinde `backend/mobile-probe.cjs` eklendi. Çalışan HTTPS köprüsünün native config rotasına gerçek TLS ve eşleştirmeyle erişebilir, sağlayıcı yapılandırmasını kontrol eder; model isteği, ödeme, yayın ve sır çıktısı yok. Yerel 5/5 Node testi taklit HTTP yanıtlarıyla başarılı.
+- Önceki PR head SHA 8f94741a7ff10c09e46abc309d119c849c214985 için push/pull_request workflow sorguları ve birleşik durum boş döndü. Son commit yalnız CHANGELOG olduğu ve mevcut Android workflow push path filtreli olduğu için kesin head CI doğrulanamadı; PR birleştirilmedi. Android CI'ı PR olayında ve main push'ında çalıştıracak şekilde düzenle, yeni probe testini CI'a dahil et.
+- Gerçek kullanıcı ağı, sunucu barındırması, model hesabı ve fiziksel cihaz hâlâ doğrulanmadı. Ücretsiz/izinli özel HTTPS köprüsü kurulumu ve kullanıcı onaylı tek ürün canlı testi bir sonraki kabul kapısıdır; [kurulum](docs/MOBILE-BRIDGE.md).
+
+# v0.42 — mobil bağlantı tanısı (sürüm numarası değişmedi, 15 Aralık 2026)
+
+- PR #27 head 1f6bc594f0de4c5720e1940568b09bf0d34e1707: kaynak, mobil Chromium ve APK CI başarılı (https://github.com/utsenel/pod-studio/actions/runs/49386727257); main'e d07666b8009748bbd68f339841360cd1b74c8b7d olarak birleştirildi. Chromium modeli taklit upstream; canlı kabul değildir.
+- Android artık eşleştirme kaydı, DNS, TLS güven zinciri, bağlantı/timeout, yanlış köprü rotası, kota, sağlayıcı ayarı ve sağlayıcı kimlik/izin hatalarını ayırır. Hata gövdesinden yalnız bilinen sabit mesaj tanınır; uzak hata metni ve sırlar WebView'e yansıtılmaz. Otomatik yeniden çağrı yok.
+- 14 bağımsız Java tanı kontrolü yerelde geçti; aynı kontrol Android CI'a eklendi. APK ve gerçek cihaz testi bekleniyor.
+- Canlı kullanım için yetkili özel HTTPS köprüsü ve kendi model hesabının sunucuda yapılandırılması gerekir; [kurulum](docs/MOBILE-BRIDGE.md). Sonraki kapı gerçek modelle tek PNG + ilan kabulü; Pages, gerçek model ve cihaz doğrulanmadan MVP açık kalır.
+
 # v0.42 — tek ürün AI grafik + ilan kurtarma adayı (14 Aralık 2026)
 
 - PR #26 head 183559fc6a1609ecaf3cf11ccb6b6707ab2fd55b: kaynak, mobil Chromium ve APK CI başarılı (https://github.com/utsenel/pod-studio/actions/runs/49376177431); main'e 578464b9cb6353605fa3e7cdf00e066bd9dadfae olarak birleştirildi. Gerçek model/telefon hâlâ engelli.
