@@ -1,3 +1,9 @@
+# v0.36 — 14 Aralık 2026
+
+- v0.35 PR #19 ilk CI hatasından sonra düzeltilen head 80e7f976 üzerinde gerçek mobil Chromium ve APK başarılı; main'e alındı (https://github.com/utsenel/pod-studio/actions/runs/49287684347).
+- Toplu SEO önizlemesinden açık seçimle 1–5 boş ilanlı, görselsiz tipografi taslağına ait doğrulanmış önerileri yerel kontrol noktası olarak kaydet, yeniden aç, incele veya sil. Taslak/yanıt değişimi kontrolü; eski ilanlar ezilmez, devamda tekrar onay gerekir. Raw yanıt, API anahtarı veya prompt kaydedilmez; genel yedeğe dahil. Görselli ve dolu ilanlar normal manuel akışta kalır.
+- Web/Android 34 yeni saf JS kontrolü ve inline sözdizimi başarılı. Gerçek mobil yeniden açma senaryosu CI'a eklendi; sonuç bekleniyor. Sonraki: tek kampanya kuyruğundan kayıtlı SEO partisine doğrudan devam ve isteğe bağlı backend otomasyonunda açık çağrı onayı. Canlı API/telefon doğrulanmadı; ücretli çağrı yok.
+
 # v0.35 — 14 Aralık 2026
 
 - v0.34 PR #18 Android APK workflow başarılı; main'e birleştirildi (https://github.com/utsenel/pod-studio/actions/runs/49276904607).
