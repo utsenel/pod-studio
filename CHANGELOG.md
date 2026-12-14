@@ -1,3 +1,9 @@
+# v0.34 — 14 Aralık 2026
+
+- v0.33 PR #17 Android APK workflow başarılı; main'e birleştirildi (https://github.com/utsenel/pod-studio/actions/runs/49267110676).
+- Kampanyaya özgü birleşik sonraki adım: boş SEO → kalan tasarım hedefi → yerel inceleme; diğer ürün/kitleler dışarıda, kapasite ve hedef yok durumu ayrı. Taslaklar üzerinden yeniden hesaplanır; mevcut prompt ve onaylar korunur, yayın yok.
+- Web/Android 24 yeni saf JS kontrolü, inline sözdizimi ve kaynak eşitliği kontrol edildi. Mobil regresyon CI'a eklendi; sonuç bekleniyor. Sonraki: kesintiye dayanıklı parti yanıtı ve güvenli yeniden deneme. Canlı Pages/telefon/API doğrulanmadı.
+
 # v0.33 — 14 Aralık 2026
 
 - v0.32 PR #16 mobil Chromium ve APK CI başarılı; main'e birleştirildi. APK: https://github.com/utsenel/pod-studio/actions/runs/49256619527/artifacts/16735587333

@@ -1,4 +1,4 @@
-# POD Studio v0.33
+# POD Studio v0.34
 
 **Android:** [Son başarılı derlemeler](https://github.com/utsenel/pod-studio/actions/workflows/android-apk.yml) → Artifacts → POD-Studio-Android. Debug APK; JSON yedeği al. Fiziksel kurulum teyit edilmedi.
 
@@ -84,3 +84,5 @@ Satış hazırlık kuyruğu (v0.32): Panelde fırsat portföyü seç. Kaydedilmi
 
 
 Üretim hedefi (v0.33): fırsat portföyü → ürün/hedef kitle → 1–50 benzersiz baskı metni hedefini kaydet. Hedef yedekte ve IndexedDB'de saklanır; mevcut taslaklardan kalan sayı hesaplanır. Her tur 1–5 yeni fikir için önceki metinleri içeren sınırlı prompt hazırlanır, tüm tekrarlar kayıtta kontrol edilir. Manuel veya açık onaylı API modu, yeni yanıtın önizlemesi ve yerel kayıt onayı zorunludur. Bu henüz arka planda otonom LLM yürütme veya gerçek yayın değildir.
+
+Kampanya akışı (v0.34): seçili fırsat, ürün ve hedef kitle için Sıradaki kampanya adımı düğmesi boş SEO partisini, yeni tasarım partisini veya incelemeyi sırayla açar. Hedef tamamlanmadan veya kapasite dolduğunda tamamlandı gösterilmez; diğer ürün/kitleler karışmaz. Kayıtlı taslaklardan yeniden hesaplanır. Manuel AI ve açık onaylar korunur; otomatik çağrı/yayın yok.
