@@ -1,3 +1,9 @@
+# v0.28 — 14 Aralık 2026
+
+- v0.27 PR #11 mobil Chromium ve APK CI başarılı; main'e birleştirildi. Doğrulanmış v0.27 APK bağlantısı yenilendi.
+- Araştırma kökenli taslakta açık seçimle AI tasarım ve SEO promptuna yalnız kendi başlangıç ölçümü ve varsa aynı kaynak/kapsamda çakışmayan dönem değişimi eklenir. Tema değişimi, ölçüm çakışması, belirsiz yüzde kontrolü; metriklerin alıcıya yönelik metne taşınmaması talimatı. Normal AI akışı, JSON şeması ve manuel PWA korunur. Otomatik gönderim yok.
+- Web/Android 30 saf JS kontrolü başarılı; CI ve mobil senaryo eklendi. Canlı Pages, fiziksel telefon ve sağlayıcı doğrulanmadı. Sonraki: yerel SEO kontrolü ve izinli katalog bağlantı UX'i.
+
 # v0.27 — 14 Aralık 2026
 
 - v0.26 PR #11 gerçek mobil Chromium testi, yeniden açılışta eski v0.25 statik durum yazısı nedeniyle başarısız oldu; APK adımı atlandı, main v0.25 olarak korundu.

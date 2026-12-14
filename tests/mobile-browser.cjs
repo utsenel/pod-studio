@@ -20,13 +20,20 @@ async function main(){
  const nav=id=>p.locator('.nav [data-go="'+id+'"]').click();
  const saved=()=>p.waitForFunction(()=>document.querySelector('#globalSaveStatus').textContent.includes('IndexedDB'));
  await p.goto(address);await saved();await p.waitForFunction(()=>!!navigator.serviceWorker.controller);assert.equal(await p.locator('#installAddress').inputValue(),address);assert.equal(await p.locator('#updateStatus').textContent(),'Sürüm v'+version+' · Henüz kontrol edilmedi.');
- assert.equal(await p.locator('#verifiedApk').isVisible(),Date.now()<Date.parse('2026-12-21T02:37:57Z'));
+ assert.equal(await p.locator('#verifiedApk').isVisible(),Date.now()<Date.parse('2026-12-21T04:39:46Z'));
  await nav('research');
  const observations=[{word:'Garden gift',searches:100,competition:20,source:'marketplace',scope:'US',date:'2026-10-31'},{word:'Garden gift',searches:300,competition:30,source:'marketplace',scope:'US',date:'2026-11-30'},{word:'Flower gift',searches:500,competition:100,source:'marketplace',scope:'US',date:'2026-11-30'}];
  p.once('dialog',d=>d.accept());await p.locator('#kwImport').setInputFiles({name:'research.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:'pod-studio-research-v1',observations}))});await p.waitForFunction(()=>document.querySelector('#kwSummary').textContent.includes('2 / 2'));await saved();
  await p.locator('#kwFilter').fill('garden');assert.equal(await p.locator('#keywords .listitem').count(),1);
  await p.locator('#keywords details summary').click();assert.match(await p.locator('#keywords details').innerText(),/2026-10-31/);assert.match(await p.locator('#keywords').innerText(),/200\.0%/);
  await p.locator('#kwFilter').fill('');await p.locator('#kwSort').selectOption('searches');assert.match(await p.locator('#keywords .listitem').first().innerText(),/Flower gift/);
+ // Explicit research context never sends an API call or includes another keyword.
+ await p.locator('#keywords .listitem').filter({hasText:'Garden gift'}).getByRole('button',{name:'Fikir oluştur'}).click();
+ await p.locator('#ideaAudience').fill('gardeners');await p.locator('#createIdea').click();await saved();
+ assert.match(await p.locator('#briefTrend').textContent(),/200\.0%/);
+ await p.locator('#briefSeoAI').click();assert.equal(await p.locator('#llmTask').inputValue(),'seo');
+ const researchPrompt=await p.locator('#llmPrompt').inputValue();assert.match(researchPrompt,/Research context JSON:/);assert.match(researchPrompt,/"percentChange":200/);assert.ok(!researchPrompt.includes('Flower gift'));assert.ok(await p.locator('#llmApiControls').isHidden());
+ await p.locator('#llmPrompt').fill('');await nav('studio');await p.locator('#briefDesignAI').click();assert.equal(await p.locator('#llmTask').inputValue(),'ideas');await p.locator('#llmPrompt').fill('');
  await nav('home');await p.locator('#newProject').click();await p.locator('[data-field=name]').fill('Mobil regresyon');await p.locator('[data-field=theme]').fill('Original garden theme');await saved();
  await p.locator('#designLlm').click();assert.equal(await p.locator('#llmTask').inputValue(),'ideas');assert.match(await p.locator('#llmPrompt').inputValue(),/Original garden theme/);assert.ok(await p.locator('#llmApiControls').isHidden());assert.ok(await p.locator('#llmCheck').isDisabled());assert.ok(await p.locator('#pwaApiGuide').isVisible());
  await p.locator('#llmPrompt').fill('Keep this manual prompt');await nav('listing');p.once('dialog',d=>d.dismiss());await p.locator('#seoLlm').click();assert.ok(await p.locator('#listing').isVisible());
