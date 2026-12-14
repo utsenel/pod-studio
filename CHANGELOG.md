@@ -1,3 +1,11 @@
+# v0.42 — tek ürün AI grafik + ilan kurtarma adayı (14 Aralık 2026)
+
+- PR #26 head 183559fc6a1609ecaf3cf11ccb6b6707ab2fd55b: kaynak, mobil Chromium ve APK CI başarılı (https://github.com/utsenel/pod-studio/actions/runs/49376177431); main'e 578464b9cb6353605fa3e7cdf00e066bd9dadfae olarak birleştirildi. Gerçek model/telefon hâlâ engelli.
+- Tasarım ekranından bağlı modele bir onaylı çağrı: 2–8 güvenli, sınırlandırılmış şekil ve tipografi kompozisyonu, gerçek Canvas önizleme, yeni yerel taslak, düzenlenebilir JSON ve şeffaf PNG. Harici SVG/HTML/URL/script kabul edilmez; eski taslak korunur. Modelin oluşturduğu geometri, fotoğraf/görsel modeli değildir.
+- İlan ekranından bir onaylı çağrı: aynı tasarımın metni ve varsa vektör geometrisiyle başlık/açıklama/etiket, yerel önizleme/onay, kayıt. Fiyat, hak ve yayın onayı verilmez. Otomatik tekrar yok. Bağlantı yoksa kurulum yönlendirmesi; manuel mod korunur.
+- Web/Android JS sözdizimi ve eşzamanlı kaynak üretimi; 26 hedefli geometri/yanıt/çizim kontrolü iki kaynakta geçti. Mobil Chromium/PNG/SEO ve APK yeni CI bekliyor (sahte upstream). Canlı model, fiziksel Android, ücretsiz/izinli sunucu ve gerçek mağaza bağlantısı doğrulanmadı. Sonraki yayın kapısı: izinli özel sunucuda gerçek modelle tek ürün testi; gerekirse bağlantı kurulumunu sadeleştir.
+- Yeni veri alanı motif, yerel yedekte tutulur; eski sürüm bu alanı tanımaz. Eski sürüme dönmeden önce güncel özel JSON yedeğini koru.
+
 # v0.41 — mobil bağlantı kurtarma adayı (sürüm numarası değişmedi)
 
 - PR #25 tam head SHA 6c88a06288eb74921edd50b2172a4fd22587b5ea Android APK, kaynak ve mobil Chromium CI başarılı; main'e 28bb701871ddfc1aea8ed7e7dae89e604b966daf olarak birleştirildi. Canlı kullanıcı kabulü başarısız; MVP açık.

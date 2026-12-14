@@ -3,6 +3,7 @@
 // No credentials from the environment and no paid/external network calls.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const fs=require('node:fs');
 const {createServer}=require('../backend/server.cjs');
 const address='http://127.0.0.1:8787/';
 async function main(){
@@ -14,6 +15,8 @@ async function main(){
   if(fail)return Response.json({}, {status:401});
   let content;
   if(prompt==='Connection test only. Reply with POD_OK.')content='POD_OK';
+  else if(prompt.includes('POD_VECTOR_ART_V1'))content=JSON.stringify({idea:{name:'Vector garden fixture',text:'GROW AND BLOOM',style:'bold',ink:'#ffffff',base:'#123456'},motif:[{kind:'ellipse',x:50,y:25,rx:13,ry:14,color:'#22aa44'},{kind:'line',x1:50,y1:37,x2:50,y2:90,width:4,color:'#995511'},{kind:'polygon',points:[[50,70],[20,40],[30,70]],color:'#22aa44'}]});
+  else if(prompt.includes('POD_SINGLE_LISTING_V1'))content=JSON.stringify({title:'Grow and bloom garden gift',description:'Garden theme with a geometric plant motif and lettering.',tags:['garden','plant gift']});
   else if(prompt.includes('exactly 1 NEW'))content=JSON.stringify({ideas:[{name:prompt.includes('SEED AND SUN')?'Fixture garden two':'Fixture garden',text:prompt.includes('SEED AND SUN')?'ROOT AND RAIN':'SEED AND SUN',style:'bold',ink:'#ffffff',base:'#123456'}]});
   else if(prompt.includes('numbered product'))content=JSON.stringify({listings:[{slot:1,title:prompt.includes('ROOT AND RAIN')?'Root and rain garden gift':'Seed and sun garden gift',description:'Original typography garden gift.',tags:['garden','gift']}]});
   else throw Error('unexpected test prompt');
@@ -87,7 +90,26 @@ async function main(){
   assert.match(await p.locator('#campaignStatus').textContent(),/2\/2/);
   assert.match(await p.locator('#campaignWorkflowStatus').textContent(),/0 SEO/);
   assert.equal(await p.locator('#projects .listitem').filter({hasText:'Fixture garden two'}).count(),1);
-  assert.deepEqual(errors,[]);console.log('Mock upstream: config, cancel, auth failure, retry, checkpoints and one-consent design + SEO passed (6 upstream requests).');
+  
+  // One direct product, using an actual canvas and PNG, no manually pasted LLM response.
+  await nav('connect');await p.locator('#llmCheck').click();await p.locator('#llmProbe').waitFor({state:'visible'});
+  await nav('home');await p.locator('#newProject').click();
+  await p.locator('[data-field=theme]').fill('Botanical garden');await p.locator('[data-field=audience]').fill('Garden lovers');await saved();
+  p.once('dialog',d=>d.dismiss());await p.locator('#directArt').click();assert.equal(calls.length,6);
+  p.once('dialog',d=>d.accept());await p.locator('#directArt').click();await p.locator('#directArtPreview').waitFor({state:'visible'});
+  assert.equal(calls.length,7);assert.match(calls[6],/Botanical garden/);
+  assert.ok(await p.locator('#directArtCanvas').evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>0)));
+  await p.locator('#directArtSave').click();await saved();assert.equal(await p.locator('[data-field=name]').inputValue(),'Vector garden fixture');
+  await p.locator('#vectorEditor summary').click();const shapes=JSON.parse(await p.locator('#vectorEdit').inputValue());assert.equal(shapes.length,3);shapes[0].color='#2277bb';
+  await p.locator('#vectorEdit').fill(JSON.stringify(shapes));await p.locator('#vectorApply').click();await saved();
+  await p.locator('#sizeDetails summary').click();await p.locator('#artWidth').fill('300');await p.locator('#artHeight').fill('360');await p.locator('#applySize').click();await saved();
+  const pngPending=p.waitForEvent('download');await p.locator('#downloadArt').click();const png=fs.readFileSync(await (await pngPending).path());assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(png.readUInt32BE(16),300);assert.equal(png.readUInt32BE(20),360);
+  await nav('listing');p.once('dialog',d=>d.accept());await p.locator('#directSeo').click();await p.locator('#directSeoPreview').waitFor({state:'visible'});
+  assert.equal(calls.length,8);assert.match(calls[7],/GROW AND BLOOM/);assert.match(calls[7],/#2277bb/);assert.equal(await p.locator('[data-field=title]').inputValue(),'');
+  await p.locator('#directSeoSave').click();await saved();assert.equal(await p.locator('[data-field=title]').inputValue(),'Grow and bloom garden gift');
+  await p.reload();await saved();await nav('studio');await p.locator('#vectorEditor summary').click();assert.equal(JSON.parse(await p.locator('#vectorEdit').inputValue())[0].color,'#2277bb');
+  await nav('listing');assert.equal(await p.locator('[data-field=title]').inputValue(),'Grow and bloom garden gift');assert.equal(calls.length,8);
+  assert.deepEqual(errors,[]);console.log('Mock upstream: existing campaign plus direct vector canvas/PNG, edit, single SEO and reload passed (8 synthetic upstream requests).');
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
 }
 main().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,22 @@
+'use strict';
+const assert=require('node:assert/strict'),test=require('node:test'),fs=require('node:fs'),path=require('node:path');
+for(const file of ['index.html','android/app/src/main/assets/index.html']){
+ const h=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
+ const cut=(a,b)=>h.slice(h.indexOf(a),h.indexOf(b,h.indexOf(a)));
+ const f=new Function('types',cut('function cleanVectorMotif(','function cleanProject(')+cut('function parseLlmDesign(','function makeLlmDesign(')+';return {cleanVectorMotif,parseSingleArtwork,drawVectorMotif,singleArtPrompt}')({shirt:'T-Shirt'});
+ const idea={name:'Garden',text:'GROW SLOW',style:'bold',ink:'#ffffff',base:'#123456'};
+ const motif=[{kind:'ellipse',x:50,y:35,rx:12,ry:15,color:'#22AA44'},{kind:'line',x1:50,y1:45,x2:50,y2:90,width:3,color:'#995511'},{kind:'polygon',points:[[50,70],[25,50],[35,75]],color:'#22aa44'}];
+ test(file+' actual bounded geometry and normalization',()=>{
+  const raw=JSON.stringify({idea,motif}),out=f.parseSingleArtwork(raw);
+  assert.equal(out.motif.length,3);assert.equal(out.motif[0].color,'#22aa44');assert.deepEqual(out.idea,idea);
+  assert.deepEqual(f.parseSingleArtwork('\x60\x60\x60json\n'+raw+'\n\x60\x60\x60'),out);
+  const calls=[],ctx=new Proxy({}, {get:(o,k)=>o[k]??((...args)=>calls.push([k,...args]))});f.drawVectorMotif(ctx,out.motif,0,0,300);
+  for(const method of ['ellipse','stroke','fill','clip','restore'])assert.ok(calls.some(x=>x[0]===method),method);
+  assert.match(f.singleArtPrompt({type:'shirt',theme:'Garden',audience:'Gardeners',text:'GROW'}),/Theme: Garden/);
+ });
+ test(file+' rejects unsafe, malformed, degenerate and invisible geometry',()=>{
+  const bad=[null,[],Array(9).fill(motif[0]),[{...motif[0],url:'https://example.com'},motif[1]],[{...motif[0],x:0},motif[1]],[{...motif[0],color:'url(x)'},motif[1]],[motif[0],{...motif[1],width:50}],[motif[0],{...motif[2],points:[[1,1],[2,2],[3,3]]}]];
+  for(const x of bad)assert.throws(()=>f.cleanVectorMotif(x));
+  for(const x of ['<svg onload=alert(1)>',JSON.stringify({idea,motif:motif.map(s=>({...s,color:idea.base}))}),JSON.stringify({idea,motif,script:'x'})])assert.throws(()=>f.parseSingleArtwork(x));
+ });
+}
