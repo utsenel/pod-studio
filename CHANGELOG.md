@@ -1,3 +1,9 @@
+# v0.30 — 14 Aralık 2026
+
+- v0.29 PR #13 mobil Chromium ve APK başarılı; main'e birleştirildi. Doğrulanmış APK bağlantısı yenilendi.
+- Fırsat → AI tipografi → yerel portföy → eksik kontrol ve boş ilanları toplu SEO seçimine aktarma. Ölçüm kopyası korunur; aynı ölçüm/ürün/hedef kitlede tekrar baskı metni engellenir, mevcut taslaklar ve onay kapıları korunur. Üyelik tam başlangıç ölçümünden türetilir; yeniden yüklemede seçici kullanılabilir, mevcut ilanların üstüne otomatik yazılmaz.
+- Web/Android 38 saf JS kontrolü ve inline sözdizimi başarılı; mobil Chromium senaryosu ve CI testi eklendi. Canlı Pages/telefon/API doğrulanmadı. Sonraki: kanıta dayalı fırsat sıralama ve maliyet eksikliği, kalıcı parti yürütme. Gerçek satış veya ücretli çağrı yok.
+
 # v0.29 — 14 Aralık 2026
 
 - v0.28 PR #12 mobil Chromium ve APK CI başarılı; main'e birleştirildi. Doğrulanmış v0.28 APK bağlantısı güncellendi.

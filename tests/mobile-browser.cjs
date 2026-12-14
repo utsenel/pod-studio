@@ -20,7 +20,7 @@ async function main(){
  const nav=id=>p.locator('.nav [data-go="'+id+'"]').click();
  const saved=()=>p.waitForFunction(()=>document.querySelector('#globalSaveStatus').textContent.includes('IndexedDB'));
  await p.goto(address);await saved();await p.waitForFunction(()=>!!navigator.serviceWorker.controller);assert.equal(await p.locator('#installAddress').inputValue(),address);assert.equal(await p.locator('#updateStatus').textContent(),'Sürüm v'+version+' · Henüz kontrol edilmedi.');
- assert.equal(await p.locator('#verifiedApk').isVisible(),Date.now()<Date.parse('2026-12-21T05:34:13Z'));
+ assert.equal(await p.locator('#verifiedApk').isVisible(),Date.now()<Date.parse('2026-12-21T06:32:48Z'));
  await nav('research');
  const observations=[{word:'Garden gift',searches:100,competition:20,source:'marketplace',scope:'US',date:'2026-10-31'},{word:'Garden gift',searches:300,competition:30,source:'marketplace',scope:'US',date:'2026-11-30'},{word:'Flower gift',searches:500,competition:100,source:'marketplace',scope:'US',date:'2026-11-30'}];
  p.once('dialog',d=>d.accept());await p.locator('#kwImport').setInputFiles({name:'research.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:'pod-studio-research-v1',observations}))});await p.waitForFunction(()=>document.querySelector('#kwSummary').textContent.includes('2 / 2'));await saved();
@@ -34,7 +34,14 @@ async function main(){
  await p.locator('#briefSeoAI').click();assert.equal(await p.locator('#llmTask').inputValue(),'seo');
  const researchPrompt=await p.locator('#llmPrompt').inputValue();assert.match(researchPrompt,/Research context JSON:/);assert.match(researchPrompt,/"percentChange":200/);assert.ok(!researchPrompt.includes('Flower gift'));assert.ok(await p.locator('#llmApiControls').isHidden());
  await p.locator('#llmPrompt').fill('');await nav('studio');await p.locator('#briefDesignAI').click();assert.equal(await p.locator('#llmTask').inputValue(),'ideas');await p.locator('#llmPrompt').fill('');
- await nav('home');await p.locator('#newProject').click();await p.locator('[data-field=name]').fill('Mobil regresyon');await p.locator('[data-field=theme]').fill('Original garden theme');await saved();
+ const portfolioDesign={ideas:[{name:'Portfolio garden',text:'ORIGINAL GARDEN',style:'minimal',ink:'#ffffff',base:'#123456'}]};
+ await p.locator('#llmAnswer').fill(JSON.stringify(portfolioDesign));await p.locator('#llmPreviewDesign').click();await p.locator('#llmDesignConfirm').check();await p.locator('#llmApplyDesign').click();await saved();
+ assert.ok(await p.locator('#home').isVisible());assert.match(await p.locator('#portfolioStatus').textContent(),/2 taslak · 1 tasarım var/);assert.equal(await p.locator('#projects .listitem').count(),2);
+ await p.locator('#portfolioSeo').click();assert.equal(await p.locator('#llmBatchChoices input:checked').count(),1);assert.match(await p.locator('#llmBatchChoices label').filter({has:p.locator('input:checked')}).textContent(),/Portfolio garden/);
+ await nav('research');await p.locator('#keywords .listitem').filter({hasText:'Garden gift'}).getByRole('button',{name:'Portföyü aç'}).click();assert.equal(await p.locator('#projects .listitem').count(),2);
+ await p.locator('#projects .listitem').filter({hasText:'Garden gift –'}).getByRole('button',{name:'Aç',exact:true}).click();await saved();await nav('connect');await p.locator('#llmAnswer').fill(JSON.stringify(portfolioDesign));await p.locator('#llmPreviewDesign').click();await p.locator('#llmDesignConfirm').check();await p.locator('#llmApplyDesign').click();assert.match(await p.locator('#llmDesignStatus').textContent(),/zaten kayıtlı/);
+ await p.locator('#llmAnswer').fill('');await p.locator('#llmPrompt').fill('');
+ await nav('home');await p.locator('#portfolioFilter').selectOption('');await p.locator('#newProject').click();await p.locator('[data-field=name]').fill('Mobil regresyon');await p.locator('[data-field=theme]').fill('Original garden theme');await saved();
  await p.locator('#designLlm').click();assert.equal(await p.locator('#llmTask').inputValue(),'ideas');assert.match(await p.locator('#llmPrompt').inputValue(),/Original garden theme/);assert.ok(await p.locator('#llmApiControls').isHidden());assert.ok(await p.locator('#llmCheck').isDisabled());assert.ok(await p.locator('#pwaApiGuide').isVisible());
  await p.locator('#llmPrompt').fill('Keep this manual prompt');await nav('listing');p.once('dialog',d=>d.dismiss());await p.locator('#seoLlm').click();assert.ok(await p.locator('#listing').isVisible());
  await nav('connect');assert.equal(await p.locator('#llmPrompt').inputValue(),'Keep this manual prompt');await p.locator('#llmPrompt').fill('');await nav('listing');await p.locator('#seoLlm').click();assert.equal(await p.locator('#llmTask').inputValue(),'seo');
