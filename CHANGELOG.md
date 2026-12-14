@@ -333,3 +333,9 @@ Temel: POD-Studio-GitHub-Pages.zip (v0.1). Önceki yerel sunucu sürümü deği�
 
 ## Sonraki öncelik
 Depo erişimi yeniden kontrolü; depolama kapasitesini görseller için IndexedDB ile iyileştirme, taslak arama/filtre ve toplu ilan kontrolü. Yeni paket tek kaynak kabul edilebilir; kullanıcı kaynaklarıyla çakışırsa onları koru.
+
+
+## v0.38 — API parti yanıtından doğrudan incelemeye
+- Kullanıcının açık onayladığı tek model isteği, mevcut kampanya tasarımı veya SEO partisiyle bağlanır. İstek öncesi ve sonrasında kapsam doğrulanır. Geçerli yanıt mevcut önizleme doğrulayıcısını otomatik çalıştırır; hiçbir taslak otomatik uygulanmaz veya yayınlanmaz. Otomatik yeniden çağrı yok.
+- 13 taklit model senaryosu her iki platform kaynağında (26 toplam) ve JS sözdizimi araç ortamında geçti; CI gerçek mobil regresyonu ve APK ayrıca doğrulayacak. Canlı API veya ücretli istek yok.
+- Sonraki: açık tercihle geçerli yanıtın yerel kontrol noktasına alınması ve tedarikçi seçeneklerinin karşılaştırması.
