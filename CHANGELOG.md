@@ -1,3 +1,9 @@
+# v0.32 — 14 Aralık 2026
+
+- v0.31 PR #15 gerçek mobil Chromium ve APK başarılı; main'e birleştirildi.
+- Fırsat portföyünde kayıtlı taslaklardan yeniden hesaplanan satış hazırlık kuyruğu; en çok beş boş SEO için tek tıkla prompt, kısmi ilanlar için inceleme, boş fikir kaynağı için tasarım. Veri şeması değişmedi, mevcut ilanlar ezilmez, yayın yok.
+- Web/Android 24 yeni saf JS kontrolü ve iki inline sözdizimi başarılı. Mobil yeniden yükleme ve prompt geçişi regresyonu CI'a eklendi. Canlı Pages/telefon/API doğrulanmadı. Sonraki: kalıcı parti hedefi ve tekrar güvenli üretim.
+
 # v0.31 — 14 Aralık 2026
 
 - v0.30 PR #14 mobil Chromium ve APK CI başarılı; main'e birleştirildi. APK bağlantısı: https://github.com/utsenel/pod-studio/actions/runs/49237575548/artifacts/16726349832
