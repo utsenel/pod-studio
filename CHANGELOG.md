@@ -339,3 +339,9 @@ Depo erişimi yeniden kontrolü; depolama kapasitesini görseller için IndexedD
 - Kullanıcının açık onayladığı tek model isteği, mevcut kampanya tasarımı veya SEO partisiyle bağlanır. İstek öncesi ve sonrasında kapsam doğrulanır. Geçerli yanıt mevcut önizleme doğrulayıcısını otomatik çalıştırır; hiçbir taslak otomatik uygulanmaz veya yayınlanmaz. Otomatik yeniden çağrı yok.
 - 13 taklit model senaryosu her iki platform kaynağında (26 toplam) ve JS sözdizimi araç ortamında geçti; CI gerçek mobil regresyonu ve APK ayrıca doğrulayacak. Canlı API veya ücretli istek yok.
 - Sonraki: açık tercihle geçerli yanıtın yerel kontrol noktasına alınması ve tedarikçi seçeneklerinin karşılaştırması.
+
+
+## v0.39 — İsteğe bağlı API parti kontrol noktası
+- Tek çağrıya bağlı açık yerel kayıt tercihi; geçerli tasarım/boş SEO önizlemesi eski kaydı ezmeden saklanır. Hata ve kapsam değişiminde yeniden çağrı veya ilan uygulaması yok.
+- 26 taklit model senaryosu her iki platform kaynağında (52 toplam), JS sözdizimi ve Android kaynak üretimi doğrulandı. Canlı API/fiziksel telefon yok; CI ayrıca doğrulayacak.
+- Sonraki: aynı ürün/pazar için izinli tedarikçi tekliflerinin açıklanabilir karşılaştırması.

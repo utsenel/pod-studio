@@ -1,4 +1,4 @@
-# POD Studio v0.38
+# POD Studio v0.39
 
 **Android:** [Son başarılı derlemeler](https://github.com/utsenel/pod-studio/actions/workflows/android-apk.yml) → Artifacts → POD-Studio-Android. Debug APK; JSON yedeği al. Fiziksel kurulum teyit edilmedi.
 
@@ -100,3 +100,6 @@ Panel → Portföy → Kampanya → Sıradaki iş: aynı kampanyaya ait doğrula
 
 
 v0.38: Panelden hazırlanan tasarım veya toplu SEO partisi için yapılandırılmış API'de açık ücret onayıyla tek isteği gönder. Yanıt aynı partiye aitse mevcut doğrulayıcı ile otomatik inceleme açılır; yerel kayıt, değişiklik ve yayın otomatik yapılmaz. İstek öncesi/sonrası kapsam değişirse eski yanıt korunur, otomatik tekrar yoktur. Manuel ChatGPT modu değişmez. Sonraki: doğrulanmış yanıtın açık kullanıcı tercihiyle dayanıklı kontrol noktası ve tedarikçi karşılaştırması.
+
+
+v0.39: İsteğe bağlı API çağrısında ücret onayından sonra **Bu isteğin doğrulanmış parti önerisini cihazda sakla** seçeneği geçerli önizlemeyi yerel kontrol noktasına alır. Eski parti varsa değiştirilmez; geçersiz, kapsamı değişen veya kayıt türüne uymayan yanıt saklanmaz. İlan ve tasarım kaydı ayrıca onaylanır. Manuel mod değişmez. Kayıt hatası açıkça gösterilir; otomatik yeniden çağrı/yayın yok.
