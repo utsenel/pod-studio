@@ -4,7 +4,7 @@ const http=require('node:http');
 const fs=require('node:fs/promises');
 const path=require('node:path');
 const ROOT=path.resolve(__dirname,'..');
-const {createLlm,privateAccess,trustedProxy}=require('./llm.cjs');
+const {createLlm,privateAccess,trustedProxy,trustedWebSession}=require('./llm.cjs');
 const MAX_BODY=8*1024*1024;
 const ASSETS=new Map([['/',['index.html','text/html; charset=utf-8']],['/index.html',['index.html','text/html; charset=utf-8']],['/sw.js',['sw.js','application/javascript']],['/version.json',['version.json','application/json; charset=utf-8']],['/manifest.webmanifest',['manifest.webmanifest','application/manifest+json']],['/icon-192.png',['icon-192.png','image/png']],['/icon-512.png',['icon-512.png','image/png']]]);
 function route(url){
@@ -49,6 +49,9 @@ function createServer({token=process.env.PRINTIFY_API_TOKEN,fetchImpl=globalThis
    if(!remote)return send(403,{error:'Mobil bağlantı yalnız güvenilir HTTPS köprüsünden.'});
    await handleLlm(req,send,origin,true);return;
   }
+  // Native routes above have their own pairing token. Browser assets and API require
+  // an additional assertion inserted by the proxy only after user authentication.
+  if(remote&&!trustedWebSession(req,llmEnv))return send(403,{error:'Özel web oturumu doğrulanmadı.'});
   if(await handleLlm(req,send,origin))return;
   if(req.method!=='GET')return send(405,{error:'Yalnız GET desteklenir.'});
   if(ASSETS.has(req.url)){try{const [file,type]=ASSETS.get(req.url);const content=await fs.readFile(path.join(ROOT,file));return send(200,type.startsWith('application/json')?JSON.parse(content.toString('utf8')):content,type)}catch{return send(500,{error:'Dosya okunamadı.'})}}
