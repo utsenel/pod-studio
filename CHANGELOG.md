@@ -1,3 +1,9 @@
+# v0.41 — 14 Aralık 2026
+
+- v0.40 PR #24 head 4fdef62f: mobil Chromium/sahte upstream, kaynak ve APK CI başarılı (https://github.com/utsenel/pod-studio/actions/runs/49349856549); main'e birleştirildi.
+- Kampanyada tek onayla bir sınırlı AI partisi: en fazla 5 tasarım ve bunların boş SEO ilanları (2 çağrı); mevcut boş SEO önce (1 çağrı). Her geçerli yanıt önce yerel kontrol noktasına, sonra onaysız taslaklara kaydedilir. Eski kayıtlar/ilanlar korunur; hata halinde otomatik yeniden çağrı veya yayın yok. Önceki manuel mod korunur.
+- Mobil Chromium sahte upstream senaryosu: tek onay, iki model çağrısı, kayıtlı tasarım ve SEO, yeniden açma. CI sonucu bekleniyor; canlı model, native Android çalıştırma ve fiziksel telefon doğrulanmadı. Sonraki: bütçeli çok partili devam ve hata/yeniden başlatma senaryoları; gerçek backend/model için kullanıcı yetkisi.
+
 # v0.40 — 14 Aralık 2026
 
 - v0.39 PR #23 doğrulanan head 7f57e225 üzerinde kaynak, gerçek mobil Chromium ve APK CI başarılı (https://github.com/utsenel/pod-studio/actions/runs/49337425371); main'e birleştirildi.

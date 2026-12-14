@@ -14,8 +14,8 @@ async function main(){
   if(fail)return Response.json({}, {status:401});
   let content;
   if(prompt==='Connection test only. Reply with POD_OK.')content='POD_OK';
-  else if(prompt.includes('exactly 1 NEW'))content=JSON.stringify({ideas:[{name:'Fixture garden',text:'SEED AND SUN',style:'bold',ink:'#ffffff',base:'#123456'}]});
-  else if(prompt.includes('numbered product'))content=JSON.stringify({listings:[{slot:1,title:'Seed and sun garden gift',description:'Original typography garden gift.',tags:['garden','gift']}]});
+  else if(prompt.includes('exactly 1 NEW'))content=JSON.stringify({ideas:[{name:prompt.includes('SEED AND SUN')?'Fixture garden two':'Fixture garden',text:prompt.includes('SEED AND SUN')?'ROOT AND RAIN':'SEED AND SUN',style:'bold',ink:'#ffffff',base:'#123456'}]});
+  else if(prompt.includes('numbered product'))content=JSON.stringify({listings:[{slot:1,title:prompt.includes('ROOT AND RAIN')?'Root and rain garden gift':'Seed and sun garden gift',description:'Original typography garden gift.',tags:['garden','gift']}]});
   else throw Error('unexpected test prompt');
   return Response.json({choices:[{message:{content}}],usage:{total_tokens:12}});
  }});
@@ -72,7 +72,22 @@ async function main(){
   assert.ok(await p.locator('#llmBatchPreview').isVisible());
   assert.match(await p.locator('#llmBatchCards').textContent(),/Seed and sun garden gift/);
   assert.equal(calls.length,4);assert.ok(await p.locator('#llmBatchApply').isDisabled());
-  assert.deepEqual(errors,[]);console.log('Mock upstream: config, cancel, auth failure, retry, design and SEO checkpoints passed (4 upstream requests).');
+  await p.locator('#llmBatchConfirm').check();await p.locator('#llmBatchApply').click();await saved();
+  await nav('home');await p.locator('#portfolioFilter').selectOption(key);
+  await p.locator('#campaignTarget').fill('2');await p.locator('#campaignSave').click();await saved();
+  // Reconnect after reload; then one consent runs both stages with no prompt copying.
+  await nav('connect');await p.locator('#llmCheck').click();await p.locator('#llmProbe').waitFor({state:'visible'});
+  await nav('home');await p.locator('#portfolioFilter').selectOption(key);
+  p.once('dialog',d=>d.dismiss());await p.locator('#campaignRun').click();assert.equal(calls.length,4);
+  p.once('dialog',d=>d.accept());await p.locator('#campaignRun').click();
+  await p.waitForFunction(()=>document.querySelector('#campaignRunStatus').textContent.includes('2/2 çağrı'));
+  await saved();assert.equal(calls.length,6);
+  assert.match(calls[4],/exactly 1 NEW/);assert.match(calls[5],/ROOT AND RAIN/);
+  await p.reload();await saved();await nav('home');await p.locator('#portfolioFilter').selectOption(key);
+  assert.match(await p.locator('#campaignStatus').textContent(),/2\/2/);
+  assert.match(await p.locator('#campaignWorkflowStatus').textContent(),/0 SEO/);
+  assert.equal(await p.locator('#projects .listitem').filter({hasText:'Fixture garden two'}).count(),1);
+  assert.deepEqual(errors,[]);console.log('Mock upstream: config, cancel, auth failure, retry, checkpoints and one-consent design + SEO passed (6 upstream requests).');
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
 }
 main().catch(e=>{console.error(e);process.exitCode=1});
