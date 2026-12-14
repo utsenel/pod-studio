@@ -1,4 +1,4 @@
-# POD Studio v0.29
+# POD Studio v0.30
 
 **Android:** [Son başarılı derlemeler](https://github.com/utsenel/pod-studio/actions/workflows/android-apk.yml) → Artifacts → POD-Studio-Android. Debug APK; JSON yedeği al. Fiziksel kurulum teyit edilmedi.
 
@@ -72,3 +72,6 @@ Araştırma v0.26: grup içinde kelime filtresi, arama/ilan, arama hacmi, rakip 
 Araştırma bağlamlı AI (v0.28): araştırmadan açılmış taslağın Tasarım ekranında Araştırmayla fikir geliştir veya Araştırmayla SEO hazırla. Yalnız kendi başlangıç ölçümü ve varsa aynı kapsamda çakışmayan dönem karşılaştırması düzenlenebilir prompta eklenir. Tema değişmişse veya ölçüm çakışıyorsa kullanılmaz. Normal AI seçenekleri değişmez. Otomatik gönderim/yayın yok; ölçümler satış garantisi veya canlı doğrulanmış veri değildir.
 
 SEO metin kalitesi (v0.29): İlan ekranında isteğe bağlı yerel öneriler; az etiket, uzun/tekrarlı başlık ve bilinen şablon notları. Hazır durumunu değiştirmez, sıralama veya satış tahmini değildir. Eski AI SEO kopyalama düğmesi artık yalnız seçili ürün bilgilerini kullanır; araştırma verisi yalnız açık araştırma seçeneğiyle eklenir.
+
+
+Fırsat portföyü (v0.30): Araştırma > Fikir oluştur > Araştırmayla fikir geliştir > AI fikirlerini yerel taslağa dönüştür. Tam başlangıç ölçümü yeni taslakta korunur; Panel'de ilgili portföy ve eksik kontroller otomatik gösterilir. Aynı ölçüm/ürün/hedef kitle ve normalleştirilmiş baskı metni tekrar oluşturulamaz. Portföy SEO düğmesi yalnız tasarımı olan ve üç ilan alanı da boş ilk 1–5 taslağı seçer; seçim ve önizleme onayı hâlâ gerekir. Portföy, mevcut JSON/IndexedDB taslaklarından yeniden hesaplanır; tema değişirse üyelik kalkar. Farklı ölçüm veya düzenlenmiş metin farklıdır, silinen taslakların geçmişi tutulmaz. Satış tahmini ve gerçek yayın yok. Sonraki: karşılaştırılabilir fırsatların açıklanabilir sıralaması, maliyet kanıtı ve devam ettirilebilir toplu iş kuyruğu.
