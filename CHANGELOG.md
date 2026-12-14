@@ -1,3 +1,9 @@
+# v0.35 — 14 Aralık 2026
+
+- v0.34 PR #18 Android APK workflow başarılı; main'e birleştirildi (https://github.com/utsenel/pod-studio/actions/runs/49276904607).
+- Kampanya tasarım partisi için açık onaylı tek yerel kontrol noktası: doğrulanmış fikirler, IndexedDB/özel yedek, yeniden açma, kapsam/hedef/kaynak ve tekrar kontrolü, taslak üretiminden sonra geçersiz kaydın kaldırılması. Ham yanıt/anahtar kaydedilmez; otomatik API çağrısı yok.
+- Web/Android yeni saf JS ve sözdizimi kontrolleri; mobil yeniden açma testi CI'a eklenir. Sonraki: toplu SEO kontrol noktası ve güvenli isteğe bağlı model yürütme. Canlı Pages/telefon/API doğrulanmadı.
+
 # v0.34 — 14 Aralık 2026
 
 - v0.33 PR #17 Android APK workflow başarılı; main'e birleştirildi (https://github.com/utsenel/pod-studio/actions/runs/49267110676).
