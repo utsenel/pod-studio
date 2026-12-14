@@ -123,9 +123,11 @@ final class MobileLlm {
     private void network(JavaScriptReplyProxy reply,String provider,String prompt){
         executor.execute(()->{
             JSONObject result;
-            try{
-                JSONObject pair=read();result=request(pair,provider,prompt);
-            }catch(Exception e){result=msg("error","Mobil API bağlantısı başarısız. HTTPS adresini, eşleştirme kodunu ve sunucuyu kontrol et.");}
+            JSONObject pair=null;
+            try{pair=read();}catch(Exception ignored){}
+            if(pair==null)result=msg("error","Mobil eşleştirme yok veya güvenli kayıt okunamadı. Mobil API bağlantısını yeniden eşleştir.");
+            else try{result=request(pair,provider,prompt);}
+            catch(Exception e){result=msg("error",MobileConnectionErrors.transport(e));}
             final JSONObject output=result;
             activity.runOnUiThread(()->complete(reply,output));
         });
@@ -143,7 +145,7 @@ final class MobileLlm {
                 try(OutputStream out=conn.getOutputStream()){out.write(body);}
             }
             int status=conn.getResponseCode();
-            if(status!=200)return msg("error",status==401||status==403?"Mobil bağlantı yetkisi reddedildi.":status==429?"İstek sınırı veya model kotası doldu.":"API köprüsü yanıt veremedi ("+status+").");
+            if(status!=200)return msg("error",MobileConnectionErrors.http(status,status==502?knownError(conn):null));
             String type=conn.getContentType();if(type==null||!type.toLowerCase(java.util.Locale.ROOT).startsWith("application/json"))throw new Exception("type");
             long deadline=android.os.SystemClock.elapsedRealtime()+45000;
             ByteArrayOutputStream bytes=new ByteArrayOutputStream();
@@ -163,6 +165,22 @@ final class MobileLlm {
             JSONObject usage=new JSONObject(),u=raw.optJSONObject("usage");if(u!=null){long t=u.optLong("total_tokens",-1);if(t>=0&&t<=10000000)usage.put("total_tokens",t);}
             return new JSONObject().put("text",text).put("model",model).put("usage",usage);
         }finally{conn.disconnect();}
+    }
+    // Never forward arbitrary remote error text, even from a configured bridge.
+    private String knownError(HttpsURLConnection conn){
+        String type=conn.getContentType();
+        if(type==null||!type.toLowerCase(java.util.Locale.ROOT).startsWith("application/json"))return null;
+        try(InputStream in=conn.getErrorStream()){
+            if(in==null)return null;
+            long deadline=android.os.SystemClock.elapsedRealtime()+5000;
+            ByteArrayOutputStream bytes=new ByteArrayOutputStream();byte[] b=new byte[1024];int n;
+            while((n=in.read(b))!=-1){
+                if(bytes.size()+n>4096||android.os.SystemClock.elapsedRealtime()>deadline)return null;
+                bytes.write(b,0,n);
+            }
+            String e=new JSONObject(new String(bytes.toByteArray(),StandardCharsets.UTF_8)).optString("error","");
+            return "Sağlayıcı kimlik/izin hatası.".equals(e)?e:null;
+        }catch(Exception ignored){return null;}
     }
     void close(){closed=true;executor.shutdownNow();if(dialog!=null)dialog.dismiss();}
 }
