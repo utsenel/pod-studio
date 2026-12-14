@@ -38,6 +38,10 @@ async function main(){
  const portfolioDesign={ideas:[{name:'Portfolio garden',text:'ORIGINAL GARDEN',style:'minimal',ink:'#ffffff',base:'#123456'}]};
  await p.locator('#llmAnswer').fill(JSON.stringify(portfolioDesign));await p.locator('#llmPreviewDesign').click();await p.locator('#llmDesignConfirm').check();await p.locator('#llmApplyDesign').click();await saved();
  assert.ok(await p.locator('#home').isVisible());assert.match(await p.locator('#portfolioStatus').textContent(),/2 taslak · 1 tasarım var/);assert.equal(await p.locator('#projects .listitem').count(),2);
+ const queueKey=await p.locator('#portfolioFilter').inputValue();assert.match(await p.locator('#portfolioQueueStatus').innerText(),/1 SEO bekliyor/);
+ await p.reload();await saved();await p.locator('#portfolioFilter').selectOption(queueKey);assert.match(await p.locator('#portfolioQueueStatus').innerText(),/1 SEO bekliyor/);
+ await p.locator('#portfolioNext').click();assert.ok(await p.locator('#connect').isVisible());assert.ok((await p.locator('#llmPrompt').inputValue()).includes('ORIGINAL GARDEN'));
+ await p.locator('#llmPrompt').fill('');await nav('home');
  await p.locator('#portfolioSeo').click();assert.equal(await p.locator('#llmBatchChoices input:checked').count(),1);assert.match(await p.locator('#llmBatchChoices label').filter({has:p.locator('input:checked')}).textContent(),/Portfolio garden/);
  await nav('research');await p.locator('#keywords .listitem').filter({hasText:'Garden gift'}).getByRole('button',{name:'Portföyü aç'}).click();assert.equal(await p.locator('#projects .listitem').count(),2);
  await p.locator('#projects .listitem').filter({hasText:'Garden gift –'}).getByRole('button',{name:'Aç',exact:true}).click();await saved();await nav('connect');await p.locator('#llmAnswer').fill(JSON.stringify(portfolioDesign));await p.locator('#llmPreviewDesign').click();await p.locator('#llmDesignConfirm').check();await p.locator('#llmApplyDesign').click();assert.match(await p.locator('#llmDesignStatus').textContent(),/zaten kayıtlı/);
