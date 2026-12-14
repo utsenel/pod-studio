@@ -1,4 +1,4 @@
-# POD Studio v0.24
+# POD Studio v0.25
 
 **Android:** [Son başarılı derlemeler](https://github.com/utsenel/pod-studio/actions/workflows/android-apk.yml) → Artifacts → POD-Studio-Android. Debug APK; JSON yedeği al. Fiziksel kurulum teyit edilmedi.
 
@@ -10,7 +10,7 @@ Statik GitHub Pages sürümünde canlı Etsy/Printify API bağlantısı kapalı.
 
 Test: `node tests/storage.cjs`, `node tests/sw.cjs` ve `node tests/batch.cjs`. Mobil tarayıcı testi: Playwright ve Chromium mevcutsa `python tests/mobile.py` ve `python tests/mobile-storage.py`. Node testleri harici paket gerektirmez. Depolama testleri bir IndexedDB test çiftini kullanır; gerçek HTTPS/Android üzerinde doğrulama ayrıca gereklidir. Ayrıntılar: CHANGELOG.md.
 
-Toplu ilan: Panel > taslakları filtrele > Görünen hazır taslakları indir. Yerel kontrol göstergesi Etsy onayı değildir; JSON paketi görselleri içermez. PNG dosyalarını ayrıca kaydet ve aynı adlı dosyaları ayır.
+Toplu ilan: Panel > taslakları filtrele > İndirilecek taslakları seç > tek tek veya tüm hazırları seç > dosya adlarını incele ve onayla > Seçilen JSON paketini indir. Filtre veya taslak değişirse seçim sıfırlanır. İlan ekranında aynı yerel biçim/beyan kontrolleri görünür; boş etiket listesi engel değildir. Yerel kontrol göstergesi Etsy onayı değildir; JSON paketi görselleri içermez. PNG dosyalarını ayrıca kaydet ve aynı adlı dosyaları ayır.
 
 Araştırma (v0.5): izinli 30 günlük veriyi kelime, kaynak, kapsam ve tarih ile gir. Yalnız aynı ölçüm grubundaki oranları kıyasla; tarih/kaynak bulunmayan eski kayıtlar ayrı gruptadır. JSON şablonunu kendi verinle doldurup içe aktarabilirsin (en fazla 100 toplam kayıt, 256 KiB dosya; geçersiz ya da çakışan ölçümde toplu aktarım reddedilir). Araştırma dışa aktarımı yalnız yeni şemalı kayıtları, genel yedek tüm kayıtları içerir. Sayılar kullanıcı beyanıdır, satış tahmini veya doğrulanmış canlı Etsy verisi değildir. Yeni testler: `node tests/research.cjs` ve `python tests/mobile-research.py`.
 

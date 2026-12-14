@@ -1,3 +1,10 @@
+# v0.25 — 14 Aralık 2026
+
+- v0.24 PR #9 mobil Chromium ve APK CI başarılı; main'e birleştirildi, doğrulanmış APK bağlantısı güncellendi.
+- Görünür ve yerel kontrolü tamamlanan taslaklar arasından tek tek veya tümünü seçme, ürün başlığı/PNG adı önizlemesi, çakışma uyarısı ve açık indirme onayı. Seçim/filtre/taslak değişiminde onay iptal edilir. JSON şeması ve ayrı PNG çıktısı korunur; gerçek yayın yok.
+- Tekil/toplu ilan dışa aktarımı ve hazır durumunda ortak biçim kontrolü: boş tasarım, başlık/açıklama sınırları ve kontrol karakterleri, Unicode normalizasyonlu tekrar etiketi. İlan ekranında eksik beyanlar da gösterilir. Bu Etsy onayı değildir.
+- Web/Android kaynakları eşitlendi; seçili paket Node kontrolleri ve mobil Chromium senaryosu eklendi. CI ve fiziksel cihaz doğrulaması bekleniyor; canlı Pages erişimi bu ortamdan başarısız, canlı API kurulmadı. Sonraki: araştırma verisi kökeni ve ürün bazlı ön kontrol.
+
 # v0.24 — 14 Aralık 2026
 
 - v0.23 gerçek mobil Chromium ve Android APK CI başarılı, PR #8 main'e alındı. APK bağlantısı güncellendi.
