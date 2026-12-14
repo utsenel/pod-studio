@@ -48,7 +48,9 @@ async function main(){
   await p.waitForFunction(()=>document.querySelector('#kwSummary').textContent.includes('1 / 1'));await saved();
   await p.locator('#keywords .listitem').filter({hasText:'Garden gift'}).getByRole('button',{name:'Fikir oluştur'}).click();
   await p.locator('#ideaAudience').fill('gardeners');await p.locator('#createIdea').click();await saved();
-  await nav('home');await p.locator('#campaignTarget').fill('1');await p.locator('#campaignSave').click();await saved();
+  await nav('research');await p.locator('#keywords .listitem').filter({hasText:'Garden gift'}).getByRole('button',{name:'Portföyü aç'}).click();
+  const key=await p.locator('#portfolioFilter').inputValue();assert.ok(key);
+  await p.locator('#campaignTarget').fill('1');await p.locator('#campaignSave').click();await saved();
   await p.locator('#campaignNext').click();
   assert.match(await p.locator('#llmPrompt').inputValue(),/exactly 1 NEW/);
   await p.locator('#llmConsent').check();await p.locator('#llmKeepBatch').check();await p.locator('#llmSend').click();
@@ -64,7 +66,7 @@ async function main(){
   await p.locator('#llmBatchPreview').waitFor({state:'visible'});
   await p.waitForFunction(()=>document.querySelector('#llmStatus').textContent.includes('bu cihazda kaydedildi'));
   assert.equal(calls.length,4);assert.ok(await p.locator('#llmBatchApply').isDisabled());
-  await p.reload();await saved();await nav('home');
+  await p.reload();await saved();await nav('home');await p.locator('#portfolioFilter').selectOption(key);
   assert.match(await p.locator('#campaignWorkflowNext').textContent(),/Kayıtlı SEO/);
   await p.locator('#campaignWorkflowNext').click();
   assert.ok(await p.locator('#llmBatchPreview').isVisible());
