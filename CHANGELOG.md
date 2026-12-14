@@ -1,3 +1,9 @@
+# v0.29 — 14 Aralık 2026
+
+- v0.28 PR #12 mobil Chromium ve APK CI başarılı; main'e birleştirildi. Doğrulanmış v0.28 APK bağlantısı güncellendi.
+- İlan ekranında yerel SEO önerileri: eksik etiket, uzun/tekrarlı başlık ve bilinen doğrulama şablon notu. Engelleyici değil, hazır durumunu ve veri şemasını değiştirmez; sıralama iddiası yok.
+- Eski SEO kopyalama düğmesi artık tüm araştırma kelimelerini taşımıyor; yalnız ürün verisi, açık araştırma seçeneği ayrı. Web/Android 20 saf JS kontrolü ve sözdizimi başarılı; mobil senaryo CI'a eklendi. Canlı Pages erişilemedi, fiziksel telefon ve API doğrulanmadı. Sonraki: katalog UX.
+
 # v0.28 — 14 Aralık 2026
 
 - v0.27 PR #11 mobil Chromium ve APK CI başarılı; main'e birleştirildi. Doğrulanmış v0.27 APK bağlantısı yenilendi.
