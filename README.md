@@ -1,4 +1,6 @@
-# POD Studio v0.39
+# POD Studio v0.42
+
+**Tek ürün AI kurtarma adayı:** Bağlı model → Tasarım → AI baskı grafiği üret → vektör önizlemesi → ayrı yerel taslak → şeffaf PNG → İlan → AI ile ilan üret → önizleme/onay. Vektör şekilleri düzenlenebilir; bu metin modelinden yapılandırılmış kompozisyondur, görsel üretim modeli değildir. GitHub Pages canlı LLM sunmaz. [Android HTTPS köprüsü](docs/MOBILE-BRIDGE.md). Gerçek model ve telefon kabulü henüz doğrulanmadı.
 
 **Android:** [Son başarılı derlemeler](https://github.com/utsenel/pod-studio/actions/workflows/android-apk.yml) → Artifacts → POD-Studio-Android. Debug APK; JSON yedeği al. Fiziksel kurulum teyit edilmedi.
 
