@@ -1,3 +1,9 @@
+# v0.26 — 14 Aralık 2026
+
+- v0.25 PR #10 mobil Chromium/APK CI başarılı; main'e birleştirildi. Doğrulanmış APK bağlantısı yenilendi.
+- Araştırmada grup içi kelime filtresi, beş sıralama ve açılabilir aynı kaynak/kapsam ölçüm geçmişi. Çakışan dönemlerin trendi engellendi; sıfır baz veya sıfır ilan oranı uydurulmaz. Yerel veri şeması korunur. Legacy kayıtları metrik sıralamasında sona gider.
+- Web ve Android üzerinde 30 saf JS kontrolü başarılı. Node ve mobil Chromium senaryoları eklendi. CI, canlı Pages ve fiziksel cihaz doğrulaması bekleniyor; ücretli API çağrısı yok. Sonraki: ürün bazlı araştırma kanıtı/SEO hazırlık kontrolü.
+
 # v0.25 — 14 Aralık 2026
 
 - v0.24 PR #9 mobil Chromium ve APK CI başarılı; main'e birleştirildi, doğrulanmış APK bağlantısı güncellendi.
