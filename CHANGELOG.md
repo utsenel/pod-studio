@@ -1,3 +1,15 @@
+# v0.27 — 14 Aralık 2026
+
+- v0.26 PR #11 gerçek mobil Chromium testi, yeniden açılışta eski v0.25 statik durum yazısı nedeniyle başarısız oldu; APK adımı atlandı, main v0.25 olarak korundu.
+- Güncelleme kartının ilk sürüm bilgisi artık APP_VERSION üzerinden üretilir. Mobil güncelleme senaryosu version.json üzerinden mevcut ve bir sonraki sürümü hesaplar; sürüme bağlı sabit test metinleri kaldırıldı. İlk açılış ve yeniden açılış durumu kesin eşitlikle test edilir. Yeni Node regresyon kontrolü eklendi.
+- v0.26 araştırma iyileştirmeleri aynı PR içinde korunur. Yeni CI sonucuna kadar main'e alınmaz. Sonraki: ürün araştırma kanıtı ile SEO bağlantısı. Canlı Pages/telefon/API doğrulanmadı; ücretli çağrı yok.
+
+# v0.26 — 14 Aralık 2026
+
+- v0.25 PR #10 mobil Chromium/APK CI başarılı; main'e birleştirildi. Doğrulanmış APK bağlantısı yenilendi.
+- Araştırmada grup içi kelime filtresi, beş sıralama ve açılabilir aynı kaynak/kapsam ölçüm geçmişi. Çakışan dönemlerin trendi engellendi; sıfır baz veya sıfır ilan oranı uydurulmaz. Yerel veri şeması korunur. Legacy kayıtları metrik sıralamasında sona gider.
+- Web ve Android üzerinde 30 saf JS kontrolü başarılı. Node ve mobil Chromium senaryoları eklendi. CI, canlı Pages ve fiziksel cihaz doğrulaması bekleniyor; ücretli API çağrısı yok. Sonraki: ürün bazlı araştırma kanıtı/SEO hazırlık kontrolü.
+
 # v0.25 — 14 Aralık 2026
 
 - v0.24 PR #9 mobil Chromium ve APK CI başarılı; main'e birleştirildi, doğrulanmış APK bağlantısı güncellendi.
