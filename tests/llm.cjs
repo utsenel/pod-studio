@@ -48,10 +48,10 @@ test('connection probe distinguishes a real response from a validated marker on 
   const html=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
   const start=html.indexOf('function connectionProbeStatus('),end=html.indexOf('// Explicit provider probe.',start);
   const probe=new Function(html.slice(start,end)+';return connectionProbeStatus')();
-  const ok={provider:'groq',model:'fixture',text:' POD_OK '};
+  const ok={provider:'groq',model:'fixture',text:' {"status":"POD_OK"} '};
   assert.match(probe(ok,'groq','fixture','Fixture'),/Bağlantı testi başarılı/);
   assert.match(probe(ok,'groq','fixture','Fixture'),/henüz denenmedi/);
-  for(const text of ['Hello','POD_OK plus text','POD_OK.']){const status=probe({...ok,text},'groq','fixture','Fixture');assert.match(status,/doğrulamadı/);assert.doesNotMatch(status,/Bağlantı testi başarılı/)}
+  for(const text of ['Hello','POD_OK','POD_OK plus text','POD_OK.','{"status":"POD_OK","extra":true}','{"status":"wrong"}','["POD_OK"]','null','{"status":true}','```json\n{"status":"POD_OK"}\n```']){const status=probe({...ok,text},'groq','fixture','Fixture');assert.match(status,/doğrulamadı/);assert.doesNotMatch(status,/Bağlantı testi başarılı/)}
   for(const value of [null,{...ok,provider:'custom'},{...ok,model:'wrong'},{...ok,text:''},{...ok,text:'x'.repeat(16001)}])assert.throws(()=>probe(value,'groq','fixture','Fixture'));
  }
 });

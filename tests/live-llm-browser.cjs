@@ -14,7 +14,7 @@ async function main(){
   const prompt=JSON.parse(opts.body).messages[1].content;calls.push(prompt);
   if(fail)return Response.json({}, {status:401});
   let content;
-  if(prompt==='Connection test only. Reply with POD_OK.')content='POD_OK';
+  if(prompt==='POD_JSON_PROBE_V1. Connection test only. Return exactly this JSON object: {"status":"POD_OK"}. No markdown or other keys.')content=JSON.stringify({status:'POD_OK'});
   else if(prompt.includes('POD_VECTOR_ART_V1'))content=JSON.stringify({idea:{name:'Vector garden fixture',text:'GROW AND BLOOM',style:'bold',ink:'#ffffff',base:'#123456'},motif:[{kind:'ellipse',x:50,y:25,rx:13,ry:14,color:'#22aa44'},{kind:'line',x1:50,y1:37,x2:50,y2:90,width:4,color:'#995511'},{kind:'polygon',points:[[50,70],[20,40],[30,70]],color:'#22aa44'}]});
   else if(prompt.includes('POD_SINGLE_LISTING_V1'))content=JSON.stringify({title:'Grow and bloom garden gift',description:'Garden theme with a geometric plant motif and lettering.',tags:['garden','plant gift']});
   else if(prompt.includes('exactly 1 NEW'))content=JSON.stringify({ideas:[{name:prompt.includes('SEED AND SUN')?'Fixture garden two':'Fixture garden',text:prompt.includes('SEED AND SUN')?'ROOT AND RAIN':'SEED AND SUN',style:'bold',ink:'#ffffff',base:'#123456'}]});
@@ -40,7 +40,7 @@ async function main(){
   p.once('dialog',d=>d.dismiss());await p.locator('#llmProbe').click();assert.equal(calls.length,0);
   fail=true;p.once('dialog',d=>d.accept());await p.locator('#llmProbe').click();await status('Model testi başarısız');assert.equal(calls.length,1);
   fail=false;p.once('dialog',d=>d.accept());await p.locator('#llmProbe').click();await status('Bağlantı testi başarılı');assert.equal(calls.length,2);
-  assert.ok(calls.every(c=>c==='Connection test only. Reply with POD_OK.'));
+  assert.ok(calls.every(c=>c==='POD_JSON_PROBE_V1. Connection test only. Return exactly this JSON object: {"status":"POD_OK"}. No markdown or other keys.'));
   assert.equal(await p.locator('#llmPrompt').inputValue(),'Private draft fixture');
   assert.equal(await p.locator('#llmAnswer').inputValue(),'Previous answer fixture');
   assert.ok(await p.locator('#llmSend').isDisabled());
@@ -130,7 +130,7 @@ async function main(){
    const nativeHtml=fs.readFileSync('android/app/src/main/assets/index.html','utf8');
    await nativeCtx.route('**/*',route=>route.request().url()===nativeAddress?route.fulfill({status:200,contentType:'text/html',body:nativeHtml}):route.abort());
    await nativeCtx.addInitScript(()=>{
-    window.fixtureOps=[];window.fixtureReply='POD_OK';let configured=false;
+    window.fixtureOps=[];window.fixtureReply=JSON.stringify({status:'POD_OK'});let configured=false;
     window.PodLlm={postMessage(raw){
      const req=JSON.parse(raw);window.fixtureOps.push(req.op);
      let result;
