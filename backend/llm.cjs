@@ -98,7 +98,9 @@ function createLlm({env=process.env,fetchImpl=globalThis.fetch,now=Date.now}={})
    if(provider.key)headers.Authorization='Bearer '+provider.key;
    const response=await fetchImpl(provider.url,{method:'POST',redirect:'error',signal:AbortSignal.timeout(35000),headers,body:JSON.stringify(payload)});
    if(!response.ok){await response.body?.cancel();send(response.status===429?429:502,{error:response.status===401||response.status===403?'Sağlayıcı kimlik/izin hatası.':response.status===429?'Sağlayıcı kota veya hız sınırı.':'Sağlayıcı isteği başarısız.'});return true}
-   const result=await responseJson(response),answer=result?.choices?.[0]?.message?.content;
+   const result=await responseJson(response),choice=result?.choices?.[0],answer=choice?.message?.content;
+   // Never present a truncated, refused or tool-call response as usable artwork/listing text.
+   if(result?.error||choice?.message?.refusal||choice?.message?.tool_calls?.length||choice?.message?.function_call||(choice?.finish_reason!=null&&choice.finish_reason!=='stop')){send(502,{error:'Model yanıtı tamamlanmadı veya reddedildi. Taslak değiştirilmedi; otomatik tekrar yapılmadı.'});return true}
    if(typeof answer!=='string'||!answer.trim()||answer.length>MAX_OUTPUT)throw Error('invalid answer');
    const usage={};for(const k of ['prompt_tokens','completion_tokens','total_tokens'])if(Number.isSafeInteger(result.usage?.[k])&&result.usage[k]>=0)usage[k]=result.usage[k];
    send(200,{provider:provider.id,model:provider.model,text:answer,usage});
