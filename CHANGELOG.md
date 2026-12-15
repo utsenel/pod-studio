@@ -1,3 +1,8 @@
+# v0.42 — Android model yanıtı sözleşme düzeltmesi (15 Aralık 2026)
+
+- P0: Native OpenRouter ve özel HTTPS köprüsü, başarı yanıtlarında `provider` alanını atlıyordu; web katmanı bu alanı doğruladığından geçerli model yanıtlarını bile bağlantı testi/tasarım/ilan akışında reddediyordu. İki native dönüşte doğrulanmış sağlayıcı kimliği korunur; web doğrulaması gevşetilmedi.
+- Kaynak sözleşmesi ve iki web kopyasının gerçek campaignModel fonksiyonu ile taklit native yanıt üzerinde 19 yerel kontrol geçti; regresyon mevcut CI testlerine eklendi. APK/Chromium CI ve gerçek telefon/model testi bekliyor. Ücretli işlem ve sürüm numarası değişikliği yok. Sonraki kabul: güncel APK ile tek ürünün canlı AI grafiği, PNG ve ilan kaydı.
+
 # v0.42 — Android kişisel OpenRouter ücretsiz bağlantı adayı (15 Aralık 2026)
 
 - Native ayarlarda özel HTTPS köprüsüne ek olarak sunucusuz kişisel OpenRouter modu. Sabit `openrouter/free` ve resmi HTTPS endpoint; ücretli model fallback yok. API anahtarı sadece Android şifreli Keystore kaydında, WebView mesajına veya yedeğe girmez. Yapılandırma kontrolü model çağrısı değildir; her üretim native onaylı, sınırlandırılmış ve tekrar yok. Mevcut köprü ve Pages manuel mod korunur.

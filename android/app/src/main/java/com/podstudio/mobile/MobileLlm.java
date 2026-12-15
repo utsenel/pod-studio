@@ -204,7 +204,7 @@ final class MobileLlm {
             Object value=raw.getJSONArray("choices").getJSONObject(0).getJSONObject("message").opt("content");
             if(!(value instanceof String)||!FreeOpenRouterPolicy.safeAnswer((String)value,token))return msg("error","Model yanıtı geçersiz veya güvenli değil.");
             JSONObject usage=new JSONObject(),u=raw.optJSONObject("usage");if(u!=null){long t=u.optLong("total_tokens",-1);if(t>=0&&t<=10000000)usage.put("total_tokens",t);}
-            return new JSONObject().put("text",value).put("model",FreeOpenRouterPolicy.MODEL).put("usage",usage);
+            return new JSONObject().put("provider",provider).put("text",value).put("model",FreeOpenRouterPolicy.MODEL).put("usage",usage);
         }finally{conn.disconnect();}
     }
     private JSONObject request(JSONObject pair,String provider,String prompt) throws Exception {
@@ -238,7 +238,7 @@ final class MobileLlm {
             }
             String text=raw.getString("text"),model=raw.getString("model");if(text.trim().isEmpty()||text.length()>16000||model.length()>160||!provider.equals(raw.getString("provider")))throw new Exception("answer");
             JSONObject usage=new JSONObject(),u=raw.optJSONObject("usage");if(u!=null){long t=u.optLong("total_tokens",-1);if(t>=0&&t<=10000000)usage.put("total_tokens",t);}
-            return new JSONObject().put("text",text).put("model",model).put("usage",usage);
+            return new JSONObject().put("provider",provider).put("text",text).put("model",model).put("usage",usage);
         }finally{conn.disconnect();}
     }
     // Never forward arbitrary remote error text, even from a configured bridge.

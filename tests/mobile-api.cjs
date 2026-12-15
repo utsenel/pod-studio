@@ -40,3 +40,32 @@ test('native bridge credentials never enter web UI; secure networking source che
  assert.ok(!html.includes('POD_MOBILE_TOKEN'));assert.ok(html.includes("typeof window.PodLlm?.postMessage==='function'"));assert.ok(html.includes("!$('llmConsent').checked"));
  assert.ok(!java.includes('POD_OPENAI_API_KEY'));
 });
+
+test('Android success envelope matches campaign and connection probe provider contract',async()=>{
+ const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'..');
+ const java=fs.readFileSync(path.join(root,'android/app/src/main/java/com/podstudio/mobile/MobileLlm.java'),'utf8');
+ const envelopes=[...java.matchAll(/return new JSONObject\(\)((?:\.put\("[a-z]+",[^;]+?\))+);/g)]
+   .map(m=>[...m[1].matchAll(/\.put\("([a-z]+)",([^)]*)\)/g)].map(k=>[k[1],k[2]]))
+   .filter(fields=>fields.some(([k])=>k==='text')&&fields.some(([k])=>k==='usage'));
+ assert.equal(envelopes.length,2,'free and HTTPS bridge successful responses');
+ for(const fields of envelopes){
+  assert.deepEqual(Object.fromEntries(fields).provider,'provider','native must echo validated provider, not drop identity');
+  assert.deepEqual(fields.map(([k])=>k).sort(),['model','provider','text','usage']);
+ }
+ for(const file of ['index.html','android/app/src/main/assets/index.html']){
+  const html=fs.readFileSync(path.join(root,file),'utf8');
+  const start=html.indexOf('async function campaignModel('),end=html.indexOf("$('campaignRun').onclick",start);
+  assert.ok(start>=0&&end>start);
+  let response,requests=[];
+  const modelCall=new Function('nativeLlm','nativeLlmCall',html.slice(start,end)+';return campaignModel;')(true,async payload=>{requests.push(payload);return response});
+  for(const [provider,model] of [['openrouter','openrouter/free'],['groq','fixture-model']]){
+   response={provider,model,text:'fixture answer',usage:{total_tokens:5}};
+   assert.equal(await modelCall(provider,model,'fixture prompt'),'fixture answer');
+   assert.deepEqual(requests.at(-1),{op:'generate',provider,prompt:'fixture prompt'});
+   delete response.provider;
+   await assert.rejects(()=>modelCall(provider,model,'fixture prompt'),/doğrulanamadı/);
+   response.provider='wrong';
+   await assert.rejects(()=>modelCall(provider,model,'fixture prompt'),/doğrulanamadı/);
+  }
+ }
+});
