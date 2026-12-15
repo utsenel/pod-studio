@@ -1,3 +1,9 @@
+# v0.43 — Mobilde doğrudan ürün başlangıcı (15 Aralık 2026)
+
+- Ana panelden tema, isteğe bağlı hedef kitle ve ürün seçilerek yeni boş taslak açılır; örnek yazı, satış fiyatı, üretim veya kargo bedeli kopyalanmaz. Mevcut taslak korunur, kayıt sonrası doğrudan AI grafik alanı açılır. Model çağrısı veya kota tüketimi yoktur.
+- Pages ve Android bağlantı farkı ana ekranda görünür. Mevcut taslağa dön seçeneği korunur. 320/360/412 px gerçek Chromium regresyon senaryosu, ayrı depolama, yeniden açılış ve sıfır model isteği kontrolleri CI'a eklenmiştir. Yeni test ve APK sonucu bekleniyor; gerçek cihaz/model kabulü yok.
+- Önceki doğrulanmış main APK (150d70c) bağlantısı ve sona erme tarihi güncellendi. v0.43 web/Android/cache metadata eşitliği sağlanmalı; fiziksel kurulum teyit edilmedi.
+
 # v0.42 — Android model yanıtı sözleşme düzeltmesi (15 Aralık 2026)
 
 - P0: Native OpenRouter ve özel HTTPS köprüsü, başarı yanıtlarında `provider` alanını atlıyordu; web katmanı bu alanı doğruladığından geçerli model yanıtlarını bile bağlantı testi/tasarım/ilan akışında reddediyordu. İki native dönüşte doğrulanmış sağlayıcı kimliği korunur; web doğrulaması gevşetilmedi.
