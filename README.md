@@ -1,10 +1,10 @@
-# POD Studio v0.53 yayın adayı
+# POD Studio v0.54 yayın adayı
 
 **Mobil başlangıç:** Ana panelde tema, hedef kitle ve ürün seç → AI ile yeni ürün oluştur → grafik alanı. Yeni taslakta örnek yazı/fiyat/üretim/kargo değeri yok; model çağrısı yapılmaz. Mevcut taslağa dön düğmesi önceki çalışmayı açar. Gerçek telefon/model doğrulaması bekliyor.
 
 **Tek ürün AI kurtarma adayı:** Bağlı model → Tasarım → AI baskı grafiği üret → vektör önizlemesi → ayrı yerel taslak → şeffaf PNG → İlan → AI ile ilan üret → önizleme/onay. Vektör şekilleri düzenlenebilir; bu metin modelinden yapılandırılmış kompozisyondur, görsel üretim modeli değildir. GitHub Pages canlı LLM sunmaz. [Android HTTPS köprüsü](docs/MOBILE-BRIDGE.md). Gerçek model ve telefon kabulü henüz doğrulanmadı.
 
-**Android (sunucusuz ücretsiz model):** [Önceki doğrulanmış main v0.49 test APK ZIP](https://github.com/utsenel/pod-studio/actions/runs/49617331776/artifacts/16915748493) (22 Aralık 2026 21:39 TSİ'ye kadar) → ZIP'i aç → app-debug.apk. Ayarlar → Mobil API bağlantısı → OpenRouter ücretsiz → kişisel API anahtarını yalnız native pencerede gir → Modeli test et → Tasarım → AI baskı grafiği üret → onayla → PNG indir → İlan → AI ile ilan üret → onayla. Ücretsiz model kotası ve sağlayıcı uygunluğu değişebilir; gerçek model ve fiziksel telefon kabulü bekleniyor. Pages bu doğrudan bağlantıyı desteklemez. [Anahtar oluştur](https://openrouter.ai/settings/keys).
+**Android (sunucusuz ücretsiz model):** [Önceki doğrulanmış main v0.52 test APK ZIP](https://github.com/utsenel/pod-studio/actions/runs/49652512459/artifacts/16931742716) (23 Aralık 2026 00:34 TSİ'ye kadar) → ZIP'i aç → app-debug.apk. Ayarlar → Mobil API bağlantısı → OpenRouter ücretsiz → kişisel API anahtarını yalnız native pencerede gir → Modeli test et → Tasarım → AI baskı grafiği üret → onayla → PNG indir → İlan → AI ile ilan üret → onayla. Ücretsiz model kotası ve sağlayıcı uygunluğu değişebilir; gerçek model ve fiziksel telefon kabulü bekleniyor. Pages bu doğrudan bağlantıyı desteklemez. [Anahtar oluştur](https://openrouter.ai/settings/keys).
 
 **Android:** [Son başarılı derlemeler](https://github.com/utsenel/pod-studio/actions/workflows/android-apk.yml?query=branch%3Amain+event%3Apush) → Artifacts → POD-Studio-Android. Debug APK; JSON yedeği al. Fiziksel kurulum teyit edilmedi.
 
