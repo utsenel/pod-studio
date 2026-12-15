@@ -1,3 +1,7 @@
+# v0.49 — Android OpenRouter ağ teşhisi (15 Aralık 2026)
+
+- Doğrudan ücretsiz OpenRouter bağlantısındaki DNS, TLS, zaman aşımı ve ağ hataları artık özel HTTPS köprüsü/VPN kurulumu önermiyor. Yerel sabit mesajlar kullanılıyor; otomatik tekrar veya yeni model isteği yok. Özel köprü teşhisi korunuyor. 26 yerel Java teşhis kontrolü başarılı; APK CI, fiziksel telefon ve canlı model kabulü bekleniyor. Android güncellemesi için sürüm metadata eşitlendi. Sonraki: gerçek cihazda grafik ve ilan kabulü.
+
 # v0.48 — Model bağlantısı teşhisi (15 Aralık 2026)
 
 - Bağlantı testi yalnız beklenen POD_OK yanıtını başarı olarak gösterir; model yanıtı biçime uymuyorsa üretim doğrulandı sanılmaz. Android WebView köprüsü yoksa güncelleme ve manuel aktarım yönlendirmesi görünür. Canlı model ve fiziksel cihaz kabulü bekleniyor.

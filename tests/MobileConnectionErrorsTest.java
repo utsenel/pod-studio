@@ -25,6 +25,14 @@ public final class MobileConnectionErrorsTest {
         expect(MobileConnectionErrors.http(502, "Sağlayıcı kimlik/izin hatası."), "anahtarı veya izni");
         expect(MobileConnectionErrors.http(502, "fixture-secret"), "model kimliği");
         expect(MobileConnectionErrors.http(500, "fixture-secret"), "HTTP 500");
+        Throwable[] failures={new UnknownHostException("fixture-secret"),new SSLHandshakeException("fixture-secret"),new SocketTimeoutException("fixture-secret"),new ConnectException("fixture-secret"),new IOException(new NoRouteToHostException("fixture-secret")),new IOException("fixture-secret")};
+        String[] expected={"DNS", "güven zinciri", "otomatik tekrar yapılmadı", "erişilemiyor", "erişilemiyor", "ücretsiz model"};
+        for(int i=0;i<failures.length;i++){
+            String value=MobileConnectionErrors.transport(failures[i],true);
+            expect(value,expected[i]);
+            expect(value,"OpenRouter");
+            if(value.contains("VPN")||value.contains("köprü"))throw new AssertionError("Direct mode advised private bridge: "+value);
+        }
         System.out.println(count + " native diagnostic checks passed");
     }
 }

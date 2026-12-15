@@ -9,6 +9,18 @@ import javax.net.ssl.SSLException;
 // Only fixed local messages cross into the WebView; never echo exception or upstream text.
 final class MobileConnectionErrors {
     static String transport(Throwable error) {
+        return transport(error, false);
+    }
+    static String transport(Throwable error, boolean openRouter) {
+        if (openRouter) {
+            for (Throwable e = error; e != null; e = e.getCause()) {
+                if (e instanceof UnknownHostException) return "OpenRouter adresi çözümlenemedi. Telefonun internet ve DNS bağlantısını kontrol et.";
+                if (e instanceof SSLException) return "OpenRouter HTTPS güven zinciri doğrulanamadı. Telefonun tarihini ve ağını kontrol et.";
+                if (e instanceof SocketTimeoutException) return "OpenRouter bağlantısı veya model yanıtı zaman aşımına uğradı. İnterneti kontrol et; otomatik tekrar yapılmadı.";
+                if (e instanceof ConnectException || e instanceof NoRouteToHostException) return "OpenRouter hizmetine erişilemiyor. Telefonun internet bağlantısını kontrol et.";
+            }
+            return "OpenRouter yanıtı alınamadı veya geçersiz. İnterneti ve ücretsiz model erişimini kontrol et.";
+        }
         for (Throwable e = error; e != null; e = e.getCause()) {
             if (e instanceof UnknownHostException) return "HTTPS adresi çözümlenemedi. Telefonun özel ağ/VPN bağlantısını ve adresi kontrol et.";
             if (e instanceof SSLException) return "HTTPS sertifikası veya güven zinciri doğrulanamadı. Güvenilir sertifikayı ve telefon tarihini kontrol et.";
