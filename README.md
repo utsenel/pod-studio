@@ -2,6 +2,8 @@
 
 **Tek ürün AI kurtarma adayı:** Bağlı model → Tasarım → AI baskı grafiği üret → vektör önizlemesi → ayrı yerel taslak → şeffaf PNG → İlan → AI ile ilan üret → önizleme/onay. Vektör şekilleri düzenlenebilir; bu metin modelinden yapılandırılmış kompozisyondur, görsel üretim modeli değildir. GitHub Pages canlı LLM sunmaz. [Android HTTPS köprüsü](docs/MOBILE-BRIDGE.md). Gerçek model ve telefon kabulü henüz doğrulanmadı.
 
+**Android (sunucusuz ücretsiz model):** [PR #32 test APK ZIP](https://github.com/utsenel/pod-studio/actions/runs/49472947117/artifacts/16848081974) (22 Aralık 2026 08:42 TSİ'ye kadar) → ZIP'i aç → app-debug.apk. Ayarlar → Mobil API bağlantısı → OpenRouter ücretsiz → kişisel API anahtarını yalnız native pencerede gir → Modeli test et → Tasarım → AI baskı grafiği üret → onayla → PNG indir → İlan → AI ile ilan üret → onayla. Ücretsiz model kotası ve sağlayıcı uygunluğu değişebilir; gerçek model ve fiziksel telefon kabulü bekleniyor. Pages bu doğrudan bağlantıyı desteklemez. [Anahtar oluştur](https://openrouter.ai/settings/keys).
+
 **Android:** [Son başarılı derlemeler](https://github.com/utsenel/pod-studio/actions/workflows/android-apk.yml) → Artifacts → POD-Studio-Android. Debug APK; JSON yedeği al. Fiziksel kurulum teyit edilmedi.
 
 **İsteğe bağlı LLM:** Ayarlar → Yapay zekâ. Manuel ChatGPT modu ücretsiz PWA ve APK'da; OpenAI/OpenRouter/Groq/özel uyumlu API için sunucu tarafı ortam değişkenleri ve isteğe bağlı kimlik doğrulamalı özel HTTPS erişimi. [Kurulum ve güvenlik](docs/LLM.md).
