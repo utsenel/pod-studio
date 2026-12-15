@@ -69,3 +69,31 @@ test('Android success envelope matches campaign and connection probe provider co
   }
  }
 });
+
+test('direct product preflight: private web and native auto-connect, stale scope never spends model quota',async()=>{
+ const fs=require('node:fs'),path=require('node:path');
+ for(const file of ['index.html','android/app/src/main/assets/index.html']){
+  const html=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
+  for(const kind of ['Art','Seo']){
+   const start=html.indexOf('async function run'+kind+'('),end=html.indexOf("$('direct"+kind+"Save').onclick",start);
+   assert.ok(start>=0&&end>start);
+   const setup=`
+    let llmBusy=false,llmDesignSaving=false,llmListingSaving=false,blockedStore=false,db={},llmReady=false;
+    const nativeLlm=scenario.native,llmEligible=!nativeLlm,manualOnly=false;
+    const initial={theme:'Garden',text:'GROW',image:null},data={projects:[initial]};let selected=initial;
+    const current=()=>selected,designFingerprint=p=>JSON.stringify(p),directSeoFingerprint=designFingerprint,directSeoPrompt=()=> 'listing';
+    const state={checks:0,confirms:0,models:0,status:''},fields=new Map();
+    const $=id=>{if(!fields.has(id))fields.set(id,{textContent:'',scrollIntoView(){}});return fields.get(id)};
+    $('llmCheck').onclick=async()=>{state.checks++;await Promise.resolve();llmReady=true;if(scenario.changed)selected={...initial};if(scenario.edited)initial.theme='Other';if(scenario.blocked)blockedStore=true;if(scenario.busy)llmBusy=true};
+    const directModel=()=>{state.models++;return {label:'fixture'}},confirm=()=>{state.confirms++;return false};
+   `;
+   const run=new Function('scenario',setup+html.slice(start,end)+';return (async()=>{await run'+kind+'();return {...state,status:$(\'direct'+kind+'Status\').textContent}})()');
+   for(const native of [false,true]){
+    const normal=await run({native});assert.equal(normal.checks,1);assert.equal(normal.confirms,1);assert.equal(normal.models,1);
+    for(const flag of ['changed','edited','blocked','busy']){
+     const result=await run({native,[flag]:true});assert.equal(result.checks,1);assert.equal(result.confirms,0);assert.equal(result.models,0);assert.match(result.status,/Model çağrısı yapılmadı/);
+    }
+   }
+  }
+ }
+});
