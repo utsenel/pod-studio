@@ -5,8 +5,8 @@ from playwright.sync_api import sync_playwright
 root = Path(__file__).resolve().parents[1]
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path=os.getenv('CHROMIUM'), args=['--no-sandbox'])
-    for native in (False, True):
-        page = browser.new_page(viewport={'width':360,'height':760},is_mobile=True,has_touch=True)
+    for native,width in [(False,320),(False,360),(False,412),(True,360)]:
+        page = browser.new_page(viewport={'width':width,'height':760},is_mobile=True,has_touch=True)
         page.set_default_timeout(3000)
         errors = []
         page.on('pageerror',lambda e: errors.append(str(e)))
@@ -25,12 +25,15 @@ with sync_playwright() as playwright:
         page.click('#directArt')
         if native:
             assert page.evaluate('calls') == ['config']
+            page.click('#setupArt')
+            assert page.evaluate('calls') == ['config','settings','config']
+            assert page.is_visible('#directArt')
             assert not errors, errors
             continue
         for kind,response in [('Art',dict(idea=dict(name='Ocean',text='Wave',style='bold',ink='#ffffff',base='#112233'),motif=[dict(kind='ellipse',x=50,y=40,rx=12,ry=15,color='#ffffff'),dict(kind='line',x1=10,y1=10,x2=90,y2=90,width=3,color='#123456')])),('Seo',dict(title='Ocean',description='Wave',tags=['ocean']))]:
             if kind=='Seo':
-                page.click('nav [data-go="connect"]')
-                page.click('#quickSeo')
+                assert page.is_visible('#artNext')
+                page.click('#artToSeo')
                 page.click('#directSeo')
             panel = page.locator('#direct'+kind+'Status + div')
             assert panel.is_visible(), (errors,page.inner_text('#direct'+kind+'Status'))
