@@ -1,3 +1,7 @@
+# v0.48 — Model bağlantısı teşhisi (15 Aralık 2026)
+
+- Bağlantı testi yalnız beklenen POD_OK yanıtını başarı olarak gösterir; model yanıtı biçime uymuyorsa üretim doğrulandı sanılmaz. Android WebView köprüsü yoksa güncelleme ve manuel aktarım yönlendirmesi görünür. Canlı model ve fiziksel cihaz kabulü bekleniyor.
+
 # v0.47 — Mobil ilan önerisini düzenle (15 Aralık 2026)
 
 - AI ilan önizlemesinde başlık, açıklama ve etiketleri yeniden model çağrısı yapmadan düzenle. Aynı doğrulayıcıyla geçersiz öneriyi engelle; taslak, fiyat ve hak onayı korunur. Geçerli kayıt ilan incelemesini sıfırlar. Yerel sentetik doğrulama başarılı, Chromium/Android CI ve gerçek cihaz/model kabulü bekleniyor.
