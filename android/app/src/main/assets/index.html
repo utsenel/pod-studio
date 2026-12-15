@@ -771,14 +771,17 @@ if(nativeLlm)llmStatus('Mobil API modu · OpenRouter ücretsiz veya özel HTTPS 
 else if(!llmEligible)llmStatus('Manuel ChatGPT modu · canlı API için kimlik doğrulamalı özel HTTPS adresi gerekir.');
 $('llmNativeSettings').onclick=async()=>{
  if(!nativeLlm||llmBusy)return;llmBusy=true;llmReady=false;$('llmModelStatus').textContent='Model henüz denenmedi.';$('llmConsent').checked=false;$('llmApiControls').hidden=true;llmHint();
- try{const result=await nativeLlmCall({op:'settings'},300000);llmStatus(result.message||'Mobil bağlantı ayarları güncellendi.');}
+ let refreshConfig=false;
+ try{const result=await nativeLlmCall({op:'settings'},300000);if(result.error)throw Error(result.error);llmStatus(result.message||'Mobil bağlantı ayarları güncellendi.');refreshConfig=true;}
  catch{llmStatus('Mobil ayarlar tamamlanamadı.');}finally{llmBusy=false;llmHint()}
+ // Reading saved provider configuration is not a model call; it never spends quota.
+ if(refreshConfig)await $('llmCheck').onclick();
 };
 $('llmCheck').onclick=async()=>{
  if((!llmEligible&&!nativeLlm)||llmBusy)return;llmBusy=true;llmReady=false;$('llmModelStatus').textContent='Model henüz denenmedi.';$('llmConsent').checked=false;$('llmApiControls').hidden=true;llmHint();llmStatus(nativeLlm?'Mobil bağlantı yapılandırması kontrol ediliyor…':'Sunucu ayarları kontrol ediliyor…');
  try{let value;if(nativeLlm){value=await nativeLlmCall({op:'config'});if(value.error)throw Error(value.error)}else{const r=await fetch('/api/llm/config',{headers:{'X-POD-LLM':'1'},cache:'no-store',credentials:'same-origin',redirect:'error',signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error();value=await r.json();}if(!Array.isArray(value.providers)||value.providers.length>4)throw Error();
  const options=$('llmProvider');clear(options);for(const p of value.providers){if(!p||!['openai','openrouter','groq','custom'].includes(p.id)||typeof p.label!=='string'||typeof p.model!=='string')throw Error();const o=elem('option',p.label+' · '+p.model);o.value=p.id;o.dataset.model=p.model;options.append(o)}
- llmReady=options.options.length>0;$('llmApiControls').hidden=!llmReady;llmStatus(llmReady?'Sunucu yapılandırıldı · model henüz çağrılmadı.':'Sunucuda LLM sağlayıcısı yapılandırılmamış.');
+ llmReady=options.options.length>0;$('llmApiControls').hidden=!llmReady;llmStatus(llmReady?(nativeLlm?'Mobil sağlayıcı yapılandırıldı · canlı model henüz denenmedi. Modeli test et.':'Sunucu yapılandırıldı · model henüz çağrılmadı.'):(nativeLlm?'Mobil sağlayıcı yapılandırılmamış.':'Sunucuda LLM sağlayıcısı yapılandırılmamış.'));
  }catch(e){llmStatus(nativeLlm?(e.message||'Mobil API köprüsüne erişilemedi.'):'API köprüsüne erişilemedi veya özel oturum doğrulanmadı. Manuel ChatGPT modu kullanılabilir.')}finally{llmBusy=false;llmHint()}
 };
 // Explicit provider probe. Uses the same authenticated generation route as the real workflow.
