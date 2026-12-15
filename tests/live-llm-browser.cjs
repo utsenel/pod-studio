@@ -148,6 +148,8 @@ async function main(){
    await n.waitForFunction(()=>document.querySelector('#llmStatus').textContent.includes('canlı model henüz denenmedi'));
    assert.deepEqual(await n.evaluate(()=>window.fixtureOps),['settings','config']);
    assert.ok(await n.locator('#llmProbe').isEnabled());
+   assert.ok(await n.locator('#llmModelControls').isVisible());
+   assert.ok(await n.evaluate(()=>!!(document.querySelector('#llmProbe').compareDocumentPosition(document.querySelector('#llmPrompt')) & Node.DOCUMENT_POSITION_FOLLOWING)));
    n.once('dialog',d=>d.accept());await n.locator('#llmProbe').click();
    await n.waitForFunction(()=>document.querySelector('#llmModelStatus').textContent.includes('Bağlantı testi başarılı'));
    assert.deepEqual(await n.evaluate(()=>window.fixtureOps),['settings','config','generate']);
@@ -156,7 +158,12 @@ async function main(){
    await n.waitForFunction(()=>document.querySelector('#llmModelStatus').textContent.includes('test komutunu doğrulamadı'));
    assert.ok(!(await n.locator('#llmModelStatus').textContent()).includes('Bağlantı testi başarılı'));
    assert.deepEqual(await n.evaluate(()=>window.fixtureOps),['settings','config','generate','generate']);
-   console.log('Android HTML + synthetic bridge: probe distinguishes an unexpected response.');
+   await n.locator('#quickArt').click();await n.locator('[data-field=theme]').fill('Ocean');
+   await n.locator('#setupArt').click();await n.locator('#llmProbe').waitFor({state:'visible'});
+   assert.deepEqual(await n.evaluate(()=>window.fixtureOps),['settings','config','generate','generate','settings','config']);
+   await n.locator('#quickArt').click();assert.ok(await n.locator('#directArt').isVisible());assert.equal(await n.locator('[data-field=theme]').inputValue(),'Ocean');
+   assert.deepEqual(await n.evaluate(()=>window.fixtureOps),['settings','config','generate','generate','settings','config']);
+   console.log('Android HTML + synthetic bridge: probe distinguishes an unexpected response; setup and return preserve draft without generation.');
   }finally{await nativeCtx.close()}
   const noBridge=await browser.newContext({viewport:{width:320,height:700},isMobile:true,hasTouch:true,serviceWorkers:'block'});
   try{
