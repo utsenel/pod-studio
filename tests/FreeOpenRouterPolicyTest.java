@@ -33,6 +33,10 @@ public final class FreeOpenRouterPolicyTest {
         check(FreeOpenRouterPolicy.incomplete("error"));
         check(!FreeOpenRouterPolicy.incomplete("stop"));
         check(!FreeOpenRouterPolicy.incomplete(null));
+        for(String reason:new String[]{null,"stop","length","content_filter","error","tool_calls","function_call","unknown",""})for(int flags=0;flags<8;flags++){
+            boolean expected=flags!=0||(reason!=null&&!reason.equals("stop"));
+            check(FreeOpenRouterPolicy.rejectOutput(reason,(flags&1)!=0,(flags&2)!=0,(flags&4)!=0)==expected);
+        }
         System.out.println(checks+" checks passed");
     }
 }
