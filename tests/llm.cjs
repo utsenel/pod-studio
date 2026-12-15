@@ -40,3 +40,18 @@ test('web and Android source syntax, explicit consent and safe text output',()=>
   assert.ok(js.includes("!$('llmConsent').checked"));assert.ok(js.includes("$('llmAnswer').value=value.text"));assert.ok(js.includes("location.hostname!=='appassets.androidplatform.net'"));assert.ok(!js.includes('POD_OPENAI_API_KEY'));assert.ok(!js.includes('POD_PROXY_SECRET'));
  }
 });
+
+
+test('connection probe distinguishes a real response from a validated marker on both platforms',()=>{
+ const fs=require('node:fs'),path=require('node:path');
+ for(const file of ['index.html','android/app/src/main/assets/index.html']){
+  const html=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
+  const start=html.indexOf('function connectionProbeStatus('),end=html.indexOf('// Explicit provider probe.',start);
+  const probe=new Function(html.slice(start,end)+';return connectionProbeStatus')();
+  const ok={provider:'groq',model:'fixture',text:' POD_OK '};
+  assert.match(probe(ok,'groq','fixture','Fixture'),/Bağlantı testi başarılı/);
+  assert.match(probe(ok,'groq','fixture','Fixture'),/henüz denenmedi/);
+  for(const text of ['Hello','POD_OK plus text','POD_OK.']){const status=probe({...ok,text},'groq','fixture','Fixture');assert.match(status,/doğrulamadı/);assert.doesNotMatch(status,/Bağlantı testi başarılı/)}
+  for(const value of [null,{...ok,provider:'custom'},{...ok,model:'wrong'},{...ok,text:''},{...ok,text:'x'.repeat(16001)}])assert.throws(()=>probe(value,'groq','fixture','Fixture'));
+ }
+});
