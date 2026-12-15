@@ -130,13 +130,13 @@ async function main(){
    const nativeHtml=fs.readFileSync('android/app/src/main/assets/index.html','utf8');
    await nativeCtx.route('**/*',route=>route.request().url()===nativeAddress?route.fulfill({status:200,contentType:'text/html',body:nativeHtml}):route.abort());
    await nativeCtx.addInitScript(()=>{
-    window.fixtureOps=[];let configured=false;
+    window.fixtureOps=[];window.fixtureReply='POD_OK';let configured=false;
     window.PodLlm={postMessage(raw){
      const req=JSON.parse(raw);window.fixtureOps.push(req.op);
      let result;
      if(req.op==='settings'){configured=true;result={message:'OpenRouter ücretsiz yapılandırıldı.'}}
      else if(req.op==='config')result=configured?{providers:[{id:'openrouter',label:'OpenRouter · ücretsiz',model:'openrouter/free'}]}:{error:'Mobil eşleştirme yok'};
-     else if(req.op==='generate')result={provider:'openrouter',model:'openrouter/free',text:'POD_OK'};
+     else if(req.op==='generate')result={provider:'openrouter',model:'openrouter/free',text:window.fixtureReply};
      else result={error:'unexpected'};
      queueMicrotask(()=>this.onmessage?.({data:JSON.stringify(result)}));
     }};
@@ -151,8 +151,22 @@ async function main(){
    n.once('dialog',d=>d.accept());await n.locator('#llmProbe').click();
    await n.waitForFunction(()=>document.querySelector('#llmModelStatus').textContent.includes('Bağlantı testi başarılı'));
    assert.deepEqual(await n.evaluate(()=>window.fixtureOps),['settings','config','generate']);
-   console.log('Android HTML + synthetic bridge: settings automatically refresh config, zero model calls until explicit probe.');
+   await n.evaluate(()=>{window.fixtureReply='Unexpected response'});
+   n.once('dialog',d=>d.accept());await n.locator('#llmProbe').click();
+   await n.waitForFunction(()=>document.querySelector('#llmModelStatus').textContent.includes('test komutunu doğrulamadı'));
+   assert.ok(!(await n.locator('#llmModelStatus').textContent()).includes('Bağlantı testi başarılı'));
+   assert.deepEqual(await n.evaluate(()=>window.fixtureOps),['settings','config','generate','generate']);
+   console.log('Android HTML + synthetic bridge: probe distinguishes an unexpected response.');
   }finally{await nativeCtx.close()}
+  const noBridge=await browser.newContext({viewport:{width:320,height:700},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+  try{
+   const addr='https://appassets.androidplatform.net/assets/index.html';
+   await noBridge.route('**/*',r=>r.request().url()===addr?r.fulfill({status:200,contentType:'text/html',body:fs.readFileSync('android/app/src/main/assets/index.html','utf8')}):r.abort());
+   const n=await noBridge.newPage();await n.goto(addr);await n.waitForFunction(()=>document.querySelector('#globalSaveStatus').textContent.includes('IndexedDB'));
+   assert.match(await n.locator('#quickProductMode').textContent(),/WebView/);
+   await n.locator('.nav [data-go="connect"]').click();assert.match(await n.locator('#aiMode').textContent(),/WebView/);assert.ok(await n.locator('#llmNativeSettings').isHidden());assert.ok(await n.locator('#llmApiControls').isHidden());
+   await n.locator('.nav [data-go="studio"]').click();assert.match(await n.locator('#directArt').textContent(),/ChatGPT/);
+  }finally{await noBridge.close()}
 
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
 }
