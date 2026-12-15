@@ -30,7 +30,7 @@ import java.io.OutputStream;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-// Native-only pairing with a private POD Studio HTTPS bridge. Never accepts provider API keys.
+// Native-only private HTTPS bridge or explicitly selected personal OpenRouter free mode.
 final class MobileLlm {
     private static final String ALIAS="pod-studio-mobile-pair-v1";
     private static final String[] PROVIDERS={"openai","openrouter","groq","custom"};
@@ -56,8 +56,11 @@ final class MobileLlm {
     }
     private void store(String origin,String token) throws Exception {
         if(!tokenValid(token))throw new Exception("token");
+        seal(new JSONObject().put("origin",origin).put("token",token));
+    }
+    private void seal(JSONObject record) throws Exception {
         Cipher c=Cipher.getInstance("AES/GCM/NoPadding");c.init(Cipher.ENCRYPT_MODE,key());
-        byte[] ciphertext=c.doFinal(new JSONObject().put("origin",origin).put("token",token).toString().getBytes(StandardCharsets.UTF_8));
+        byte[] ciphertext=c.doFinal(record.toString().getBytes(StandardCharsets.UTF_8));
         if(!prefs.edit().putString("iv",Base64.encodeToString(c.getIV(),Base64.NO_WRAP)).putString("sealed",Base64.encodeToString(ciphertext,Base64.NO_WRAP)).commit())throw new Exception("storage");
     }
     private JSONObject read() throws Exception {
@@ -65,7 +68,9 @@ final class MobileLlm {
         if(data==null||iv==null)throw new Exception("not paired");
         Cipher c=Cipher.getInstance("AES/GCM/NoPadding");c.init(Cipher.DECRYPT_MODE,key(),new GCMParameterSpec(128,Base64.decode(iv,Base64.DEFAULT)));
         JSONObject pair=new JSONObject(new String(c.doFinal(Base64.decode(data,Base64.DEFAULT)),StandardCharsets.UTF_8));
-        if(!origin(pair.getString("origin")).equals(pair.getString("origin"))||!tokenValid(pair.getString("token")))throw new Exception("pair");
+        if(direct(pair)){
+            if(!FreeOpenRouterPolicy.ORIGIN.equals(pair.getString("origin"))||!FreeOpenRouterPolicy.validKey(pair.getString("token")))throw new Exception("pair");
+        }else if(pair.has("mode")||!origin(pair.getString("origin")).equals(pair.getString("origin"))||!tokenValid(pair.getString("token")))throw new Exception("pair");
         return pair;
     }
     private void forget() throws Exception {
@@ -89,9 +94,11 @@ final class MobileLlm {
                 boolean valid=false;for(String p:PROVIDERS)if(p.equals(provider))valid=true;
                 if(!valid||prompt.isEmpty()||prompt.length()>4000)throw new Exception("prompt");
                 busy=true;
-                String host;try{host=read().getString("origin");}catch(Exception e){complete(reply,msg("error","Önce Mobil API bağlantısını eşleştir."));return;}
+                JSONObject pair;try{pair=read();}catch(Exception e){complete(reply,msg("error","Önce Mobil API bağlantısını ayarla."));return;}
+                boolean free=direct(pair);
+                if(free&&!FreeOpenRouterPolicy.allowedProvider(provider)){complete(reply,msg("error","Ücretsiz modda yalnız OpenRouter seçilebilir."));return;}
                 dialog=new AlertDialog.Builder(activity).setTitle("Model isteğini onayla")
-                 .setMessage(host+"\nSağlayıcı: "+provider+"\nBu istek ücret oluşturabilir.\n\n"+prompt)
+                 .setMessage(pair.getString("origin")+"\nSağlayıcı: "+provider+(free?"\nYalnız openrouter/free; prompt OpenRouter'a gönderilir. Ücretsiz kota geçerlidir.":"\nBu istek ücret oluşturabilir.")+"\n\n"+prompt)
                  .setPositiveButton("Gönder",(d,w)->network(reply,provider,prompt))
                  .setNegativeButton("İptal",(d,w)->complete(reply,msg("error","İstek iptal edildi.")))
                  .setOnCancelListener(d->complete(reply,msg("error","İstek iptal edildi."))).create();
@@ -100,11 +107,41 @@ final class MobileLlm {
             throw new Exception("operation");
         }catch(Exception e){complete(reply,msg("error","Geçersiz mobil API işlemi."));}
     }
+    private static boolean direct(JSONObject pair){return "openrouter-free".equals(pair.optString("mode"));}
     private void settings(JavaScriptReplyProxy reply){
+        dialog=new AlertDialog.Builder(activity).setTitle("Mobil AI bağlantısı")
+          .setItems(new String[]{"OpenRouter ücretsiz · sunucusuz","Özel HTTPS köprüsü"},(d,which)->{if(which==0)directSettings(reply);else bridgeSettings(reply);})
+          .setNegativeButton("İptal",(d,w)->complete(reply,msg("message","Ayarlar değiştirilmedi.")))
+          .setOnCancelListener(d->complete(reply,msg("message","Ayarlar değiştirilmedi."))).create();
+        dialog.show();
+    }
+    private void directSettings(JavaScriptReplyProxy reply){
+        LinearLayout layout=new LinearLayout(activity);layout.setOrientation(LinearLayout.VERTICAL);int pad=(int)(20*activity.getResources().getDisplayMetrics().density);layout.setPadding(pad,0,pad,0);
+        TextView info=new TextView(activity);info.setText("Kendi OpenRouter hesabında API anahtarı oluştur (openrouter.ai/settings/keys). Sadece openrouter/free kullanılır; ücretli modele geçilmez. Anahtar Android Keystore ile şifrelenir, web ekranına verilmez. İstekler OpenRouter'a gider; hassas veri gönderme.");
+        EditText code=new EditText(activity);code.setSingleLine(true);code.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD);code.setHint("Kişisel OpenRouter API anahtarı");code.setSaveEnabled(false);
+        if(android.os.Build.VERSION.SDK_INT>=26)code.setImportantForAutofill(android.view.View.IMPORTANT_FOR_AUTOFILL_NO);
+        layout.addView(info);layout.addView(code);
+        dialog=new AlertDialog.Builder(activity).setTitle("OpenRouter ücretsiz bağlantı").setView(layout)
+          .setPositiveButton("Kaydet",null).setNeutralButton("Bağlantıyı sil",null)
+          .setNegativeButton("İptal",(d,w)->complete(reply,msg("message","Ayarlar değiştirilmedi.")))
+          .setOnCancelListener(d->complete(reply,msg("message","Ayarlar değiştirilmedi."))).create();
+        if(dialog.getWindow()!=null)dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        dialog.show();
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
+            try{
+                String t=code.getText().toString().trim();
+                if(!FreeOpenRouterPolicy.validKey(t)){code.setError("Kendi sk-or-v1- anahtarını gir.");return;}
+                seal(new JSONObject().put("mode","openrouter-free").put("origin",FreeOpenRouterPolicy.ORIGIN).put("token",t));
+                code.setText("");dialog.dismiss();complete(reply,msg("message","OpenRouter ücretsiz yapılandırıldı. API bağlantısını kontrol et, sonra Modeli test et."));
+            }catch(Exception e){code.setError("Güvenli kayıt başarısız.");}
+        });
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(v->{try{forget();code.setText("");dialog.dismiss();complete(reply,msg("message","Mobil bağlantı silindi."));}catch(Exception e){code.setError("Bağlantı silinemedi.");}});
+    }
+    private void bridgeSettings(JavaScriptReplyProxy reply){
         LinearLayout layout=new LinearLayout(activity);layout.setOrientation(LinearLayout.VERTICAL);int pad=(int)(20*activity.getResources().getDisplayMetrics().density);layout.setPadding(pad,0,pad,0);
         TextView info=new TextView(activity);info.setText("Kendi POD Studio HTTPS köprüsünün adresini ve 64 karakterlik mobil eşleştirme kodunu gir. OpenAI/Groq/OpenRouter anahtarını buraya yazma.");
         EditText address=new EditText(activity);address.setSingleLine(true);address.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_URI);address.setHint("https://pod.example.com");
-        try{address.setText(read().getString("origin"));}catch(Exception ignored){}
+        try{JSONObject pair=read();if(!direct(pair))address.setText(pair.getString("origin"));}catch(Exception ignored){}
         EditText code=new EditText(activity);code.setSingleLine(true);code.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD);code.setHint("Mobil eşleştirme kodu");
         layout.addView(info);layout.addView(address);layout.addView(code);
         dialog=new AlertDialog.Builder(activity).setTitle("Mobil API bağlantısı").setView(layout)
@@ -126,11 +163,49 @@ final class MobileLlm {
             JSONObject pair=null;
             try{pair=read();}catch(Exception ignored){}
             if(pair==null)result=msg("error","Mobil eşleştirme yok veya güvenli kayıt okunamadı. Mobil API bağlantısını yeniden eşleştir.");
-            else try{result=request(pair,provider,prompt);}
+            else try{result=direct(pair)?requestFree(pair,provider,prompt):request(pair,provider,prompt);}
             catch(Exception e){result=msg("error",MobileConnectionErrors.transport(e));}
             final JSONObject output=result;
             activity.runOnUiThread(()->complete(reply,output));
         });
+    }
+    private JSONObject requestFree(JSONObject pair,String provider,String prompt) throws Exception {
+        if(provider==null)return new JSONObject().put("providers",new JSONArray().put(new JSONObject().put("id","openrouter").put("label","OpenRouter · ücretsiz").put("model",FreeOpenRouterPolicy.MODEL)));
+        if(!FreeOpenRouterPolicy.allowedProvider(provider))return msg("error","Ücretsiz modda yalnız OpenRouter seçilebilir.");
+        // Local best-effort call cap; provider account quotas are authoritative.
+        long now=System.currentTimeMillis(),last=prefs.getLong("freeLast",0),window=prefs.getLong("freeWindow",0);
+        int count=prefs.getInt("freeCount",0);
+        if(!FreeOpenRouterPolicy.mayCall(now,last,window,count))return msg("error","İstek sınırı: 3 saniye aralık, saatte en fazla 20.");
+        if(now-window>=3600000){window=now;count=0;}
+        if(!prefs.edit().putLong("freeLast",now).putLong("freeWindow",window).putInt("freeCount",count+1).commit())return msg("error","İstek sınırı güvenli kaydedilemedi.");
+        String token=pair.getString("token");
+        HttpsURLConnection conn=(HttpsURLConnection)new URL(FreeOpenRouterPolicy.ENDPOINT).openConnection();
+        try{
+            conn.setInstanceFollowRedirects(false);conn.setConnectTimeout(10000);conn.setReadTimeout(35000);conn.setUseCaches(false);
+            conn.setRequestProperty("Accept","application/json");conn.setRequestProperty("Authorization","Bearer "+token);
+            conn.setRequestMethod("POST");conn.setDoOutput(true);conn.setRequestProperty("Content-Type","application/json");
+            JSONArray messages=new JSONArray().put(new JSONObject().put("role","system").put("content","Assist a print-on-demand seller with original design and draft listings. Follow the requested JSON format. Never invent market metrics or claim rights clearance. No publishing or purchases.")).put(new JSONObject().put("role","user").put("content",prompt));
+            byte[] body=new JSONObject().put("model",FreeOpenRouterPolicy.MODEL).put("messages",messages).put("stream",false).put("max_tokens",1200).toString().getBytes(StandardCharsets.UTF_8);
+            conn.setFixedLengthStreamingMode(body.length);
+            try(OutputStream out=conn.getOutputStream()){out.write(body);}
+            int status=conn.getResponseCode();
+            if(status!=200){
+                if(status==401||status==403)return msg("error","OpenRouter anahtarı veya izin geçersiz. Mobil ayarlardan yeniden bağlan.");
+                if(status==429)return msg("error","OpenRouter ücretsiz kota veya hız sınırı.");
+                if(status==402)return msg("error","OpenRouter hesap/model erişimi uygun değil. Ücretli modele geçilmedi.");
+                return msg("error","OpenRouter ücretsiz model isteği başarısız. Otomatik tekrar yok.");
+            }
+            String type=conn.getContentType();if(type==null||!type.toLowerCase(java.util.Locale.ROOT).startsWith("application/json"))throw new Exception("type");
+            long deadline=android.os.SystemClock.elapsedRealtime()+40000;
+            ByteArrayOutputStream bytes=new ByteArrayOutputStream();
+            try(InputStream in=conn.getInputStream()){byte[] b=new byte[4096];int n;while((n=in.read(b))!=-1){if(bytes.size()+n>524288||android.os.SystemClock.elapsedRealtime()>deadline)throw new Exception("bound");bytes.write(b,0,n);}}
+            JSONObject raw=new JSONObject(new String(bytes.toByteArray(),StandardCharsets.UTF_8));
+            if(raw.has("error"))return msg("error","OpenRouter ücretsiz model yanıtı başarısız.");
+            Object value=raw.getJSONArray("choices").getJSONObject(0).getJSONObject("message").opt("content");
+            if(!(value instanceof String)||!FreeOpenRouterPolicy.safeAnswer((String)value,token))return msg("error","Model yanıtı geçersiz veya güvenli değil.");
+            JSONObject usage=new JSONObject(),u=raw.optJSONObject("usage");if(u!=null){long t=u.optLong("total_tokens",-1);if(t>=0&&t<=10000000)usage.put("total_tokens",t);}
+            return new JSONObject().put("text",value).put("model",FreeOpenRouterPolicy.MODEL).put("usage",usage);
+        }finally{conn.disconnect();}
     }
     private JSONObject request(JSONObject pair,String provider,String prompt) throws Exception {
         String endpoint=origin(pair.getString("origin"))+"/api/mobile/llm/"+(provider==null?"config":"generate");

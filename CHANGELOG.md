@@ -1,3 +1,8 @@
+# v0.42 — Android kişisel OpenRouter ücretsiz bağlantı adayı (15 Aralık 2026)
+
+- Native ayarlarda özel HTTPS köprüsüne ek olarak sunucusuz kişisel OpenRouter modu. Sabit `openrouter/free` ve resmi HTTPS endpoint; ücretli model fallback yok. API anahtarı sadece Android şifreli Keystore kaydında, WebView mesajına veya yedeğe girmez. Yapılandırma kontrolü model çağrısı değildir; her üretim native onaylı, sınırlandırılmış ve tekrar yok. Mevcut köprü ve Pages manuel mod korunur.
+- 18 saf Java güvenlik/limit politika kontrolü yerelde geçti; CI'a eklendi. Android derleme, gerçek telefon ve canlı model doğrulanmadı. Sonraki kabul: kişisel OpenRouter anahtarıyla gerçek model testi, bir baskı PNG ve bir ilan kaydı. Ücretli çağrı/yayın yok.
+
 # v0.42 — çalışır mobil köprü ön kontrolü (15 Aralık 2026, sürüm numarası değişmedi)
 
 - Mevcut PR #28 üzerinde `backend/mobile-probe.cjs` eklendi. Çalışan HTTPS köprüsünün native config rotasına gerçek TLS ve eşleştirmeyle erişebilir, sağlayıcı yapılandırmasını kontrol eder; model isteği, ödeme, yayın ve sır çıktısı yok. Yerel 5/5 Node testi taklit HTTP yanıtlarıyla başarılı.
