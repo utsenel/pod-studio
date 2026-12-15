@@ -22,3 +22,12 @@ test('initial update status is derived from APP_VERSION, not stale static markup
  assert.equal(state.textContent,'Sürüm v'+version+' · Henüz kontrol edilmedi.');
  const mobile=read('tests/mobile-browser.cjs');assert.ok(mobile.includes("const nextVersion='0.'+(Number(version.slice(2))+1)"));assert.ok(mobile.includes("version=JSON.parse(fs.readFileSync(path.join(root,'version.json')"));
 });
+
+
+test('verified Android artifact expires even when the PWA stays open',()=>{
+ const html=read('index.html');const start=html.indexOf('function refreshVerifiedApk('),end=html.indexOf('\nrefreshVerifiedApk();',start);
+ const nodes={verifiedApk:{},verifiedApkNote:{}};const refresh=new Function('$',html.slice(start,end)+';return refreshVerifiedApk')(id=>nodes[id]);
+ const expiry=Date.parse('2026-12-22T18:39:39Z');
+ for(const [now,valid] of [[expiry-1,true],[expiry,false],[expiry+1,false]]){assert.equal(refresh(now),valid);assert.equal(nodes.verifiedApk.hidden,!valid);assert.equal(nodes.verifiedApkNote.hidden,!valid)}
+ assert.ok(html.includes("document.addEventListener('visibilitychange',()=>refreshVerifiedApk())"));assert.ok(html.includes("window.addEventListener('focus',()=>refreshVerifiedApk())"));assert.ok(html.includes("event.preventDefault();$('apkBuildLink').focus()"));
+});

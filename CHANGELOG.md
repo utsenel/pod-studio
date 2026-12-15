@@ -1,3 +1,7 @@
+# v0.51 — Android indirme güvenliği (15 Aralık 2026)
+
+- Eski v0.43 APK bağlantısı doğrulanmış main v0.49 paketiyle değiştirildi; kalıcı derleme listesi yalnız main/push sonuçlarına yönlendirir. Son kullanma tarihi uygulama açık kalırken odak, görünürlük ve tıklamada yeniden denetlenir. İmza uyuşmazlığında eski uygulamayı silmeden önce yedeği doğrulama yönlendirmesi eklendi. 9 zaman sınırı kontrolü ve 2 JS sözdizimi kontrolü geçti; Chromium ve APK CI bekleniyor. Web cache ve Android metadata eşitlendi. Canlı model ve fiziksel telefon kabulü açık.
+
 # v0.50 — Android model yanıtı güvenliği (15 Aralık 2026)
 
 - Doğrudan OpenRouter çağrısı da eksik, reddedilmiş, araç çağrılı veya bilinmeyen bitiş nedenli yanıtı taslak olarak kabul etmez. Eksik/null bitiş nedeni eski uyumlu yanıtlar için korunur; otomatik tekrar yapılmaz. 72 ek sentetik Java politika senaryosu; tam Android CI ve canlı cihaz/model kabulü bekleniyor. Native güncelleme için sürüm metadata eşitlendi. Sonraki: modelden gerçek grafik ve ilan kabulü.
