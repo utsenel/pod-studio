@@ -23,6 +23,16 @@ public final class FreeOpenRouterPolicyTest {
         check(!FreeOpenRouterPolicy.mayCall(10000000,9990000,9900000,20));
         check(FreeOpenRouterPolicy.mayCall(10000000,9990000,6000000,20));
         check(!FreeOpenRouterPolicy.mayCall(10000000,10001000,9900000,1));
+        check(FreeOpenRouterPolicy.requiresJson("POD_VECTOR_ART_V1. Create ONE original print graphic"));
+        check(FreeOpenRouterPolicy.requiresJson("Draft an English Etsy title\nPOD_SINGLE_LISTING_V1. Use only supplied context."));
+        check(!FreeOpenRouterPolicy.requiresJson("Connection test only. Reply with POD_OK."));
+        check(!FreeOpenRouterPolicy.requiresJson("Write a short description"));
+        check(!FreeOpenRouterPolicy.requiresJson(null));
+        check(FreeOpenRouterPolicy.incomplete("length"));
+        check(FreeOpenRouterPolicy.incomplete("content_filter"));
+        check(FreeOpenRouterPolicy.incomplete("error"));
+        check(!FreeOpenRouterPolicy.incomplete("stop"));
+        check(!FreeOpenRouterPolicy.incomplete(null));
         System.out.println(checks+" checks passed");
     }
 }

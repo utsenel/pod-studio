@@ -398,3 +398,9 @@ Depo erişimi yeniden kontrolü; depolama kapasitesini görseller için IndexedD
 - Tek çağrıya bağlı açık yerel kayıt tercihi; geçerli tasarım/boş SEO önizlemesi eski kaydı ezmeden saklanır. Hata ve kapsam değişiminde yeniden çağrı veya ilan uygulaması yok.
 - 26 taklit model senaryosu her iki platform kaynağında (52 toplam), JS sözdizimi ve Android kaynak üretimi doğrulandı. Canlı API/fiziksel telefon yok; CI ayrıca doğrulayacak.
 - Sonraki: aynı ürün/pazar için izinli tedarikçi tekliflerinin açıklanabilir karşılaştırması.
+
+
+### v0.42 — Android ücretsiz modelde JSON uyumlu yönlendirme (15 Aralık 2026)
+- Tek ürün AI grafik ve AI ilan çağrısında `response_format: json_object` ve `provider.require_parameters: true`; `openrouter/free` dışında model yok. Bağlantı testi ve serbest metin akışı değişmez. Mevcut yerel şema doğrulaması zorunlu; JSON modu doğru içerik garantisi değildir.
+- Yarım kesilen veya filtrelenen cevap başarı olarak kabul edilmez; uygun ücretsiz model yoksa hata gösterilir, otomatik tekrar/ücretli modele geçiş yok.
+- Yerel Java politika testi 28 kontrol; Android derleme/CI bekleniyor. Canlı model veya telefon doğrulanmadı.
