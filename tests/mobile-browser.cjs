@@ -49,7 +49,7 @@ async function main(){
  const nav=id=>p.locator('.nav [data-go="'+id+'"]').click();
  const saved=()=>p.waitForFunction(()=>document.querySelector('#globalSaveStatus').textContent.includes('IndexedDB'));
  await p.goto(address);await saved();await p.waitForFunction(()=>!!navigator.serviceWorker.controller);assert.equal(await p.locator('#installAddress').inputValue(),address);assert.equal(await p.locator('#updateStatus').textContent(),'Sürüm v'+version+' · Henüz kontrol edilmedi.');
- assert.equal(await p.locator('#verifiedApk').getAttribute('href'),'https://github.com/utsenel/pod-studio/actions/runs/49617331776/artifacts/16915748493');assert.equal(await p.locator('#verifiedApk').isVisible(),Date.now()<Date.parse('2026-12-22T18:39:39Z'));
+ assert.equal(await p.locator('#verifiedApk').getAttribute('href'),'https://github.com/utsenel/pod-studio/actions/runs/49652512459/artifacts/16931742716');assert.equal(await p.locator('#verifiedApk').isVisible(),Date.now()<Date.parse('2026-12-22T21:34:02Z'));
  await nav('research');
  const observations=[{word:'Garden gift',searches:100,competition:20,source:'marketplace',scope:'US',date:'2026-10-31'},{word:'Garden gift',searches:300,competition:30,source:'marketplace',scope:'US',date:'2026-11-30'},{word:'Flower gift',searches:500,competition:100,source:'marketplace',scope:'US',date:'2026-11-30'}];
  p.once('dialog',d=>d.accept());await p.locator('#kwImport').setInputFiles({name:'research.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:'pod-studio-research-v1',observations}))});await p.waitForFunction(()=>document.querySelector('#kwSummary').textContent.includes('2 / 2'));await saved();

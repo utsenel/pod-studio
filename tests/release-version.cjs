@@ -27,7 +27,19 @@ test('initial update status is derived from APP_VERSION, not stale static markup
 test('verified Android artifact expires even when the PWA stays open',()=>{
  const html=read('index.html');const start=html.indexOf('function refreshVerifiedApk('),end=html.indexOf('\nrefreshVerifiedApk();',start);
  const nodes={verifiedApk:{},verifiedApkNote:{}};const refresh=new Function('$',html.slice(start,end)+';return refreshVerifiedApk')(id=>nodes[id]);
- const expiry=Date.parse('2026-12-22T18:39:39Z');
+ const expiry=Date.parse('2026-12-22T21:34:02Z');
  for(const [now,valid] of [[expiry-1,true],[expiry,false],[expiry+1,false]]){assert.equal(refresh(now),valid);assert.equal(nodes.verifiedApk.hidden,!valid);assert.equal(nodes.verifiedApkNote.hidden,!valid)}
  assert.ok(html.includes("document.addEventListener('visibilitychange',()=>refreshVerifiedApk())"));assert.ok(html.includes("window.addEventListener('focus',()=>refreshVerifiedApk())"));assert.ok(html.includes("event.preventDefault();$('apkBuildLink').focus()"));
+});
+
+test('installed Android manual PWA retains the APK route without suggesting PWA reinstallation',()=>{
+ const html=read('index.html'),start=html.indexOf('function showInstallStatus(){'),end=html.indexOf("window.addEventListener('beforeinstallprompt'",start);
+ assert.ok(start>=0&&end>start);
+ const source=html.slice(start,end);
+ for(const [active,manual,ua,hidden] of [[true,true,'Android',false],[true,true,'iPhone',true],[true,false,'Android',true],[false,true,'Android',false],[false,false,'Android',false]]){
+  const nodes={},$=id=>nodes[id]??={};
+  new Function('$','installed','manualOnly','navigator','window','location','pwaStatus','installOutcome','installBusy','deferred','workerState',source+';showInstallStatus()')($,()=>active,manual,{userAgent:ua},{isSecureContext:true},{protocol:'https:'},$('pwaStatus'),'',false,null,'etkin');
+  assert.equal(nodes.homeInstallCard.hidden,hidden);assert.equal(nodes.homeInstallHelp.hidden,active);assert.equal(nodes.homeInstallTitle.textContent,active&&manual&&ua==='Android'?'Android uygulamasına geç':'Telefonuna yükle');assert.equal(nodes.homeInstall.hidden,true);
+ }
+ const android=read('android/app/src/main/assets/index.html');assert.ok(android.includes("$('homeInstallCard').hidden=true"));assert.ok(!android.includes('function showInstallStatus'));
 });
