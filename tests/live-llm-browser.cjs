@@ -91,8 +91,8 @@ async function main(){
   assert.match(await p.locator('#campaignWorkflowStatus').textContent(),/0 SEO/);
   assert.equal(await p.locator('#projects .listitem').filter({hasText:'Fixture garden two'}).count(),1);
   
-  // One direct product, using an actual canvas and PNG, no manually pasted LLM response.
-  await nav('connect');await p.locator('#llmCheck').click();await p.locator('#llmProbe').waitFor({state:'visible'});
+  // One direct product: private web auto-checks saved configuration after reload; no settings visit or manual LLM response.
+  await p.reload();await saved();
   await nav('home');await p.locator('#newProject').click();
   await p.locator('[data-field=theme]').fill('Botanical garden');await p.locator('[data-field=audience]').fill('Garden lovers');await saved();
   p.once('dialog',d=>d.dismiss());await p.locator('#directArt').click();assert.equal(calls.length,6);
