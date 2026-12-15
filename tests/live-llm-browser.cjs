@@ -105,7 +105,7 @@ async function main(){
   assert.equal(calls.length,7);assert.match(calls[6],/Botanical garden/);
   assert.ok(await p.locator('#directArtCanvas').evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>0)));
   await p.locator('#directArtSave').click();await saved();assert.equal(await p.locator('[data-field=name]').inputValue(),'Vector garden fixture');
-  await p.locator('#vectorEditor summary').click();const shapes=JSON.parse(await p.locator('#vectorEdit').inputValue());assert.equal(shapes.length,3);shapes[0].color='#2277bb';
+  await p.locator('#vectorEditor > summary').click();await p.locator('#vectorShape').selectOption('1');assert.equal(await p.locator('#vectorColor').inputValue(),'#995511');await p.locator('#vectorColor').fill('#aa6633');await p.locator('#vectorColorApply').click();await saved();await p.locator('#vectorAdvanced > summary').click();const shapes=JSON.parse(await p.locator('#vectorEdit').inputValue());assert.equal(shapes.length,3);assert.equal(shapes[1].color,'#aa6633');shapes[0].color='#2277bb';
   await p.locator('#vectorEdit').fill(JSON.stringify(shapes));await p.locator('#vectorApply').click();await saved();
   await p.locator('#sizeDetails summary').click();await p.locator('#artWidth').fill('300');await p.locator('#artHeight').fill('360');await p.locator('#applySize').click();await saved();
   assert.ok(await p.locator('#artNext').isVisible());
@@ -117,7 +117,7 @@ async function main(){
   await directDialog('#directSeo',true);await p.locator('#directSeoPreview').waitFor({state:'visible'});
   assert.equal(calls.length,8);assert.match(calls[7],/GROW AND BLOOM/);assert.match(calls[7],/#2277bb/);assert.equal(await p.locator('[data-field=title]').inputValue(),'');
   await p.locator('#directSeoSave').click();await saved();assert.equal(await p.locator('[data-field=title]').inputValue(),'Grow and bloom garden gift');
-  await p.reload();await saved();await nav('studio');assert.ok(await p.locator('#artNext').isVisible());await p.waitForFunction(()=>!document.querySelector('#artMockup').disabled);await p.locator('#vectorEditor summary').click();assert.equal(JSON.parse(await p.locator('#vectorEdit').inputValue())[0].color,'#2277bb');
+  await p.reload();await saved();await nav('studio');assert.ok(await p.locator('#artNext').isVisible());await p.waitForFunction(()=>!document.querySelector('#artMockup').disabled);await p.locator('#vectorEditor > summary').click();assert.equal(JSON.parse(await p.locator('#vectorEdit').inputValue())[0].color,'#2277bb');assert.equal(JSON.parse(await p.locator('#vectorEdit').inputValue())[1].color,'#aa6633');
   await nav('listing');assert.equal(await p.locator('[data-field=title]').inputValue(),'Grow and bloom garden gift');assert.equal(calls.length,8);
   assert.deepEqual(errors,[]);console.log('Mock upstream: existing campaign plus direct vector canvas/PNG, edit, single SEO and reload passed (8 synthetic upstream requests).');
   // Android HTML with a synthetic JS message bridge; no native runtime, key or live model.

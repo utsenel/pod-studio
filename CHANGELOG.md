@@ -1,3 +1,7 @@
+# v0.46 — Mobil grafik renk düzenleme (15 Aralık 2026)
+
+- Şekli seçerek JSON kullanmadan rengini değiştir; mevcut doğrulama, hak/ilan onayı sıfırlama ve yerel kayıt korunur. Geometri düzenleme gelişmiş bölümde. PNG/ilan akışı ve yeniden açılış için regresyon genişletildi. Canlı model ve fiziksel cihaz bekleniyor.
+
 # v0.45 — Kayıtlı tasarımdan devam (15 Aralık 2026)
 
 - Tasarım açıldığında veya değiştirildiğinde PNG, temsili ürün önizlemesi ve ilana geçiş kısayolları görünür; boş taslakta gizlenir. Önizleme hazır olmadan mockup indirme kapalıdır. Yeniden açılış ve 320/360/412 px kontrolleri genişletildi. Sürüm/cache eşitlendi; CI ve gerçek telefon/model kabulü bekleniyor.
