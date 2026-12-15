@@ -1,3 +1,7 @@
+# v0.49 — HTTPS model yanıtı güvenliği (15 Aralık 2026)
+
+- Özel HTTPS ve yerel model köprüsü yarım, reddedilmiş veya araç çağrısı içeren yanıtı başarılı tasarım/ilan metni olarak iletmez; otomatik tekrar yok. Standart bitiş nedeni olmayan eski uyumlu sağlayıcı yanıtları korunur. 22 sentetik köprü senaryosu çalıştırıldı; Node CI ve gerçek model/cihaz doğrulaması bekleniyor. Yalnız backend değiştiği için uygulama sürümü artırılmadı.
+
 # v0.49 — Android OpenRouter ağ teşhisi (15 Aralık 2026)
 
 - Doğrudan ücretsiz OpenRouter bağlantısındaki DNS, TLS, zaman aşımı ve ağ hataları artık özel HTTPS köprüsü/VPN kurulumu önermiyor. Yerel sabit mesajlar kullanılıyor; otomatik tekrar veya yeni model isteği yok. Özel köprü teşhisi korunuyor. 26 yerel Java teşhis kontrolü başarılı; APK CI, fiziksel telefon ve canlı model kabulü bekleniyor. Android güncellemesi için sürüm metadata eşitlendi. Sonraki: gerçek cihazda grafik ve ilan kabulü.
