@@ -1,3 +1,7 @@
+# Android kişisel OpenRouter ücretsiz modu (v0.42 adayı)
+
+Sunucu kurmadan yalnız Android APK'da: kendi [OpenRouter API anahtarını](https://openrouter.ai/settings/keys) oluştur; ücretli kredi satın almak gerekmez. Ayarlar → Yapay zekâ → Mobil API bağlantısı → OpenRouter ücretsiz · sunucusuz → anahtarı **yalnız açılan Android yerel şifreli penceresine** gir. Anahtarı sohbet, web ekranı, yedek veya repoya koyma. API bağlantısını kontrol et (yalnız kayıt yapılandırması), sonra Modeli test et ve native gönderim onayını ver. Başarılı gerçek yanıt sonrası Tasarım → AI grafik → PNG; İlan → AI ilan → önizleme ve kaydet. Sabit `openrouter/free`, ücretli fallback yok; ücretsiz kota ve model erişimi değişebilir. Her çağrı promptu OpenRouter'a gönderir, hassas veri gönderme. Kişisel anahtarın cihazda şifreli saklanması riski tümüyle ortadan kaldırmaz; gerekirse OpenRouter hesabından iptal et. Android ayarlarından bağlantıyı silebilirsin. Eski özel HTTPS köprüsü aşağıdaki yöntemle kullanılabilir; Pages manuel kalır. Canlı model ve fiziksel telefon henüz doğrulanmadı.
+
 # Android mobil API eşleştirme (v0.19)
 
 Bu sürüm gerçek LLM sağlayıcı anahtarını APK, WebView, PWA veya GitHub içine koymaz. Android'de yalnız ayrı, LLM uç noktalarıyla sınırlı mobil eşleştirme kodu Android Keystore AES-GCM ile şifrelenir. Cihazın güvenliği yine önemlidir; kodu gerektiğinde döndür. OpenAI'nin resmi anahtar güvenliği önerisi: https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety .
