@@ -108,14 +108,16 @@ async function main(){
   await p.locator('#vectorEditor summary').click();const shapes=JSON.parse(await p.locator('#vectorEdit').inputValue());assert.equal(shapes.length,3);shapes[0].color='#2277bb';
   await p.locator('#vectorEdit').fill(JSON.stringify(shapes));await p.locator('#vectorApply').click();await saved();
   await p.locator('#sizeDetails summary').click();await p.locator('#artWidth').fill('300');await p.locator('#artHeight').fill('360');await p.locator('#applySize').click();await saved();
-  const pngPending=p.waitForEvent('download');await p.locator('#downloadArt').click();const png=fs.readFileSync(await (await pngPending).path());assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(png.readUInt32BE(16),300);assert.equal(png.readUInt32BE(20),360);
-  await nav('listing');await directDialog('#directSeo',false);
+  assert.ok(await p.locator('#artNext').isVisible());
+  const pngPending=p.waitForEvent('download');await p.locator('#artPng').click();const png=fs.readFileSync(await (await pngPending).path());assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(png.readUInt32BE(16),300);assert.equal(png.readUInt32BE(20),360);
+  await p.waitForFunction(()=>!document.querySelector('#artMockup').disabled);const mockupPending=p.waitForEvent('download');await p.locator('#artMockup').click();const mockup=fs.readFileSync(await (await mockupPending).path());assert.equal(mockup.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(mockup.readUInt32BE(16),650);assert.equal(mockup.readUInt32BE(20),650);
+  await p.locator('#artToSeo').click();assert.ok(await p.locator('#listing').isVisible());await directDialog('#directSeo',false);
   await p.waitForFunction(()=>document.querySelector('#directSeoStatus').textContent.includes('İstek iptal edildi'));
   assert.equal(calls.length,7);assert.ok(await p.locator('#directSeoPreview').isHidden());
   await directDialog('#directSeo',true);await p.locator('#directSeoPreview').waitFor({state:'visible'});
   assert.equal(calls.length,8);assert.match(calls[7],/GROW AND BLOOM/);assert.match(calls[7],/#2277bb/);assert.equal(await p.locator('[data-field=title]').inputValue(),'');
   await p.locator('#directSeoSave').click();await saved();assert.equal(await p.locator('[data-field=title]').inputValue(),'Grow and bloom garden gift');
-  await p.reload();await saved();await nav('studio');await p.locator('#vectorEditor summary').click();assert.equal(JSON.parse(await p.locator('#vectorEdit').inputValue())[0].color,'#2277bb');
+  await p.reload();await saved();await nav('studio');assert.ok(await p.locator('#artNext').isVisible());await p.waitForFunction(()=>!document.querySelector('#artMockup').disabled);await p.locator('#vectorEditor summary').click();assert.equal(JSON.parse(await p.locator('#vectorEdit').inputValue())[0].color,'#2277bb');
   await nav('listing');assert.equal(await p.locator('[data-field=title]').inputValue(),'Grow and bloom garden gift');assert.equal(calls.length,8);
   assert.deepEqual(errors,[]);console.log('Mock upstream: existing campaign plus direct vector canvas/PNG, edit, single SEO and reload passed (8 synthetic upstream requests).');
   // Android HTML with a synthetic JS message bridge; no native runtime, key or live model.
