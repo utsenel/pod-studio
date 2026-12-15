@@ -14,13 +14,38 @@ async function main(){
  let browser;
  try{
  browser=await chromium.launch({headless:true});const address='http://127.0.0.1:'+server.address().port+prefix;
+ // New mobile-first product entry: separate workspaces at three narrow widths.
+ for(const width of [320,360,412]){
+  const fresh=await browser.newContext({viewport:{width,height:800},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+  try{
+   let modelCalls=0;
+   await fresh.route('**/*',r=>{if(r.request().url().includes('/api/llm/'))modelCalls++;return r.request().url().startsWith(address)?r.continue():r.abort()});
+   const page=await fresh.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+   await page.goto(address);await page.waitForFunction(()=>document.querySelector('#globalSaveStatus').textContent.includes('IndexedDB'));
+   assert.match(await page.locator('#quickProductMode').innerText(),/Web: ChatGPT/);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'quick entry overflow '+width);
+   await page.locator('#startNewAi').click();assert.ok(await page.locator('#home').isVisible());
+   await page.locator('#quickTheme').fill('  Botanical garden  ');await page.locator('#quickAudience').fill('Garden lovers');await page.locator('#quickType').selectOption('mug');
+   await page.locator('#startNewAi').click();await page.locator('#studio').waitFor({state:'visible'});
+   assert.equal(await page.locator('[data-field=theme]').inputValue(),'Botanical garden');
+   assert.equal(await page.locator('[data-field=audience]').inputValue(),'Garden lovers');assert.equal(await page.locator('[data-field=type]').inputValue(),'mug');
+   assert.equal(await page.locator('[data-field=text]').inputValue(),'');
+   assert.equal(Number(await page.locator('[data-field=price]').inputValue()),0);assert.equal(Number(await page.locator('[data-field=production]').inputValue()),0);
+   assert.ok(await page.locator('#directArt').isVisible());assert.equal(await page.evaluate(()=>document.activeElement.id),'directArt');assert.equal(modelCalls,0);
+   await page.reload();await page.waitForFunction(()=>document.querySelector('#globalSaveStatus').textContent.includes('IndexedDB'));
+   assert.equal(await page.locator('#projects .listitem').count(),2);assert.match(await page.locator('#projects').innerText(),/İlk ürünüm/);
+   await page.locator('#start').click();assert.equal(await page.locator('[data-field=theme]').inputValue(),'Botanical garden');
+   assert.deepEqual(errors,[]);
+  }finally{await fresh.close()}
+ }
+ console.log('Mobile quick product entry: 320/360/412px, empty draft, zero model requests, reload, source preservation passed.');
  const ctx=await browser.newContext({viewport:{width:360,height:800},isMobile:true,hasTouch:true,deviceScaleFactor:2,acceptDownloads:true});
  await ctx.route('**/*',route=>route.request().url().startsWith(address)?route.continue():route.abort());
  const p=await ctx.newPage();let errors=[];p.on('pageerror',e=>errors.push(e.message));
  const nav=id=>p.locator('.nav [data-go="'+id+'"]').click();
  const saved=()=>p.waitForFunction(()=>document.querySelector('#globalSaveStatus').textContent.includes('IndexedDB'));
  await p.goto(address);await saved();await p.waitForFunction(()=>!!navigator.serviceWorker.controller);assert.equal(await p.locator('#installAddress').inputValue(),address);assert.equal(await p.locator('#updateStatus').textContent(),'Sürüm v'+version+' · Henüz kontrol edilmedi.');
- assert.equal(await p.locator('#verifiedApk').getAttribute('href'),'https://github.com/utsenel/pod-studio/actions/runs/49472947117/artifacts/16848081974');assert.equal(await p.locator('#verifiedApk').isVisible(),Date.now()<Date.parse('2026-12-22T05:42:19Z'));
+ assert.equal(await p.locator('#verifiedApk').getAttribute('href'),'https://github.com/utsenel/pod-studio/actions/runs/49503312701/artifacts/16861436698');assert.equal(await p.locator('#verifiedApk').isVisible(),Date.now()<Date.parse('2026-12-22T09:03:29Z'));
  await nav('research');
  const observations=[{word:'Garden gift',searches:100,competition:20,source:'marketplace',scope:'US',date:'2026-10-31'},{word:'Garden gift',searches:300,competition:30,source:'marketplace',scope:'US',date:'2026-11-30'},{word:'Flower gift',searches:500,competition:100,source:'marketplace',scope:'US',date:'2026-11-30'}];
  p.once('dialog',d=>d.accept());await p.locator('#kwImport').setInputFiles({name:'research.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:'pod-studio-research-v1',observations}))});await p.waitForFunction(()=>document.querySelector('#kwSummary').textContent.includes('2 / 2'));await saved();
