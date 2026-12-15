@@ -404,3 +404,8 @@ Depo erişimi yeniden kontrolü; depolama kapasitesini görseller için IndexedD
 - Tek ürün AI grafik ve AI ilan çağrısında `response_format: json_object` ve `provider.require_parameters: true`; `openrouter/free` dışında model yok. Bağlantı testi ve serbest metin akışı değişmez. Mevcut yerel şema doğrulaması zorunlu; JSON modu doğru içerik garantisi değildir.
 - Yarım kesilen veya filtrelenen cevap başarı olarak kabul edilmez; uygun ücretsiz model yoksa hata gösterilir, otomatik tekrar/ücretli modele geçiş yok.
 - Yerel Java politika testi 28 kontrol; Android derleme/CI bekleniyor. Canlı model veya telefon doğrulanmadı.
+
+
+### v0.42 — Mobil ayardan tek adımda model testine (15 Aralık 2026)
+- Native ayar ekranı kapanınca kayıtlı sağlayıcı yapılandırması otomatik okunur; ayrı API kontrolü gerekmez. Model çağrısı ve kota tüketimi yoktur; açık Modeli test et onayı korunur.
+- Android durum metni yerel yapılandırmayı canlı bağlantıdan ayırır. Chromium sentetik native köprü senaryosu eklendi; fiziksel Android ve gerçek model henüz doğrulanmadı. CI bekleniyor.

@@ -110,6 +110,37 @@ async function main(){
   await p.reload();await saved();await nav('studio');await p.locator('#vectorEditor summary').click();assert.equal(JSON.parse(await p.locator('#vectorEdit').inputValue())[0].color,'#2277bb');
   await nav('listing');assert.equal(await p.locator('[data-field=title]').inputValue(),'Grow and bloom garden gift');assert.equal(calls.length,8);
   assert.deepEqual(errors,[]);console.log('Mock upstream: existing campaign plus direct vector canvas/PNG, edit, single SEO and reload passed (8 synthetic upstream requests).');
+  // Android HTML with a synthetic JS message bridge; no native runtime, key or live model.
+  const nativeCtx=await browser.newContext({viewport:{width:360,height:800},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+  try{
+   const nativeAddress='https://appassets.androidplatform.net/assets/index.html';
+   const nativeHtml=fs.readFileSync('android/app/src/main/assets/index.html','utf8');
+   await nativeCtx.route('**/*',route=>route.request().url()===nativeAddress?route.fulfill({status:200,contentType:'text/html',body:nativeHtml}):route.abort());
+   await nativeCtx.addInitScript(()=>{
+    window.fixtureOps=[];let configured=false;
+    window.PodLlm={postMessage(raw){
+     const req=JSON.parse(raw);window.fixtureOps.push(req.op);
+     let result;
+     if(req.op==='settings'){configured=true;result={message:'OpenRouter ücretsiz yapılandırıldı.'}}
+     else if(req.op==='config')result=configured?{providers:[{id:'openrouter',label:'OpenRouter · ücretsiz',model:'openrouter/free'}]}:{error:'Mobil eşleştirme yok'};
+     else if(req.op==='generate')result={provider:'openrouter',model:'openrouter/free',text:'POD_OK'};
+     else result={error:'unexpected'};
+     queueMicrotask(()=>this.onmessage?.({data:JSON.stringify(result)}));
+    }};
+   });
+   const n=await nativeCtx.newPage();await n.goto(nativeAddress);
+   await n.waitForFunction(()=>document.querySelector('#globalSaveStatus').textContent.includes('IndexedDB'));
+   await n.locator('.nav [data-go="connect"]').click();
+   await n.locator('#llmNativeSettings').click();
+   await n.waitForFunction(()=>document.querySelector('#llmStatus').textContent.includes('canlı model henüz denenmedi'));
+   assert.deepEqual(await n.evaluate(()=>window.fixtureOps),['settings','config']);
+   assert.ok(await n.locator('#llmProbe').isEnabled());
+   n.once('dialog',d=>d.accept());await n.locator('#llmProbe').click();
+   await n.waitForFunction(()=>document.querySelector('#llmModelStatus').textContent.includes('Bağlantı testi başarılı'));
+   assert.deepEqual(await n.evaluate(()=>window.fixtureOps),['settings','config','generate']);
+   console.log('Android HTML + synthetic bridge: settings automatically refresh config, zero model calls until explicit probe.');
+  }finally{await nativeCtx.close()}
+
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
 }
 main().catch(e=>{console.error(e);process.exitCode=1});
