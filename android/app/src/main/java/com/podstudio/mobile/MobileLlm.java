@@ -185,7 +185,13 @@ final class MobileLlm {
             conn.setRequestProperty("Accept","application/json");conn.setRequestProperty("Authorization","Bearer "+token);
             conn.setRequestMethod("POST");conn.setDoOutput(true);conn.setRequestProperty("Content-Type","application/json");
             JSONArray messages=new JSONArray().put(new JSONObject().put("role","system").put("content","Assist a print-on-demand seller with original design and draft listings. Follow the requested JSON format. Never invent market metrics or claim rights clearance. No publishing or purchases.")).put(new JSONObject().put("role","user").put("content",prompt));
-            byte[] body=new JSONObject().put("model",FreeOpenRouterPolicy.MODEL).put("messages",messages).put("stream",false).put("max_tokens",1200).toString().getBytes(StandardCharsets.UTF_8);
+            JSONObject requestBody=new JSONObject().put("model",FreeOpenRouterPolicy.MODEL).put("messages",messages).put("stream",false).put("max_tokens",1200);
+            boolean jsonOutput=FreeOpenRouterPolicy.requiresJson(prompt);
+            if(jsonOutput){
+                requestBody.put("response_format",new JSONObject().put("type","json_object"));
+                requestBody.put("provider",new JSONObject().put("require_parameters",true));
+            }
+            byte[] body=requestBody.toString().getBytes(StandardCharsets.UTF_8);
             conn.setFixedLengthStreamingMode(body.length);
             try(OutputStream out=conn.getOutputStream()){out.write(body);}
             int status=conn.getResponseCode();
@@ -193,6 +199,7 @@ final class MobileLlm {
                 if(status==401||status==403)return msg("error","OpenRouter anahtarı veya izin geçersiz. Mobil ayarlardan yeniden bağlan.");
                 if(status==429)return msg("error","OpenRouter ücretsiz kota veya hız sınırı.");
                 if(status==402)return msg("error","OpenRouter hesap/model erişimi uygun değil. Ücretli modele geçilmedi.");
+                if(jsonOutput&&(status==400||status==404||status==503))return msg("error","Şu anda uygun ücretsiz JSON modeli kullanılamıyor veya istek reddedildi. Ücretli modele geçilmedi; otomatik tekrar yok.");
                 return msg("error","OpenRouter ücretsiz model isteği başarısız. Otomatik tekrar yok.");
             }
             String type=conn.getContentType();if(type==null||!type.toLowerCase(java.util.Locale.ROOT).startsWith("application/json"))throw new Exception("type");
@@ -201,7 +208,9 @@ final class MobileLlm {
             try(InputStream in=conn.getInputStream()){byte[] b=new byte[4096];int n;while((n=in.read(b))!=-1){if(bytes.size()+n>524288||android.os.SystemClock.elapsedRealtime()>deadline)throw new Exception("bound");bytes.write(b,0,n);}}
             JSONObject raw=new JSONObject(new String(bytes.toByteArray(),StandardCharsets.UTF_8));
             if(raw.has("error"))return msg("error","OpenRouter ücretsiz model yanıtı başarısız.");
-            Object value=raw.getJSONArray("choices").getJSONObject(0).getJSONObject("message").opt("content");
+            JSONObject choice=raw.getJSONArray("choices").getJSONObject(0);
+            if(FreeOpenRouterPolicy.incomplete(choice.optString("finish_reason")))return msg("error","Model yanıtı yarım kaldı veya sağlayıcı tarafından durduruldu. Tasarım/ilan kaydedilmedi; otomatik tekrar yok.");
+            Object value=choice.getJSONObject("message").opt("content");
             if(!(value instanceof String)||!FreeOpenRouterPolicy.safeAnswer((String)value,token))return msg("error","Model yanıtı geçersiz veya güvenli değil.");
             JSONObject usage=new JSONObject(),u=raw.optJSONObject("usage");if(u!=null){long t=u.optLong("total_tokens",-1);if(t>=0&&t<=10000000)usage.put("total_tokens",t);}
             return new JSONObject().put("provider",provider).put("text",value).put("model",FreeOpenRouterPolicy.MODEL).put("usage",usage);
