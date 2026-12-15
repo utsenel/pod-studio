@@ -55,3 +55,19 @@ test('connection probe distinguishes a real response from a validated marker on 
   for(const value of [null,{...ok,provider:'custom'},{...ok,model:'wrong'},{...ok,text:''},{...ok,text:'x'.repeat(16001)}])assert.throws(()=>probe(value,'groq','fixture','Fixture'));
  }
 });
+
+test('incomplete upstream output is never forwarded as a successful draft on web or native bridge',async()=>{
+ const {Readable}=require('node:stream'),{createLlm}=require('../backend/llm.cjs');
+ const variants=[['stop',{},false,200],[undefined,{},false,200],['length',{},false,502],['content_filter',{},false,502],['tool_calls',{},false,502],['error',{},false,502],['stop',{refusal:'fixture-refusal'},false,502],['stop',{tool_calls:[{}]},false,502],['stop',{function_call:{}},false,502],['stop',{},true,502],['unknown',{},false,502]];
+ for(const mobile of [false,true])for(const [reason,extra,error,status] of variants){
+  let calls=0;const token='a'.repeat(64),origin='http://127.0.0.1';
+  const result={choices:[{finish_reason:reason,message:{content:'fixture content',...extra}}],...(error?{error:{message:'fixture secret'}}:{})};
+  const handle=createLlm({env:{POD_OPENAI_MODEL:'fixture',POD_OPENAI_API_KEY:'fixture-key',POD_MOBILE_TOKEN:token},now:()=>10000,fetchImpl:async()=>{calls++;return Response.json(result)}});
+  const req=Readable.from([Buffer.from(JSON.stringify({provider:'openai',prompt:'fixture'}))]);
+  Object.assign(req,{url:mobile?'/api/mobile/llm/generate':'/api/llm/generate',method:'POST',headers:{'content-type':'application/json',...(mobile?{authorization:'Bearer '+token}:{'x-pod-llm':'1',origin})}});
+  let reply;assert.equal(await handle(req,(code,body)=>{reply={code,body}},origin,mobile),true);
+  assert.equal(reply.code,status,String(reason));assert.equal(calls,1);
+  if(status===502){assert.match(reply.body.error,/otomatik tekrar yapılmadı/);assert.ok(!Object.hasOwn(reply.body,'text'));assert.ok(!JSON.stringify(reply.body).includes('fixture'));}
+  else assert.equal(reply.body.text,'fixture content');
+ }
+});
