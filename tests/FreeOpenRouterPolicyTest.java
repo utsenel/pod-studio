@@ -26,6 +26,8 @@ public final class FreeOpenRouterPolicyTest {
         check(FreeOpenRouterPolicy.requiresJson("POD_VECTOR_ART_V1. Create ONE original print graphic"));
         check(FreeOpenRouterPolicy.requiresJson("Draft an English Etsy title\nPOD_SINGLE_LISTING_V1. Use only supplied context."));
         check(!FreeOpenRouterPolicy.requiresJson("Connection test only. Reply with POD_OK."));
+        check(FreeOpenRouterPolicy.requiresJson("POD_JSON_PROBE_V1. Connection test only."));
+        check(!FreeOpenRouterPolicy.requiresJson("POD_JSON_PROBE_V1"));
         check(!FreeOpenRouterPolicy.requiresJson("Write a short description"));
         check(!FreeOpenRouterPolicy.requiresJson(null));
         check(FreeOpenRouterPolicy.incomplete("length"));

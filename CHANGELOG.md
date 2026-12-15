@@ -1,3 +1,7 @@
+# v0.52 — Model bağlantısında yapılandırılmış yanıt testi (15 Aralık 2026)
+
+- Tek kullanıcı onaylı test, taslak göndermeden grafik/ilan için gerekli yapılandırılmış JSON cevabını doğrular. Android OpenRouter ücretsiz modu gerçek grafikle aynı JSON yönlendirme koşulunu kullanır; düz metin, yanlış değer, ek alan ve geçersiz yanıt başarı sayılmaz. Otomatik tekrar yok. Gerçek grafik/ilan ve fiziksel telefon kabulü hâlâ açık. Web cache ve Android sürümü eşitlendi; CI bekleniyor.
+
 # v0.51 — Android indirme güvenliği (15 Aralık 2026)
 
 - Eski v0.43 APK bağlantısı doğrulanmış main v0.49 paketiyle değiştirildi; kalıcı derleme listesi yalnız main/push sonuçlarına yönlendirir. Son kullanma tarihi uygulama açık kalırken odak, görünürlük ve tıklamada yeniden denetlenir. İmza uyuşmazlığında eski uygulamayı silmeden önce yedeği doğrulama yönlendirmesi eklendi. 9 zaman sınırı kontrolü ve 2 JS sözdizimi kontrolü geçti; Chromium ve APK CI bekleniyor. Web cache ve Android metadata eşitlendi. Canlı model ve fiziksel telefon kabulü açık.
