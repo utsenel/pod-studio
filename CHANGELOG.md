@@ -409,3 +409,7 @@ Depo erişimi yeniden kontrolü; depolama kapasitesini görseller için IndexedD
 ### v0.42 — Mobil ayardan tek adımda model testine (15 Aralık 2026)
 - Native ayar ekranı kapanınca kayıtlı sağlayıcı yapılandırması otomatik okunur; ayrı API kontrolü gerekmez. Model çağrısı ve kota tüketimi yoktur; açık Modeli test et onayı korunur.
 - Android durum metni yerel yapılandırmayı canlı bağlantıdan ayırır. Chromium sentetik native köprü senaryosu eklendi; fiziksel Android ve gerçek model henüz doğrulanmadı. CI bekleniyor.
+
+
+### v0.42 — Eski APK indirme engelini kaldır (15 Aralık 2026)
+- Kurulum ekranı v0.38 yerine head SHA doğrulanmış PR #32 test APK paketine yönlendirir. Artefakt son kullanma zamanı 2026-12-22 05:42:19 UTC; süresi dolunca derleme listesi kalır. README sunucusuz OpenRouter kabul yolunu açıklar. Canlı model/telefon doğrulanmadı. CI bekleniyor.
