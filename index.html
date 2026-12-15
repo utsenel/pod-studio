@@ -188,6 +188,7 @@ $('quickProductForm').onsubmit=async event=>{
   $('portfolioFilter').value='';data.projects.push(draft);data.current=draft.id;
   const saved=await save();refresh();
   if(saved){$('quickProductForm').reset();message.hidden=true;message.textContent='';}else{message.textContent='Taslak bellekte; kalıcı kayıt doğrulanmadı. Yedek al.';}
+  setLocked(false); // Allow focus to move to the visible production action.
   openProductTool('Art');
   if(!saved)$('directArtStatus').textContent='Kalıcı kayıt doğrulanmadı. Model çağrısından önce yedek al ve kayıt sorununu çöz.';
  }finally{quickProductBusy=false;$('startNewAi').disabled=false;setLocked(false)}
