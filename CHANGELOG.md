@@ -1,3 +1,8 @@
+# v0.44 — Mobil AI bağlantı ve iptal akışı (15 Aralık 2026)
+
+- Grafik ve ilan isteği iptal edildiğinde kullanıcıya taslağının korunduğu açıkça bildirilir. Asenkron bağlantı kontrolü sonrası Chromium onay testinde diyalog tamamlanmadan ikinci tıklama yapılması engellendi; iki akış için iptal, sıfır ek çağrı ve önizleme kontrolü eklendi. CI ve gerçek cihaz/model kabulü bekleniyor.
+- Önceki başarılı main v0.43 APK bağlantısı güncellendi. Web cache ve Android sürümü yeni yayın adayıyla eşitlendi.
+
 # v0.43 — Mobilde doğrudan ürün başlangıcı (15 Aralık 2026)
 
 - Doğrudan grafik ve ilan üretimi, özel sunucuda da kayıtlı bağlantıyı ayar ekranına gitmeden kontrol eder. Kontrol sürerken taslak/tema veya kayıt durumu değişirse ücretli model onayı ve çağrısı yapılmaz. Birim regresyonu ve Chromium senaryosu eklendi; yeni CI bekleniyor.

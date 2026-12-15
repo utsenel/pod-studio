@@ -89,7 +89,7 @@ test('direct product preflight: private web and native auto-connect, stale scope
    `;
    const run=new Function('scenario',setup+html.slice(start,end)+';return (async()=>{await run'+kind+'();return {...state,status:$(\'direct'+kind+'Status\').textContent}})()');
    for(const native of [false,true]){
-    const normal=await run({native});assert.equal(normal.checks,1);assert.equal(normal.confirms,1);assert.equal(normal.models,1);
+    const normal=await run({native});assert.equal(normal.checks,1);assert.equal(normal.confirms,1);assert.equal(normal.models,1);assert.match(normal.status,/İstek iptal edildi/);
     for(const flag of ['changed','edited','blocked','busy']){
      const result=await run({native,[flag]:true});assert.equal(result.checks,1);assert.equal(result.confirms,0);assert.equal(result.models,0);assert.match(result.status,/Model çağrısı yapılmadı/);
     }
