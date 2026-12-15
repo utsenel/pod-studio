@@ -1,3 +1,7 @@
+# v0.47 — Mobil ilan önerisini düzenle (15 Aralık 2026)
+
+- AI ilan önizlemesinde başlık, açıklama ve etiketleri yeniden model çağrısı yapmadan düzenle. Aynı doğrulayıcıyla geçersiz öneriyi engelle; taslak, fiyat ve hak onayı korunur. Geçerli kayıt ilan incelemesini sıfırlar. Yerel sentetik doğrulama başarılı, Chromium/Android CI ve gerçek cihaz/model kabulü bekleniyor.
+
 # v0.46 — Mobil grafik renk düzenleme (15 Aralık 2026)
 
 - Şekli seçerek JSON kullanmadan rengini değiştir; mevcut doğrulama, hak/ilan onayı sıfırlama ve yerel kayıt korunur. Geometri düzenleme gelişmiş bölümde. PNG/ilan akışı ve yeniden açılış için regresyon genişletildi. Canlı model ve fiziksel cihaz bekleniyor.

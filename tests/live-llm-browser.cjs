@@ -116,9 +116,12 @@ async function main(){
   assert.equal(calls.length,7);assert.ok(await p.locator('#directSeoPreview').isHidden());
   await directDialog('#directSeo',true);await p.locator('#directSeoPreview').waitFor({state:'visible'});
   assert.equal(calls.length,8);assert.match(calls[7],/GROW AND BLOOM/);assert.match(calls[7],/#2277bb/);assert.equal(await p.locator('[data-field=title]').inputValue(),'');
-  await p.locator('#directSeoSave').click();await saved();assert.equal(await p.locator('[data-field=title]').inputValue(),'Grow and bloom garden gift');
+  await p.locator('#directSeoTags').fill('garden, GARDEN');await p.locator('#directSeoSave').click();
+  assert.match(await p.locator('#directSeoValidation').textContent(),/Tekrarlanan/);assert.ok(await p.locator('#directSeoPreview').isVisible());assert.equal(await p.locator('[data-field=title]').inputValue(),'');assert.equal(calls.length,8);
+  await p.locator('#directSeoTitle').fill('Edited garden gift');await p.locator('#directSeoDescription').fill('Reviewed garden design.');await p.locator('#directSeoTags').fill('garden, gift');
+  await p.locator('#directSeoSave').click();await saved();assert.equal(await p.locator('[data-field=title]').inputValue(),'Edited garden gift');assert.equal(await p.locator('[data-field=description]').inputValue(),'Reviewed garden design.');assert.equal(await p.locator('[data-field=tags]').inputValue(),'garden, gift');
   await p.reload();await saved();await nav('studio');assert.ok(await p.locator('#artNext').isVisible());await p.waitForFunction(()=>!document.querySelector('#artMockup').disabled);await p.locator('#vectorEditor > summary').click();assert.equal(JSON.parse(await p.locator('#vectorEdit').inputValue())[0].color,'#2277bb');assert.equal(JSON.parse(await p.locator('#vectorEdit').inputValue())[1].color,'#aa6633');
-  await nav('listing');assert.equal(await p.locator('[data-field=title]').inputValue(),'Grow and bloom garden gift');assert.equal(calls.length,8);
+  await nav('listing');assert.equal(await p.locator('[data-field=title]').inputValue(),'Edited garden gift');assert.equal(await p.locator('[data-field=description]').inputValue(),'Reviewed garden design.');assert.equal(await p.locator('[data-field=tags]').inputValue(),'garden, gift');assert.equal(calls.length,8);
   assert.deepEqual(errors,[]);console.log('Mock upstream: existing campaign plus direct vector canvas/PNG, edit, single SEO and reload passed (8 synthetic upstream requests).');
   // Android HTML with a synthetic JS message bridge; no native runtime, key or live model.
   const nativeCtx=await browser.newContext({viewport:{width:360,height:800},isMobile:true,hasTouch:true,serviceWorkers:'block'});
