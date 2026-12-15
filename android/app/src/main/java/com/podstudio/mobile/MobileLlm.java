@@ -164,7 +164,7 @@ final class MobileLlm {
             try{pair=read();}catch(Exception ignored){}
             if(pair==null)result=msg("error","Mobil eşleştirme yok veya güvenli kayıt okunamadı. Mobil API bağlantısını yeniden eşleştir.");
             else try{result=direct(pair)?requestFree(pair,provider,prompt):request(pair,provider,prompt);}
-            catch(Exception e){result=msg("error",MobileConnectionErrors.transport(e));}
+            catch(Exception e){result=msg("error",MobileConnectionErrors.transport(e,direct(pair)));}
             final JSONObject output=result;
             activity.runOnUiThread(()->complete(reply,output));
         });
