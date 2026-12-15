@@ -1,3 +1,7 @@
+# v0.53 — Mobil model bağlantısı önceliği (16 Aralık 2026)
+
+- Sağlayıcı seçimi ve model testi teknik prompt alanının üstüne taşındı; Android bağlantı ayarından sonra test görünür, tasarım kısayolu aynı taslağa döner. Model çağrısı otomatik yapılmaz. Manuel Pages modu değişmez. Mobil taklit köprü regresyonu genişletildi; CI, canlı cihaz ve model kabulü bekleniyor. Cache ve Android metadata eşitlendi.
+
 # v0.52 — Model bağlantısında yapılandırılmış yanıt testi (15 Aralık 2026)
 
 - Tek kullanıcı onaylı test, taslak göndermeden grafik/ilan için gerekli yapılandırılmış JSON cevabını doğrular. Android OpenRouter ücretsiz modu gerçek grafikle aynı JSON yönlendirme koşulunu kullanır; düz metin, yanlış değer, ek alan ve geçersiz yanıt başarı sayılmaz. Otomatik tekrar yok. Gerçek grafik/ilan ve fiziksel telefon kabulü hâlâ açık. Web cache ve Android sürümü eşitlendi; CI bekleniyor.
