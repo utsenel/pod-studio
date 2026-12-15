@@ -1,3 +1,7 @@
+# v0.54 — Kurulu Android PWA'dan doğrudan AI uygulamasına geçiş (16 Aralık 2026)
+
+- Kurulu manuel Android PWA, APK seçeneğini artık gizlemez; yeniden PWA yükleme talimatı yerine yedek uyarısıyla Android uygulamasına geçişi gösterir. Özel HTTPS, iPhone ve native kurulum davranışı korunur. Doğrulanmış main v0.52 APK bağlantısı ve süre sınırı güncellendi. 30 sentetik kontrol başarılı; Chromium/Android CI ve fiziksel telefon/model kabulü bekleniyor. Cache ve Android sürümü eşitlendi.
+
 # v0.53 — Mobil model bağlantısı önceliği (16 Aralık 2026)
 
 - Sağlayıcı seçimi ve model testi teknik prompt alanının üstüne taşındı; Android bağlantı ayarından sonra test görünür, tasarım kısayolu aynı taslağa döner. Model çağrısı otomatik yapılmaz. Manuel Pages modu değişmez. Mobil taklit köprü regresyonu genişletildi; CI, canlı cihaz ve model kabulü bekleniyor. Cache ve Android metadata eşitlendi.
