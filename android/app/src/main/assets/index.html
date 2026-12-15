@@ -941,7 +941,7 @@ $('vectorRemove').onclick=async()=>{
 function directModel(status){
  const option=$('llmProvider').selectedOptions[0],provider=option?.value,model=option?.dataset.model;
  if(llmReady&&(nativeLlm||llmEligible)&&['openai','openrouter','groq','custom'].includes(provider)&&model)return {provider,model,label:option.textContent};
- const message=nativeLlm?'Mobil API bağlantısından OpenRouter ücretsiz veya özel HTTPS seç; Modeli test et.':llmEligible?'Özel sunucudaki sağlayıcı ayarını ve API bağlantısını kontrol et.':'Bu statik yayında canlı model yok. Android APK ile kişisel OpenRouter ücretsiz bağlantısını veya kimlik doğrulamalı özel PWA'yı kullan.';
+ const message=nativeLlm?'Mobil API bağlantısından OpenRouter ücretsiz veya özel HTTPS seç; Modeli test et.':llmEligible?'Özel sunucudaki sağlayıcı ayarını ve API bağlantısını kontrol et.':'Bu statik yayında canlı model yok. Android APK ile kişisel OpenRouter ücretsiz bağlantısını veya kimlik doğrulamalı özel PWA kullan.';
  status.textContent=message;llmStatus(message);go('connect');$('llmSettings').scrollIntoView({block:'start'});return null;
 }
 function hideDirectArt(){directArtPending=null;$('directArtPreview').hidden=true}
