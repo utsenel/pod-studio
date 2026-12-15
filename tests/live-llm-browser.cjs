@@ -91,12 +91,17 @@ async function main(){
   assert.match(await p.locator('#campaignWorkflowStatus').textContent(),/0 SEO/);
   assert.equal(await p.locator('#projects .listitem').filter({hasText:'Fixture garden two'}).count(),1);
   
-  // One direct product, using an actual canvas and PNG, no manually pasted LLM response.
-  await nav('connect');await p.locator('#llmCheck').click();await p.locator('#llmProbe').waitFor({state:'visible'});
+  // One direct product: private web auto-checks saved configuration after reload; no settings visit or manual LLM response.
+  await p.reload();await saved();
   await nav('home');await p.locator('#newProject').click();
   await p.locator('[data-field=theme]').fill('Botanical garden');await p.locator('[data-field=audience]').fill('Garden lovers');await saved();
-  p.once('dialog',d=>d.dismiss());await p.locator('#directArt').click();assert.equal(calls.length,6);
-  p.once('dialog',d=>d.accept());await p.locator('#directArt').click();await p.locator('#directArtPreview').waitFor({state:'visible'});
+  const directDialog=async(id,accept)=>{
+   await Promise.all([p.waitForEvent('dialog').then(async d=>{assert.match(d.message(),/Bir model çağrısı/);if(accept)await d.accept();else await d.dismiss()}),p.locator(id).click()]);
+  };
+  await directDialog('#directArt',false);
+  await p.waitForFunction(()=>document.querySelector('#directArtStatus').textContent.includes('İstek iptal edildi'));
+  assert.equal(calls.length,6);assert.ok(await p.locator('#directArtPreview').isHidden());
+  await directDialog('#directArt',true);await p.locator('#directArtPreview').waitFor({state:'visible'});
   assert.equal(calls.length,7);assert.match(calls[6],/Botanical garden/);
   assert.ok(await p.locator('#directArtCanvas').evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>0)));
   await p.locator('#directArtSave').click();await saved();assert.equal(await p.locator('[data-field=name]').inputValue(),'Vector garden fixture');
@@ -104,7 +109,10 @@ async function main(){
   await p.locator('#vectorEdit').fill(JSON.stringify(shapes));await p.locator('#vectorApply').click();await saved();
   await p.locator('#sizeDetails summary').click();await p.locator('#artWidth').fill('300');await p.locator('#artHeight').fill('360');await p.locator('#applySize').click();await saved();
   const pngPending=p.waitForEvent('download');await p.locator('#downloadArt').click();const png=fs.readFileSync(await (await pngPending).path());assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(png.readUInt32BE(16),300);assert.equal(png.readUInt32BE(20),360);
-  await nav('listing');p.once('dialog',d=>d.accept());await p.locator('#directSeo').click();await p.locator('#directSeoPreview').waitFor({state:'visible'});
+  await nav('listing');await directDialog('#directSeo',false);
+  await p.waitForFunction(()=>document.querySelector('#directSeoStatus').textContent.includes('İstek iptal edildi'));
+  assert.equal(calls.length,7);assert.ok(await p.locator('#directSeoPreview').isHidden());
+  await directDialog('#directSeo',true);await p.locator('#directSeoPreview').waitFor({state:'visible'});
   assert.equal(calls.length,8);assert.match(calls[7],/GROW AND BLOOM/);assert.match(calls[7],/#2277bb/);assert.equal(await p.locator('[data-field=title]').inputValue(),'');
   await p.locator('#directSeoSave').click();await saved();assert.equal(await p.locator('[data-field=title]').inputValue(),'Grow and bloom garden gift');
   await p.reload();await saved();await nav('studio');await p.locator('#vectorEditor summary').click();assert.equal(JSON.parse(await p.locator('#vectorEdit').inputValue())[0].color,'#2277bb');
