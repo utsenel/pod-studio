@@ -1042,10 +1042,11 @@ async function runArt(reply){
  const source=current(),fingerprint=designFingerprint(source);
  if(!source.theme.trim()){status.textContent='Önce tema/niş gir.';toast('Önce tema gir. Örneğin Ocean');const field=document.querySelector('[data-field="theme"]');field.focus();field.scrollIntoView({block:'center'});return}
  if(manualOnly&&reply===undefined){hideDirectArt();transfers.Art(singleArtPrompt(source),runArt);return}
- if(nativeLlm&&!llmReady){
+ if((nativeLlm||llmEligible)&&!llmReady){
   status.textContent='Kayıtlı bağlantı kontrol ediliyor…';
   await $('llmCheck').onclick();
-  if(!llmReady){status.textContent=$('llmStatus').textContent+' Aşağıdan bağlantını ayarla.';status.scrollIntoView({block:'center'});return}
+  if(current()!==source||designFingerprint(source)!==fingerprint||data.projects.length>=100||llmBusy||blockedStore||!db){status.textContent='Taslak veya kayıt durumu değişti. Model çağrısı yapılmadı; yeniden başlat.';return}
+  if(!llmReady){if(!nativeLlm){directModel(status);return}status.textContent=$('llmStatus').textContent+' Aşağıdan bağlantını ayarla.';status.scrollIntoView({block:'center'});return}
   status.textContent='Bağlantı ayarları bulundu.';
  }
  const model=manualOnly?null:directModel(status);if(!manualOnly&&!model)return;
@@ -1090,10 +1091,11 @@ async function runSeo(reply){
  const target=current(),fingerprint=directSeoFingerprint(target),image=target.image;
  if(!(target.image||target.motif||target.text.trim())){status.textContent='Önce tasarım oluştur.';return}
  if(manualOnly&&reply===undefined){hideDirectSeo();transfers.Seo(directSeoPrompt(target),runSeo);return}
- if(nativeLlm&&!llmReady){
+ if((nativeLlm||llmEligible)&&!llmReady){
   status.textContent='Kayıtlı bağlantı kontrol ediliyor…';
   await $('llmCheck').onclick();
-  if(!llmReady){status.textContent=$('llmStatus').textContent+' Aşağıdan bağlantını ayarla.';status.scrollIntoView({block:'center'});return}
+  if(current()!==target||directSeoFingerprint(target)!==fingerprint||target.image!==image||llmBusy||blockedStore||!db){status.textContent='Taslak veya kayıt durumu değişti. Model çağrısı yapılmadı; yeniden başlat.';return}
+  if(!llmReady){if(!nativeLlm){directModel(status);return}status.textContent=$('llmStatus').textContent+' Aşağıdan bağlantını ayarla.';status.scrollIntoView({block:'center'});return}
   status.textContent='Bağlantı ayarları bulundu.';
  }
  const model=manualOnly?null:directModel(status);if(!manualOnly&&!model)return;
