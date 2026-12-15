@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),test=require('node:test'),fs=require(
 for(const file of ['index.html','android/app/src/main/assets/index.html']){
  const h=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
  const cut=(a,b)=>h.slice(h.indexOf(a),h.indexOf(b,h.indexOf(a)));
- const f=new Function('types',cut('function cleanVectorMotif(','function cleanProject(')+cut('function parseLlmDesign(','function makeLlmDesign(')+';return {cleanVectorMotif,parseSingleArtwork,drawVectorMotif,singleArtPrompt}')({shirt:'T-Shirt'});
+ const f=new Function('types',cut('function cleanVectorMotif(','function cleanProject(')+cut('function parseLlmDesign(','function makeLlmDesign(')+';return {cleanVectorMotif,recolorVectorMotif,parseSingleArtwork,drawVectorMotif,singleArtPrompt}')({shirt:'T-Shirt'});
  const idea={name:'Garden',text:'GROW SLOW',style:'bold',ink:'#ffffff',base:'#123456'};
  const motif=[{kind:'ellipse',x:50,y:35,rx:12,ry:15,color:'#22AA44'},{kind:'line',x1:50,y1:45,x2:50,y2:90,width:3,color:'#995511'},{kind:'polygon',points:[[50,70],[25,50],[35,75]],color:'#22aa44'}];
  test(file+' actual bounded geometry and normalization',()=>{
@@ -13,6 +13,14 @@ for(const file of ['index.html','android/app/src/main/assets/index.html']){
   const calls=[],ctx=new Proxy({}, {get:(o,k)=>o[k]??((...args)=>calls.push([k,...args]))});f.drawVectorMotif(ctx,out.motif,0,0,300);
   for(const method of ['ellipse','stroke','fill','clip','restore'])assert.ok(calls.some(x=>x[0]===method),method);
   assert.match(f.singleArtPrompt({type:'shirt',theme:'Garden',audience:'Gardeners',text:'GROW'}),/Theme: Garden/);
+ });
+ test(file+' mobile shape recoloring preserves geometry, source, and contrast',()=>{
+  const p={base:'#123456',motif},before=JSON.stringify(p);
+  const next=f.recolorVectorMotif(p,1,'#ABCDEF');
+  assert.equal(next[1].color,'#abcdef');assert.deepEqual(next[0],f.cleanVectorMotif(motif)[0]);assert.equal(next[1].x1,motif[1].x1);assert.equal(JSON.stringify(p),before);
+  for(const [index,color] of [[-1,'#123456'],[3,'#123456'],[0,'red'],[0.5,'#abcdef']])assert.throws(()=>f.recolorVectorMotif(p,index,color));
+  const two=[{...motif[0],color:p.base},motif[1]];
+  assert.throws(()=>f.recolorVectorMotif({...p,motif:two},1,p.base));
  });
  test(file+' rejects unsafe, malformed, degenerate and invisible geometry',()=>{
   const bad=[null,[],Array(9).fill(motif[0]),[{...motif[0],url:'https://example.com'},motif[1]],[{...motif[0],x:0},motif[1]],[{...motif[0],color:'url(x)'},motif[1]],[motif[0],{...motif[1],width:50}],[motif[0],{...motif[2],points:[[1,1],[2,2],[3,3]]}]];
