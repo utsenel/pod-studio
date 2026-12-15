@@ -29,12 +29,16 @@ async function main(){
    await page.locator('#startNewAi').click();await page.locator('#studio').waitFor({state:'visible'});
    assert.equal(await page.locator('[data-field=theme]').inputValue(),'Botanical garden');
    assert.equal(await page.locator('[data-field=audience]').inputValue(),'Garden lovers');assert.equal(await page.locator('[data-field=type]').inputValue(),'mug');
-   assert.equal(await page.locator('[data-field=text]').inputValue(),'');
+   assert.equal(await page.locator('[data-field=text]').inputValue(),'');assert.ok(await page.locator('#artNext').isHidden());
    assert.equal(Number(await page.locator('[data-field=price]').inputValue()),0);assert.equal(Number(await page.locator('[data-field=production]').inputValue()),0);
    assert.ok(await page.locator('#directArt').isVisible());assert.equal(await page.evaluate(()=>document.activeElement.id),'directArt');assert.equal(modelCalls,0);
    await page.reload();await page.waitForFunction(()=>document.querySelector('#globalSaveStatus').textContent.includes('IndexedDB'));
    assert.equal(await page.locator('#projects .listitem').count(),2);assert.match(await page.locator('#projects').innerText(),/İlk ürünüm/);
    await page.locator('#start').click();assert.equal(await page.locator('[data-field=theme]').inputValue(),'Botanical garden');
+   assert.ok(await page.locator('#artNext').isHidden());
+   await page.locator('[data-field=text]').fill('GROW SLOW');await page.locator('#artNext').waitFor({state:'visible'});await page.waitForFunction(()=>!document.querySelector('#artMockup').disabled);
+   await page.locator('[data-field=text]').fill('   ');assert.ok(await page.locator('#artNext').isHidden());
+   assert.equal(modelCalls,0);
    assert.deepEqual(errors,[]);
   }finally{await fresh.close()}
  }
