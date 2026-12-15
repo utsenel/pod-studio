@@ -209,8 +209,13 @@ final class MobileLlm {
             JSONObject raw=new JSONObject(new String(bytes.toByteArray(),StandardCharsets.UTF_8));
             if(raw.has("error"))return msg("error","OpenRouter ücretsiz model yanıtı başarısız.");
             JSONObject choice=raw.getJSONArray("choices").getJSONObject(0);
-            if(FreeOpenRouterPolicy.incomplete(choice.optString("finish_reason")))return msg("error","Model yanıtı yarım kaldı veya sağlayıcı tarafından durduruldu. Tasarım/ilan kaydedilmedi; otomatik tekrar yok.");
-            Object value=choice.getJSONObject("message").opt("content");
+            JSONObject message=choice.getJSONObject("message");
+            String reason=choice.isNull("finish_reason")?null:choice.optString("finish_reason","");
+            boolean refused=!message.isNull("refusal")&&!message.optString("refusal","").isEmpty();
+            JSONArray calls=message.optJSONArray("tool_calls");
+            boolean tools=!message.isNull("tool_calls")&&(calls==null||calls.length()>0);
+            if(FreeOpenRouterPolicy.rejectOutput(reason,refused,tools,!message.isNull("function_call")))return msg("error","Model yanıtı yarım kaldı veya sağlayıcı tarafından reddedildi. Tasarım/ilan kaydedilmedi; otomatik tekrar yok.");
+            Object value=message.opt("content");
             if(!(value instanceof String)||!FreeOpenRouterPolicy.safeAnswer((String)value,token))return msg("error","Model yanıtı geçersiz veya güvenli değil.");
             JSONObject usage=new JSONObject(),u=raw.optJSONObject("usage");if(u!=null){long t=u.optLong("total_tokens",-1);if(t>=0&&t<=10000000)usage.put("total_tokens",t);}
             return new JSONObject().put("provider",provider).put("text",value).put("model",FreeOpenRouterPolicy.MODEL).put("usage",usage);

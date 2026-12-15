@@ -1,3 +1,7 @@
+# v0.50 — Android model yanıtı güvenliği (15 Aralık 2026)
+
+- Doğrudan OpenRouter çağrısı da eksik, reddedilmiş, araç çağrılı veya bilinmeyen bitiş nedenli yanıtı taslak olarak kabul etmez. Eksik/null bitiş nedeni eski uyumlu yanıtlar için korunur; otomatik tekrar yapılmaz. 72 ek sentetik Java politika senaryosu; tam Android CI ve canlı cihaz/model kabulü bekleniyor. Native güncelleme için sürüm metadata eşitlendi. Sonraki: modelden gerçek grafik ve ilan kabulü.
+
 # v0.49 — HTTPS model yanıtı güvenliği (15 Aralık 2026)
 
 - Özel HTTPS ve yerel model köprüsü yarım, reddedilmiş veya araç çağrısı içeren yanıtı başarılı tasarım/ilan metni olarak iletmez; otomatik tekrar yok. Standart bitiş nedeni olmayan eski uyumlu sağlayıcı yanıtları korunur. 22 sentetik köprü senaryosu çalıştırıldı; Node CI ve gerçek model/cihaz doğrulaması bekleniyor. Yalnız backend değiştiği için uygulama sürümü artırılmadı.
