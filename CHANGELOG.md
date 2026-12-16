@@ -1,3 +1,7 @@
+# v0.59 — Mobil AI önizlemesine doğrudan odaklan (16 Aralık 2026)
+
+- Grafik ve ilan yanıtı hazır olunca kilit açılır ve aktif ekrandaki erişilebilir önizlemeye kaydırılır/odaklanılır; klavye otomatik açılmaz. Gizli veya başka ekrandaki öneri odağı çalmaz. Doğrulanmış main v0.57 APK bağlantısı ve süresi güncellendi. Gerçek cihaz ve canlı model kabulü açık; sonraki: tek ürünün fiziksel telefonda doğrulanması. Android ve PWA metadata eşitlendi.
+
 # v0.58 — Onay bekleyen AI önerisini koru (16 Aralık 2026)
 
 - Grafik veya ilan üretimine yeniden dokunmak kaydedilmemiş aynı türdeki öneriyi silmez ve yeni model isteği başlatmaz. Önce kaydet/iptal yönlendirmesi ve önizlemeye kaydırma eklendi; web ve Android eşit. Sentetik tekrar senaryoları ve Chromium regresyonu eklendi. Fiziksel cihaz ve gerçek model kabulü açık; otomatik çağrı yok. Cache ve Android metadata eşitlendi.

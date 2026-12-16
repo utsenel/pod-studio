@@ -27,7 +27,7 @@ test('initial update status is derived from APP_VERSION, not stale static markup
 test('verified Android artifact expires even when the PWA stays open',()=>{
  const html=read('index.html');const start=html.indexOf('function refreshVerifiedApk('),end=html.indexOf('\nrefreshVerifiedApk();',start);
  const nodes={verifiedApk:{},verifiedApkNote:{}};const refresh=new Function('$',html.slice(start,end)+';return refreshVerifiedApk')(id=>nodes[id]);
- const expiry=Date.parse('2026-12-23T00:39:36Z');
+ const expiry=Date.parse('2026-12-23T03:37:45Z');
  for(const [now,valid] of [[expiry-1,true],[expiry,false],[expiry+1,false]]){assert.equal(refresh(now),valid);assert.equal(nodes.verifiedApk.hidden,!valid);assert.equal(nodes.verifiedApkNote.hidden,!valid)}
  assert.ok(html.includes("document.addEventListener('visibilitychange',()=>refreshVerifiedApk())"));assert.ok(html.includes("window.addEventListener('focus',()=>refreshVerifiedApk())"));assert.ok(html.includes("event.preventDefault();$('apkBuildLink').focus()"));
 });

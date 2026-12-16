@@ -102,6 +102,8 @@ async function main(){
   await p.waitForFunction(()=>document.querySelector('#directArtStatus').textContent.includes('İstek iptal edildi'));
   assert.equal(calls.length,6);assert.ok(await p.locator('#directArtPreview').isHidden());
   await directDialog('#directArt',true);await p.locator('#directArtPreview').waitFor({state:'visible'});
+  assert.equal(await p.evaluate(()=>document.activeElement.id),'directArtPreview');
+  assert.ok(await p.locator('#directArtPreview').evaluate(el=>{const r=el.getBoundingClientRect();return r.top>=0&&r.top<innerHeight}));
   const beforeRepeatArt=calls.length;await p.locator('#directArt').click();assert.match(await p.locator('#directArtStatus').textContent(),/Yeni istek gönderilmedi/);assert.equal(calls.length,beforeRepeatArt);assert.ok(await p.locator('#directArtPreview').isVisible());
   assert.equal(calls.length,7);assert.match(calls[6],/Botanical garden/);
   assert.ok(await p.locator('#directArtCanvas').evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>0)));
@@ -116,6 +118,8 @@ async function main(){
   await p.waitForFunction(()=>document.querySelector('#directSeoStatus').textContent.includes('İstek iptal edildi'));
   assert.equal(calls.length,7);assert.ok(await p.locator('#directSeoPreview').isHidden());
   await directDialog('#directSeo',true);await p.locator('#directSeoPreview').waitFor({state:'visible'});
+  assert.equal(await p.evaluate(()=>document.activeElement.id),'directSeoPreview');
+  assert.ok(await p.locator('#directSeoPreview').evaluate(el=>{const r=el.getBoundingClientRect();return r.top>=0&&r.top<innerHeight}));
   const beforeRepeatSeo=calls.length;await p.locator('#directSeo').click();assert.match(await p.locator('#directSeoStatus').textContent(),/Yeni istek gönderilmedi/);assert.equal(calls.length,beforeRepeatSeo);assert.ok(await p.locator('#directSeoPreview').isVisible());
   assert.equal(calls.length,8);assert.match(calls[7],/GROW AND BLOOM/);assert.match(calls[7],/#2277bb/);assert.equal(await p.locator('[data-field=title]').inputValue(),'');
   await p.locator('#directSeoTags').fill('garden, GARDEN');await p.locator('#directSeoSave').click();
