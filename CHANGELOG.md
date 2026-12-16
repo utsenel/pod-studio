@@ -1,3 +1,7 @@
+# v0.57 — Güncellemede AI önizlemesini koru (16 Aralık 2026)
+
+- Web güncellemesi, kaydedilmemiş doğrudan grafik veya ilan önerisi varken ve güncelleme sırasında yeni öneri oluştuğunda yeniden açmayı engeller. Önce kaydet veya iptal et. Android/PWA metadata eşitlendi; canlı model/telefon kabulü açık. Sonraki: gerçek cihazda tek ürün kabulü.
+
 # v0.56 — Özel HTTPS model bağlantısından ürüne dönüş (16 Aralık 2026)
 
 - Grafik/ilan üretiminde sağlayıcı bulunmazsa ayarlara yönlendirme artık aynı ürüne bağlı dönüş düğmesini gösterir; model listesi boşken de görünür. Dönüş kendi başına model çağrısı başlatmaz; değişen taslak önceki iş olarak açılmaz. Sekiz sentetik senaryo ve iki JS ayrıştırma kontrolü geçti. Android kaynak üretildi. CI ve gerçek cihaz/model kabulü bekliyor.
