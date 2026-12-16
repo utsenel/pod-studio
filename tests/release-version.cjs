@@ -43,3 +43,14 @@ test('installed Android manual PWA retains the APK route without suggesting PWA 
  }
  const android=read('android/app/src/main/assets/index.html');assert.ok(android.includes("$('homeInstallCard').hidden=true"));assert.ok(!android.includes('function showInstallStatus'));
 });
+
+test('specific native product return is one-shot, preserves the task and refuses a changed draft',()=>{
+ const html=read('index.html'),begin=html.indexOf('let resumeProduct=null;'),end=html.indexOf("if(nativeLlm){\\n for(const kind".replace('\\n','\n'),begin);
+ assert.ok(begin>=0&&end>begin);
+ for(const kind of ['Art','Seo'])for(const changed of [false,true]){
+  const project={id:1},button={hidden:true},opened=[],messages=[];let active=project;
+  const offer=new Function('$','current','openProductTool','llmStatus',html.slice(begin,end)+';return offerProductResume')(()=>button,()=>active,k=>opened.push(k),m=>messages.push(m));
+  offer(kind,project);assert.equal(button.hidden,false);assert.match(button.textContent,kind==='Art'?/grafiğine/:/ilanına/);
+  if(changed)active={id:2};button.onclick();assert.equal(button.hidden,true);assert.deepEqual(opened,changed?[]:[kind]);assert.equal(messages.length,changed?1:0);button.onclick();assert.deepEqual(opened,changed?[]:[kind]);
+ }
+});

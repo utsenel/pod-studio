@@ -1,4 +1,4 @@
-# POD Studio v0.54 yayın adayı
+# POD Studio v0.55 yayın adayı
 
 **Mobil başlangıç:** Ana panelde tema, hedef kitle ve ürün seç → AI ile yeni ürün oluştur → grafik alanı. Yeni taslakta örnek yazı/fiyat/üretim/kargo değeri yok; model çağrısı yapılmaz. Mevcut taslağa dön düğmesi önceki çalışmayı açar. Gerçek telefon/model doğrulaması bekliyor.
 

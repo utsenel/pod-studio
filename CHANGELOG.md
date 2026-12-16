@@ -1,3 +1,7 @@
+# v0.55 — Mobil bağlantıdan aynı ürüne dönüş (16 Aralık 2026)
+
+- Grafik veya ilan içinden Android bağlantısını açan kullanıcı, model testi yanında aynı işe dönen tek düğme görür. Taslak değişmişse eski işe geçilmez; dönüş tek kullanımlı ve model çağrısı yapmaz. Sentetik kontrol başarılı; Chromium regresyonu eklendi, CI ve canlı cihaz/model kabulü bekleniyor. Uygulama ve önbellek metadata eşitlendi.
+
 # v0.54 — Kurulu Android PWA'dan doğrudan AI uygulamasına geçiş (16 Aralık 2026)
 
 - Kurulu manuel Android PWA, APK seçeneğini artık gizlemez; yeniden PWA yükleme talimatı yerine yedek uyarısıyla Android uygulamasına geçişi gösterir. Özel HTTPS, iPhone ve native kurulum davranışı korunur. Doğrulanmış main v0.52 APK bağlantısı ve süre sınırı güncellendi. 30 sentetik kontrol başarılı; Chromium/Android CI ve fiziksel telefon/model kabulü bekleniyor. Cache ve Android sürümü eşitlendi.

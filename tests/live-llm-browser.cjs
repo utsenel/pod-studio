@@ -161,8 +161,13 @@ async function main(){
    await n.locator('#quickArt').click();await n.locator('[data-field=theme]').fill('Ocean');
    await n.locator('#setupArt').click();await n.locator('#llmProbe').waitFor({state:'visible'});
    assert.deepEqual(await n.evaluate(()=>window.fixtureOps),['settings','config','generate','generate','settings','config']);
-   await n.locator('#quickArt').click();assert.ok(await n.locator('#directArt').isVisible());assert.equal(await n.locator('[data-field=theme]').inputValue(),'Ocean');
+   assert.match(await n.locator('#llmResumeProduct').textContent(),/grafiğine dön/);
+   await n.locator('#llmResumeProduct').click();assert.ok(await n.locator('#directArt').isVisible());assert.equal(await n.locator('[data-field=theme]').inputValue(),'Ocean');
    assert.deepEqual(await n.evaluate(()=>window.fixtureOps),['settings','config','generate','generate','settings','config']);
+   await n.locator('.nav [data-go="listing"]').click();await n.locator('#setupSeo').click();await n.locator('#llmProbe').waitFor({state:'visible'});
+   assert.match(await n.locator('#llmResumeProduct').textContent(),/ilanına dön/);
+   await n.locator('#llmResumeProduct').click();assert.ok(await n.locator('#directSeo').isVisible());assert.equal(await n.locator('[data-field=theme]').inputValue(),'Ocean');
+   assert.deepEqual(await n.evaluate(()=>window.fixtureOps),['settings','config','generate','generate','settings','config','settings','config']);
    console.log('Android HTML + synthetic bridge: probe distinguishes an unexpected response; setup and return preserve draft without generation.');
   }finally{await nativeCtx.close()}
   const noBridge=await browser.newContext({viewport:{width:320,height:700},isMobile:true,hasTouch:true,serviceWorkers:'block'});
