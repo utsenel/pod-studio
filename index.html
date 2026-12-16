@@ -3,7 +3,7 @@
 
 #projects .listitem{flex-wrap:wrap}#projects .listitem>div:first-child{flex:1 1 100%;min-width:0;overflow-wrap:anywhere}#projects .listitem button{flex:1 1 auto}#saveStatus{order:3}
  @media(max-width:719px){.grid{grid-template-columns:minmax(0,1fr)}}.grid>.card{min-width:0}#llmSettings{scroll-margin-top:105px}#llmSettings label:not(.check){display:block;margin:10px 0;font-weight:650}#llmSettings .btn{max-width:100%}#draftTools{display:grid;gap:8px;margin:12px 0}#draftTools input,#draftTools select{width:100%;min-width:0}#projects .draft-issues{font-size:12px;line-height:1.5;margin-top:4px}.draft-ready{color:var(--accent)}.draft-pending{color:var(--warn)}
-html{scroll-padding:105px 0 90px}#llmSettings{scroll-margin-top:0}@media(max-width:380px){header .tiny{display:none}header .pill{font-size:10px;white-space:normal;max-width:105px}.hero{padding:18px}.hero h1{font-size:28px}}#flora{margin:0 0 16px;scroll-margin-top:10px}#flora>summary{display:flex;align-items:center;gap:14px;cursor:pointer;font-size:12px;color:var(--muted)}#floraMini{width:60px;flex:none;border-radius:4px}#flora small{font-size:10px;letter-spacing:.1em}#flora strong{display:block;color:var(--ink);font-size:18px;line-height:1.15;margin:5px 0}#flora strong:after{content:" ↗"}#flora[open] strong:after{content:" ↑"}#flora .garden{display:grid;gap:20px;padding:18px 0}#flora .garden>div{min-width:0}#floraView{display:block;width:auto;max-width:100%;height:auto;max-height:52vh;margin:0 auto 12px;box-shadow:0 6px 18px #38250922}#flora .btn{min-height:44px;margin:4px 0}#flora h3{margin-top:22px}#flora .row{justify-content:center}#flora details{margin-top:18px}#floraInfo{font-size:14px;color:var(--ink)}@media(min-width:740px){#flora .garden{grid-template-columns:1fr 1fr}}</style></head><body><header><div class="inner"><div class="logo"><span class="mark">P</span><div>POD Studio<div class="tiny">Kişisel mağaza asistanı · v0.65</div></div></div><span class="pill" id="mode">Yerel çalışma</span></div><p id="globalSaveStatus" class="status" role="status" style="max-width:1000px;margin:5px auto 0;font-size:11px">Depolama açılıyor…</p></header><main inert>
+html{scroll-padding:105px 0 90px}#llmSettings{scroll-margin-top:0}@media(max-width:380px){header .tiny{display:none}header .pill{font-size:10px;white-space:normal;max-width:105px}.hero{padding:18px}.hero h1{font-size:28px}}#flora{margin:0 0 16px;scroll-margin-top:10px}#flora>summary{display:flex;align-items:center;gap:14px;cursor:pointer;font-size:12px;color:var(--muted)}#floraMini{width:60px;flex:none;border-radius:4px}#flora small{font-size:10px;letter-spacing:.1em}#flora strong{display:block;color:var(--ink);font-size:18px;line-height:1.15;margin:5px 0}#flora strong:after{content:" ↗"}#flora[open] strong:after{content:" ↑"}#flora .garden{display:grid;gap:20px;padding:18px 0}#flora .garden>div{min-width:0}#floraView{display:block;width:auto;max-width:100%;height:auto;max-height:52vh;margin:0 auto 12px;box-shadow:0 6px 18px #38250922}#flora .btn{min-height:44px;margin:4px 0}#flora h3{margin-top:22px}#flora .row{justify-content:center}#flora details{margin-top:18px}#floraInfo{font-size:14px;color:var(--ink)}@media(min-width:740px){#flora .garden{grid-template-columns:1fr 1fr}}</style></head><body><header><div class="inner"><div class="logo"><span class="mark">P</span><div>POD Studio<div class="tiny">Kişisel mağaza asistanı · v0.66</div></div></div><span class="pill" id="mode">Yerel çalışma</span></div><p id="globalSaveStatus" class="status" role="status" style="max-width:1000px;margin:5px auto 0;font-size:11px">Depolama açılıyor…</p></header><main inert>
 <section class="page active" id="home"><details id="flora" class="card">
 <summary><canvas width="126" height="168" id="floraMini" aria-hidden="true"></canvas><span><small>DİJİTAL BASKI KOLEKSİYONU</small><strong>Botanik poster tasarla</strong>3 ölçü · İlan kapağı · API gerekmez</span></summary>
 <div class="garden">
@@ -19,6 +19,7 @@ html{scroll-padding:105px 0 90px}#llmSettings{scroll-margin-top:0}@media(max-wid
 <p class="muted">Başlık ve not baskıya girer. Örnek metni değiştir veya temizle. Her ölçü için desen yeniden çizilir.</p>
 <button class="btn primary full" id="floraSave">Yeni ürün taslağına kaydet</button>
 <p id="floraInfo" role="status"></p></div></div>
+<details id="floraDirections" class="notice"><summary>Üç tasarım yönünü karşılaştır</summary><p>Bir koleksiyon için üç farklı kompozisyonu yan yana değerlendir. Yerel öneriler ücretsizdir; bağlı metin modeli yalnız tasarım ayarları önerir, görseli cihaz çizer. İsim ve tarih modele gönderilmez.</p><label class="field">Tasarım yönü<select id="floraDirection"><option value="modern">Modern ev dekorasyonu</option><option value="vintage">Vintage botanik</option><option value="gift">Hediyelik dekorasyon</option></select></label><div class="row"><button class="btn" type="button" id="floraDirectionLocal">Yerel 3 öneri</button><button class="btn primary" type="button" id="floraDirectionAI">AI ile 3 öneri</button></div><p class="status" role="status" id="floraDirectionStatus"></p><div id="floraDirectionCards" style="display:grid;gap:12px"></div><p class="muted">Öneri görselleri kişisel yazı içermez. Uyguladığında mevcut yazı korunur; arşiv, ilan ve kayıtlar kendiliğinden değişmez. Son tasarımı düzenle ve incele.</p></details>
 <details id="floraSet" class="notice"><summary>Üçlü duvar seti oluştur</summary><p>Seçtiğin renk, yazı ve aranjmandan uyumlu üç farklı çiçek baskısı. Aşağıdaki ölçü paketteki üç baskı için de geçerlidir.</p><label class="field">Her baskının ölçüsü<select id="floraSetSize"><option value="0">8 × 12 inç</option><option value="1" selected>9 × 12 inç</option><option value="2">8 × 10 inç</option></select></label><label class="field">İlan galerisi<select id="floraSetGalleryChoice"><option value="all">Üçlü set kapağı</option><option value="0">Baskı 1 · detay</option><option value="1">Baskı 2 · detay</option><option value="2">Baskı 3 · detay</option></select></label><canvas id="floraSetView" width="720" height="720" style="display:block;width:100%;height:auto;max-width:480px;margin:auto" aria-label="Üçlü setin temsili çerçeveli önizlemesi"></canvas><p class="muted">Paket: seçili ölçüde 3 ayrı PNG ve baskı kılavuzu. Diğer ölçüleri ayrı paket olarak indir. İlan kapağı alıcı paketine girmez.</p><div class="row"><button type="button" class="btn primary" id="floraSetBundle">Üçlü set ZIP indir</button><button type="button" class="btn" id="floraSetCover">Set kapağını indir</button><button type="button" class="btn" id="floraSetDetailDownload" hidden>Seçili detay görselini indir</button></div><label class="field">İngilizce set ilanı<textarea readonly id="floraSetListing" rows="6"></textarea></label><button type="button" class="btn" id="floraSetCopy">Set ilanını kopyala</button><p id="floraSetStatus" role="status" class="status"></p><h3>Set arşivi</h3><p class="muted">Renk, yazı, çiçek, aranjman ve baskı ölçüsü bu cihazda saklanır; PNG dosyaları gerektiğinde yeniden çizilir. Tek poster taslakların değişmez.</p><button type="button" class="btn primary full" id="floraSetSave">Seti arşive kaydet</button><label class="field">Kayıtlı setler<select id="floraSetSaved"><option value="">Henüz set yok</option></select></label><div class="row"><button class="btn" type="button" id="floraSetLoad" disabled>Seti aç</button><button class="btn danger" type="button" id="floraSetDelete" disabled>Kaydı sil</button></div><p class="status" id="floraSetArchiveStatus" role="status"></p><p class="muted">Setler genel JSON yedeğine dahildir. Alıcı ZIP ve ilan görselini ayrıca indir. Yalnız seçilen ölçüye uygun ilan metnini kullan.</p></details>
 <details id="floraProof" class="notice"><summary>Kişiye özel sipariş provası</summary><p>Mevcut desenin bir kopyasını alıcı için kişiselleştir. Bu alan yalnız cihaz belleğinde kalır; taslak, arşiv ve ilan değişmez. Etsy'de siparişe özel dijital ürün olarak ayrı yönet.</p><label class="field">Alıcının baskıda istediği isim<input id="floraProofName" maxlength="36" autocomplete="off"></label><label class="field">İsteğe bağlı not / tarih<input id="floraProofNote" maxlength="44" autocomplete="off"></label><label class="field">Teslim ölçüsü<select id="floraProofSize"><option value="0">8 × 12 inç</option><option value="1" selected>9 × 12 inç</option><option value="2">8 × 10 inç</option></select></label><canvas id="floraProofView" width="720" height="720" style="display:block;width:100%;height:auto;max-width:480px;margin:auto" aria-label="Filigranlı kişiye özel baskı provası"></canvas><p class="muted">Prova yalnız inceleme içindir. Alıcıya nihai dosya yerine gönderme. Nihai PNG aynı desen ve ölçüde, filigransız çıkar.</p><button class="btn" type="button" id="floraProofDownload" disabled>Filigranlı prova indir</button><label class="check"><input type="checkbox" id="floraProofApproved" disabled> İsim, not, ölçü ve kompozisyonu alıcıyla doğruladım.</label><button class="btn primary" type="button" id="floraProofFinal" disabled>Nihai baskıyı indir</button><p id="floraProofStatus" class="status" role="status"></p><button class="btn" type="button" id="floraProofClear">Kişisel bilgileri temizle</button></details>
 <h3>Alıcıya verilecek PNG dosyaları</h3>
@@ -1218,7 +1219,7 @@ llmHint();
 function cleanFlora(v){
  if(!v||typeof v.name!=='string'||v.name.length>36||typeof v.note!=='string'||v.note.length>44||/[\x00-\x1f]/.test(v.name+v.note)||![3,5,7].includes(v.count)||![0,1,2].includes(v.color)||![0,1,2].includes(v.flower)||!Number.isInteger(v.seed)||v.seed<0||v.seed>9999)throw Error('Poster ayarlarını kontrol et.');
  if(v.layout!==undefined&&!['classic','specimen'].includes(v.layout))throw Error('Geçersiz poster stili.');
- return {name:v.name,note:v.note,count:v.count,color:v.color,flower:v.flower,seed:v.seed,...(v.layout==='specimen'?{layout:'specimen'}:{})};
+ return {name:v.name,note:v.note,count:v.count,color:v.color,flower:v.flower,seed:v.seed,...(v.layout==='specimen'?{layout:'specimen'}:{}),...(v.aiDirection===true?{aiDirection:true}:{})};
 }
 // Bounded recipe-only archive, part of the existing atomic workspace snapshot.
 function cleanFloraSets(raw){
@@ -1418,21 +1419,43 @@ function floraSetDetail(v,index,slot,size=2400){
  c.font='22px sans-serif';c.fillText('DIGITAL DOWNLOAD  /  FRAME NOT INCLUDED',600,1120);
  return out;
 }
+function parseFloraDirections(raw){
+ if(typeof raw!=='string'||raw.length>4000)throw Error('Geçersiz koleksiyon yanıtı.');
+ let v;try{v=JSON.parse(raw.trim().replace(/^```(?:json)?[ \t]*\r?\n([\s\S]*?)\r?\n```$/i,'$1'))}catch{throw Error('Koleksiyon yanıtı okunamadı.')}
+ if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).length!==1||!Array.isArray(v.directions)||v.directions.length!==3)throw Error('Üç farklı kompozisyon gerekli.');
+ const keys=['layout','color','flower','count','seed'],seen=new Set();
+ return v.directions.map(x=>{
+  if(!x||typeof x!=='object'||Array.isArray(x)||Object.keys(x).length!==keys.length||!keys.every(k=>Object.hasOwn(x,k))||!['classic','specimen'].includes(x.layout)||![0,1,2].includes(x.color)||![0,1,2].includes(x.flower)||![3,5,7].includes(x.count)||!Number.isInteger(x.seed)||x.seed<0||x.seed>9999)throw Error('Geçersiz kompozisyon ayarları.');
+  const signature=JSON.stringify([x.layout,x.color,x.count]);
+  if(seen.has(signature))throw Error('Kompozisyonlar yeterince farklı değil.');seen.add(signature);
+  return {layout:x.layout,color:x.color,flower:x.flower,count:x.count,seed:x.seed};
+ });
+}
+function floraDirectionPrompt(direction){
+ const directions={modern:'modern geometric interiors',vintage:'vintage botanical study',gift:'warm floral gift decor'};
+ if(!Object.hasOwn(directions,direction))throw Error('Geçerli tasarım yönü seç.');
+ return 'POD_FLORA_DIRECTIONS_V1. Suggest three visually distinct botanical wall-art triptych compositions for '+directions[direction]+'. Return only JSON with one key directions, an array of exactly three objects each with exactly layout (classic or specimen), color (0 terracotta, 1 navy and saffron, 2 rose), flower (0 poppy, 1 daisy, 2 cosmos), count (3, 5 or 7 blooms), seed (integer 0–9999). Every layout/color/count tuple must differ. No names, text, claims, URLs, artwork or sales predictions. The seller will review and edit a local procedural illustration, not a generated image.';
+}
+function floraLocalDirections(direction){
+ const presets={modern:[['classic',0,0,3,71],['classic',1,1,5,312],['specimen',2,2,7,854]],vintage:[['specimen',0,1,3,112],['specimen',1,2,5,488],['specimen',2,0,7,933]],gift:[['classic',2,0,5,135],['specimen',0,1,7,513],['classic',1,2,3,870]]};
+ if(!Object.hasOwn(presets,direction))throw Error('Geçerli tasarım yönü seç.');
+ return parseFloraDirections(JSON.stringify({directions:presets[direction].map(([layout,color,flower,count,seed])=>({layout,color,flower,count,seed}))}));
+}
 function floraSetText(v,index){
  const [w,h,label]=floraSizes[index],tone=['Terracotta','Midnight Blue','Rose'][v.color];
- return tone+(v.layout==='specimen'?' Vintage':'')+' Botanical Wall Art Set of 3, Poppy Daisy Cosmos Printable, '+label+' Inches Each\n\nThree coordinating botanical illustrations in one color palette. '+(v.name||v.note?'Fixed lettering as shown. ':'')+'Three PNG files, each '+w+' x '+h+' pixels, for '+label+' inch portrait prints at 300 pixels per inch. Digital download only; no physical items or frames included. Print at the listed size without cropping. Colors may vary by screen and printer.\n\nbotanical wall art, set of three prints, floral wall decor, poppy print, daisy print, cosmos flower, printable wall art, digital download, cottage wall decor, flower wall art, gallery wall set, nature wall art, botanical trio';
+ return tone+(v.layout==='specimen'?' Vintage':'')+' Botanical Wall Art Set of 3, Poppy Daisy Cosmos Printable, '+label+' Inches Each\n\nThree coordinating botanical illustrations in one color palette. '+(v.name||v.note?'Fixed lettering as shown. ':'')+'Three PNG files, each '+w+' x '+h+' pixels, for '+label+' inch portrait prints at 300 pixels per inch. Digital download only; no physical items or frames included. Print at the listed size without cropping. Colors may vary by screen and printer.'+(v.aiDirection?' AI-assisted composition; artwork drawn locally.':'')+'\n\nbotanical wall art, set of three prints, floral wall decor, poppy print, daisy print, cosmos flower, printable wall art, digital download, cottage wall decor, flower wall art, gallery wall set, nature wall art, botanical trio';
 }
 
 function floraText(v){
  const flower=['Poppy','Daisy','Cosmos'][v.flower],tone=['Terracotta','Midnight Blue','Rose'][v.color];
  return {title:tone+(v.layout==='specimen'?' Vintage':'')+' '+flower+' Wall Art, Botanical Bouquet Printable, Three Digital Print Sizes',
- description:'A '+tone.toLowerCase()+' botanical print featuring '+v.count+' '+flower.toLowerCase()+' blooms. '+(v.name||v.note?'Lettering is fixed as shown in the preview. ':'')+'Digital download only. No physical item or frame is included.\n\nThree portrait PNG files, sized for 300 pixels per inch at the following dimensions:\n'+floraSizes.map(([w,h,l])=>l+' inches ('+w+' x '+h+' pixels)').join('\n')+'\n\nChoose the file matching your frame and print at the listed size without cropping. Colors may vary by screen, paper and printer.',
+ description:'A '+tone.toLowerCase()+' botanical print featuring '+v.count+' '+flower.toLowerCase()+' blooms. '+(v.name||v.note?'Lettering is fixed as shown in the preview. ':'')+'Digital download only. No physical item or frame is included.\n\nThree portrait PNG files, sized for 300 pixels per inch at the following dimensions:\n'+floraSizes.map(([w,h,l])=>l+' inches ('+w+' x '+h+' pixels)').join('\n')+'\n\nChoose the file matching your frame and print at the listed size without cropping. Colors may vary by screen, paper and printer.'+(v.aiDirection?' AI-assisted composition; artwork drawn locally.':''),
  tags:[flower.toLowerCase()+' wall art',tone.toLowerCase()+' decor','botanical print','flower bouquet','printable wall art','digital download','floral illustration','cottage wall decor','wildflower print','garden lover gift','kitchen wall art','bedroom printable','portrait wall art'].join(', ')};
 }
 (()=>{
  const field=id=>$('flora'+id),panel=$('flora');
- let seed=0,scene=false,busy=false;
- const read=()=>cleanFlora({name:field('Name').value.trim(),note:field('Date').value.trim(),flower:+field('Flower').value,color:+field('Color').value,count:+field('Count').value,seed,layout:field('Layout').value});
+ let seed=0,scene=false,busy=false,aiDirection=false;
+ const read=()=>cleanFlora({name:field('Name').value.trim(),note:field('Date').value.trim(),flower:+field('Flower').value,color:+field('Color').value,count:+field('Count').value,seed,layout:field('Layout').value,aiDirection});
  function paint(){
   const v=read(),meta=floraText(v);
   const art=floraCanvas(v,720,960);
@@ -1484,9 +1507,51 @@ function floraText(v){
  field('SetSize').onchange=()=>paintSet();
  field('SetGalleryChoice').onchange=()=>paintSet();
  field('SetCopy').onclick=()=>copy(field('SetListing').value);
+
+ function showDirections(rows,ai){
+  const cards=field('DirectionCards'),i=Number(field('SetSize').value),nodes=[];
+  for(const [index,row] of rows.entries()){
+   const card=elem('div',undefined,'card'),title=elem('h3',(index+1)+'. '+(row.layout==='specimen'?'Vintage':'Modern')+' · '+['Kiremit','Gece mavisi','Gül'][row.color]+' · '+row.count+' çiçek');
+   const art=floraSetGallery(cleanFlora({...row,name:'',note:''}),i,360);
+   art.style.cssText='display:block;width:100%;height:auto;max-width:360px;margin:auto';art.setAttribute('aria-label',title.textContent+' üçlü set');
+   const apply=elem('button','Bu kompozisyonu uygula','btn primary full');apply.type='button';
+   apply.onclick=()=>{
+    if(busy||llmBusy)return;
+    const v=read();loadDesign(cleanFlora({...v,...row,aiDirection:ai||v.aiDirection===true}));
+    field('Set').open=true;paintSet();field('Set').scrollIntoView({block:'start'});
+    field('DirectionStatus').textContent='Kompozisyon editöre uygulandı. Yazın korundu; henüz kaydedilmedi.';
+   };
+   card.append(title,art,apply);nodes.push(card);
+  }
+  cards.replaceChildren(...nodes);
+  field('DirectionStatus').textContent=ai?'3 model önerisi hazır. Görseller cihazda çizildi; seç, düzenle ve incele.':'3 yerel tasarım önerisi hazır. Model çağrısı yapılmadı.';
+ }
+ field('DirectionLocal').onclick=()=>{
+  if(busy||llmBusy)return;
+  try{showDirections(floraLocalDirections(field('Direction').value),false)}catch(e){field('DirectionStatus').textContent=e.message}
+ };
+ field('DirectionAI').disabled=manualOnly;
+ if(manualOnly)field('DirectionStatus').textContent='Doğrudan AI için Android veya özel HTTPS bağlantısı gerekir. Yerel öneriler açık.';
+ field('DirectionAI').onclick=async()=>{
+  if(busy||llmBusy||manualOnly)return;
+  const status=field('DirectionStatus'),direction=field('Direction').value;
+  busy=true;setLocked(true);let ownsModel=false;
+  try{
+   if(!llmReady)await $('llmCheck').onclick();
+   const option=$('llmProvider').selectedOptions[0];
+   if(!llmReady||!option?.dataset.model){status.textContent='Önce Ayarlar bölümünde model bağlantısı kur. Yerel önerileri kullanabilirsin.';return}
+   if(!confirm(option.textContent+' · Bir model isteği. Yalnız seçili tasarım yönü gönderilir; ücret/kota tüketilebilir. Devam edilsin mi?')){status.textContent='İstek iptal edildi. Mevcut öneriler korundu.';return}
+   const prompt=floraDirectionPrompt(direction);
+   llmBusy=true;ownsModel=true;llmHint();status.textContent='Model kompozisyon seçenekleri hazırlıyor…';
+   const raw=await campaignModel(option.value,option.dataset.model,prompt);
+   showDirections(parseFloraDirections(raw),true);
+  }catch(e){status.textContent='Öneri alınamadı: '+(e.message||'Bağlantıyı kontrol et.')+' Mevcut öneriler korundu; otomatik tekrar yok.'}
+  finally{if(ownsModel){llmBusy=false;llmHint()}busy=false;setLocked(false)}
+ };
+
  function loadDesign(v){
   for(const [id,k] of Object.entries({Name:'name',Date:'note',Flower:'flower',Color:'color',Count:'count'}))field(id).value=v[k];
-  seed=v.seed;field('Layout').value=v.layout||'classic';paint()
+  seed=v.seed;aiDirection=v.aiDirection===true;field('Layout').value=v.layout||'classic';paint()
  }
  panel.addEventListener('toggle',()=>{if(panel.open){field('Load').hidden=!current().flora;panel.scrollIntoView({block:'start'})}});
  field('SetSaved').onchange=()=>{field('SetLoad').disabled=field('SetDelete').disabled=field('SetSaved').value===''};
@@ -1615,7 +1680,7 @@ field('Bundle').onclick=()=>run(async v=>{
   const blob=await png(art);art.width=1;
   const image=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(Error('Görsel okunamadı.'));r.readAsDataURL(blob)});
   if(image.length>=12000000||imageChars(data.projects)+image.length>IMAGE_BUDGET)throw Error('Görsel kayıt sınırı dolu. PNG dosyalarını ayrı indir.');
-  const draft={...sample(),...floraText(v),name:v.name||'Botanik poster '+(v.seed+1),theme:'Botanical wall art',type:'digital',audience:'Botanical art lovers',text:'',price:0,production:0,shipping:0,buyerShipping:0,image,imageW:2700,imageH:3600,output:{type:'digital',width:2700,height:3600},flora:v};
+  const draft={...sample(),...floraText(v),name:v.name||'Botanik poster '+(v.seed+1),theme:'Botanical wall art',type:'digital',audience:'Botanical art lovers',text:'',price:0,production:0,shipping:0,buyerShipping:0,image,imageW:2700,imageH:3600,ai:v.aiDirection===true,output:{type:'digital',width:2700,height:3600},flora:v};
   data.projects.push(draft);data.current=draft.id;$('portfolioFilter').value='';
   const ok=await save();refresh();field('Load').hidden=false;
   field('Info').textContent=ok?'Kaydedildi. Üç ölçüyü aşağıdan indir. İlan ve kâr ekranında fiyatı ve metni düzenle.':'Kalıcı kayıt doğrulanmadı. Yedek al.';
@@ -1624,7 +1689,7 @@ field('Bundle').onclick=()=>run(async v=>{
 })();
 
 let deferred,installBusy=false,installOutcome='',workerState='kontrol ediliyor';
-const APP_VERSION='0.65';
+const APP_VERSION='0.66';
 let updateBusy=false,updateAvailable=false;
 function releaseNumber(value){if(typeof value!=='string'||!/^0\.(?:0|[1-9]\d{0,5})$/.test(value))throw Error('invalid version');return Number(value.slice(2))}
 function updateMessage(text){$('updateStatus').textContent='Sürüm v'+APP_VERSION+' · '+text}
