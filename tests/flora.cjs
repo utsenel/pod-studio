@@ -40,6 +40,28 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
  const {execFileSync}=require('node:child_process');
  execFileSync('unzip',['-t',zip]);
  assert.deepEqual(execFileSync('unzip',['-Z1',zip],{encoding:'utf8'}).trim().split('\n'),['Botanical-8x12in.png','Botanical-9x12in.png','Botanical-8x10in.png','Print-guide.txt']);
+ await page.click('#floraSet > summary');
+ for(const width of [320,360,412]){
+  await page.setViewportSize({width,height:800});
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'set overflow '+width)
+ }
+ await page.selectOption('#floraSetSize','2');
+ const setMeta=await page.inputValue('#floraSetListing');
+ assert.match(setMeta,/2400 x 3000 pixels/);
+ assert.equal(setMeta.split('\n').at(-1).split(', ').length,13);
+ const [setFile]=await Promise.all([page.waitForEvent('download'),page.click('#floraSetBundle')]);
+ const setZip=await setFile.path();assert(fs.statSync(setZip).size<20000000);
+ execFileSync('unzip',['-t',setZip]);
+ const entries=execFileSync('unzip',['-Z1',setZip],{encoding:'utf8'}).trim().split('\n');
+ assert.deepEqual(entries,['Botanical-1-Daisy-8x10in.png','Botanical-2-Cosmos-8x10in.png','Botanical-3-Poppy-8x10in.png','Print-guide.txt']);
+ const images=entries.slice(0,3).map(name=>execFileSync('unzip',['-p',setZip,name],{maxBuffer:20000000}));
+ for(const b of images){assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[2400,3000]);assert(b.length>10000)}
+ assert(!images[0].equals(images[1])&&!images[1].equals(images[2])&&!images[2].equals(images[0]));
+ const [cover]=await Promise.all([page.waitForEvent('download'),page.click('#floraSetCover')]);
+ const cb=fs.readFileSync(await cover.path());assert.deepEqual([cb.readUInt32BE(16),cb.readUInt32BE(20)],[2400,2400]);
+ if(process.env.PREVIEW)await cover.saveAs('triptych.png');
+ assert.equal(await page.inputValue('#floraListing'),meta);
+ console.log('Triptych: mobile layout, 3 distinct full size PNG, ZIP integrity, cover, listing and single poster isolation passed');
  await page.click('#floraSave');
  await page.waitForFunction(()=>document.querySelector('#floraInfo').innerText.includes('Kaydedildi'));
  await open();page.once('dialog',d=>d.accept());await page.click('#floraLoad');

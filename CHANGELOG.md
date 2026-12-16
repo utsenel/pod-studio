@@ -1,3 +1,7 @@
+# v0.61 — Uyumlu botanik üçlü set (16 Aralık 2026)
+
+- Seçili tasarımdan üç farklı çiçek, ortak renk paleti ve yazıyla ölçüye bağlı önizleme, üç baskılı ZIP, ayrı kapak ve İngilizce ilan metni. Tek poster akışı korunur; set kaydı sonraki adım. Etsy yükleme üst sınırına göre ZIP boyutu kontrolü. Tarayıcı regresyonu genişletildi; gerçek baskı ve telefon kabulü bekliyor.
+
 # v0.59 — Mobil AI önizlemesine doğrudan odaklan (16 Aralık 2026)
 
 - Grafik ve ilan yanıtı hazır olunca kilit açılır ve aktif ekrandaki erişilebilir önizlemeye kaydırılır/odaklanılır; klavye otomatik açılmaz. Gizli veya başka ekrandaki öneri odağı çalmaz. Doğrulanmış main v0.57 APK bağlantısı ve süresi güncellendi. Gerçek cihaz ve canlı model kabulü açık; sonraki: tek ürünün fiziksel telefonda doğrulanması. Android ve PWA metadata eşitlendi.
