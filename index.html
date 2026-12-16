@@ -1388,7 +1388,7 @@ function floraText(v){
   if(blockedStore||!db)throw Error('Kayıt deposu kapalı. Önce yedek al.');
   const rows=data.floraSets||[],entry={recipe:v,index:Number(field('SetSize').value)};
   const same=rows.findIndex(row=>JSON.stringify(row)===JSON.stringify(entry));
-  if(same>=0){renderFloraSets();field('SetSaved').value=String(same);field('SetSaved').onchange();field('SetArchiveStatus').textContent='Bu set zaten arşivde.';return}
+  if(same>=0){renderFloraSets();field('SetSaved').value=String(same);field('SetSaved').onchange();field('SetArchiveStatus').textContent='Bu set zaten arşivde.';field('Info').textContent='Mevcut set korundu.';return}
   data.floraSets=cleanFloraSets([...rows,entry]);
   const ok=await save();renderFloraSets();field('SetSaved').value=String(rows.length);field('SetSaved').onchange();
   field('SetArchiveStatus').textContent=ok?'Set kaydedildi.':'Set bellekte; kalıcı kayıt doğrulanmadı. JSON yedeği al.';
