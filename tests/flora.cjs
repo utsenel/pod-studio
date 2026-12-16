@@ -1,0 +1,49 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM||undefined});
+ try{
+ const page=await browser.newPage({viewport:{width:360,height:800},isMobile:true,hasTouch:true,acceptDownloads:true});
+ const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
+ page.setDefaultTimeout(6000);
+ await page.route('**/*',r=>r.request().isNavigationRequest()?r.fulfill({path:path.join(__dirname,'../index.html'),contentType:'text/html'}):r.abort());
+ const open=async()=>{
+  await page.goto('https://example.github.io/pod-studio/');
+  await page.waitForFunction(()=>!document.querySelector('main').inert);
+  await page.click('#flora>summary')
+ };
+ await open();
+ await page.fill('#floraName','Ada & Deniz');
+ await page.fill('#floraDate','14  •  06  •  2026');
+ for(const width of [320,360,412]){
+  await page.setViewportSize({width,height:800});
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ }
+ if(process.env.PREVIEW)await page.locator('#floraView').screenshot({path:'poster.png'});
+ await page.click('#floraScene');
+ await page.selectOption('#floraColor','1');await page.selectOption('#floraFlower','1');
+ await page.click('#floraMix');
+ if(process.env.PREVIEW)await page.locator('#floraView').screenshot({path:'scene.png'});
+ const meta=await page.inputValue('#floraListing');assert.equal(meta.split('\n').at(-1).split(', ').length,13);
+ const downloads=['#floraSizes button:nth-child(1)','#floraSizes button:nth-child(2)','#floraSizes button:nth-child(3)','#floraCover','#floraGuide'];
+ for(const [i,selector] of downloads.entries()){
+  const [d]=await Promise.all([page.waitForEvent('download'),page.click(selector)]);
+  const b=fs.readFileSync(await d.path());
+  assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[[2400,3600],[2700,3600],[2400,3000],[2400,2400],[2400,2400]][i]);
+  assert(b.length<20000000&&b.length>10000);
+  console.log(d.suggestedFilename(),b.length);
+  if(process.env.PREVIEW)await d.saveAs('check'+i+'.png')
+ }
+ const [bundle]=await Promise.all([page.waitForEvent('download'),page.click('#floraBundle')]);
+ const zip=await bundle.path();
+ assert(fs.statSync(zip).size<20000000);
+ const {execFileSync}=require('node:child_process');
+ execFileSync('unzip',['-t',zip]);
+ assert.deepEqual(execFileSync('unzip',['-Z1',zip],{encoding:'utf8'}).trim().split('\n'),['Botanical-8x12in.png','Botanical-9x12in.png','Botanical-8x10in.png','Print-guide.txt']);
+ await page.click('#floraSave');
+ await page.waitForFunction(()=>document.querySelector('#floraInfo').innerText.includes('Kaydedildi'));
+ await open();page.once('dialog',d=>d.accept());await page.click('#floraLoad');
+ assert.equal(await page.inputValue('#floraName'),'Ada & Deniz');assert.equal(await page.inputValue('#floraListing'),meta);
+ assert.deepEqual(errors,[]);console.log('Poster exports and saved recipe passed')
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

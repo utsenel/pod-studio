@@ -1,4 +1,11 @@
-# POD Studio v0.59 yayın adayı
+# POD Studio v0.60
+
+**Panel → Botanik poster tasarla** ile çiçek, renk, yerleşim, başlık ve notu değiştir. Dosyalar cihazda çizilir. API gerekmez. Taslağa kaydettiğinde ayrı bir dijital ürün ve düzenlenebilir İngilizce ilan oluşur. Seçili taslağı aç düğmesiyle poster ayarlarına dön. Baskıdaki metni ve renkleri onayla.
+
+- Alıcı ZIP paketinde 8×12, 9×12 ve 8×10 inç için 300 piksel/inç baskıya uygun üç PNG ve İngilizce baskı kılavuzu bulunur. İndirme öncesi dosya boyutu kontrol edilir.
+- Satıcı için hazırlanan 2400×2400 kapak ve ölçü görselleri paketten ayrıdır. Çerçeve dekor amaçlıdır.
+- İlan örneği sabit dijital indirme içindir. Siparişe özel çalışma için teslim türünü ve ilanı değiştir. Fiyat, özgün katkı, haklar ve gerekiyorsa AI beyanı satıcının kontrolündedir. Otomatik yayın yapılmaz.
+- Mobil tarayıcı testi için Playwright Chromium ve unzip ile `node tests/flora.cjs` çalıştır.
 
 **Mobil başlangıç:** Ana panelde tema, hedef kitle ve ürün seç → AI ile yeni ürün oluştur → grafik alanı. Yeni taslakta örnek yazı/fiyat/üretim/kargo değeri yok; model çağrısı yapılmaz. Mevcut taslağa dön düğmesi önceki çalışmayı açar. Gerçek telefon/model doğrulaması bekliyor.
 
