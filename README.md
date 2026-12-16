@@ -1,4 +1,6 @@
-# POD Studio v0.65
+# POD Studio v0.66
+
+**Koleksiyon tasarım yönleri:** Botanik poster → Üç tasarım yönünü karşılaştır. Üç yerel seçenek veya açık onayla bağlı metin modelinden üç farklı kompozisyon ayarı. Yalnız hazır yön seçimi modele gider; isim/not gönderilmez. Görseller yerel çizim motorundan, gerçek görsel modeli değildir. Seçim mevcut yazıyı korur, arşiv otomatik değişmez. AI önerisi uygulanırsa tarif, arşiv ve ilan metninde beyan korunur. Canlı model ve telefon kabulü açık.
 
 **Yeni tasarım stili:** Botanik poster → Tasarım stili → Vintage botanik levha. İnce çerçeveli, özgün çizimli farklı kompozisyon; üç palet, çiçek sayısı ve kişisel yazı korunur. Aynı çizim tekil baskı, üçlü set, ilan kapağı ve arşivde kullanılır. Eski tarifler modern kemer olarak açılır. Tasarımın satıcı tarafından yaratıcı biçimde düzenlenmesi ve gerçek içeriğin önizlemesi gereklidir. Etsy uyumu veya satış garantisi değildir.
 
