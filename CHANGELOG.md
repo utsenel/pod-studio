@@ -1,3 +1,7 @@
+# v0.63 — Vintage botanik levha (16 Aralık 2026)
+
+- İkinci özgün çizim motoru: ince kenarlık, botanik etüt kompozisyonu, farklı yaprak ve çiçek geometrileri. Stil tek poster ve üçlü sete yansır; eski tariflerin modern çizimi değişmez. Stil arşiv ve yedekte korunur. Yerel Chromium çizim motoru örnekleri: 3 çiçek × 3 ölçü, 9 farklı tam boyutlu PNG. Uçtan uca CI ve gerçek telefon/model kabulü bekliyor. Sonraki: alıcının alacağı içeriğin çerçevesiz ilan galeri görseli.
+
 # v0.62 — Kalıcı botanik set arşivi (16 Aralık 2026)
 
 - Tarif ve seçili baskı ölçüsü ayrı, en fazla 50 kayıtlı set olarak mevcut atomik çalışma alanına kaydedilir. Mükerrer tarif/ölçü engellenir, arşivden açma ve onaylı silme mevcut tekil posterleri değiştirmez. JSON yedek/geri yükleme kapsamına alınır. Chromium regresyonu genişletildi; fiziksel cihaz ve canlı AI kabulü açık. Sonraki: farklı kompozisyon ve tipografi stilleri.

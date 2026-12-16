@@ -98,6 +98,33 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
  await page.waitForFunction(()=>document.querySelector('#floraInfo').innerText.includes('Kaydedildi'));
  await open();page.once('dialog',d=>d.accept());await page.click('#floraLoad');
  assert.equal(await page.inputValue('#floraName'),'Ada & Deniz');assert.equal(await page.inputValue('#floraListing'),meta);
+ // New style: actual rendering, original style compatibility, recipe persistence and full-size exports.
+ const modern=await page.locator('#floraView').evaluate(c=>c.toDataURL());
+ await page.selectOption('#floraLayout','specimen');
+ assert.notEqual(await page.locator('#floraView').evaluate(c=>c.toDataURL()),modern);
+ assert.match(await page.inputValue('#floraListing'),/Vintage/);
+ await page.selectOption('#floraLayout','classic');
+ assert.equal(await page.locator('#floraView').evaluate(c=>c.toDataURL()),modern);
+ await page.selectOption('#floraLayout','specimen');
+ if(!await page.locator('#floraSet').evaluate(e=>e.open))await page.click('#floraSet > summary');
+ await page.selectOption('#floraSetSize','1');
+ const vintagePreview=await page.locator('#floraSetView').evaluate(c=>c.toDataURL());
+ const [vintageFile]=await Promise.all([page.waitForEvent('download'),page.click('#floraSetBundle')]);
+ const vintageZip=await vintageFile.path();assert(fs.statSync(vintageZip).size<20000000);
+ execFileSync('unzip',['-t',vintageZip]);
+ const vintageEntries=execFileSync('unzip',['-Z1',vintageZip],{encoding:'utf8'}).trim().split('\n').slice(0,3);
+ assert.equal(vintageEntries.length,3);
+ const vintagePng=vintageEntries.map(name=>execFileSync('unzip',['-p',vintageZip,name],{maxBuffer:20000000}));
+ for(const b of vintagePng)assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[2700,3600]);
+ assert(!vintagePng[0].equals(vintagePng[1])&&!vintagePng[1].equals(vintagePng[2])&&!vintagePng[0].equals(vintagePng[2]));
+ await page.click('#floraSetSave');await page.waitForFunction(()=>document.querySelector('#floraSetArchiveStatus').textContent.includes('Set kaydedildi'));
+ await open();await page.click('#floraSet > summary');await page.selectOption('#floraSetSaved','1');
+ page.once('dialog',d=>d.accept());await page.click('#floraSetLoad');
+ assert.equal(await page.inputValue('#floraLayout'),'specimen');
+ assert.equal(await page.locator('#floraSetView').evaluate(c=>c.toDataURL()),vintagePreview);
+ await page.selectOption('#floraSetSaved','0');page.once('dialog',d=>d.accept());await page.click('#floraSetLoad');
+ assert.equal(await page.inputValue('#floraLayout'),'classic');
+ console.log('Vintage style: distinct output, 3 full-size PNGs, archive reload and legacy style passed');
  assert.deepEqual(errors,[]);console.log('Poster exports and saved recipe passed')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

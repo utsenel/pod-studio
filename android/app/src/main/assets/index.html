@@ -3,7 +3,7 @@
 
 #projects .listitem{flex-wrap:wrap}#projects .listitem>div:first-child{flex:1 1 100%;min-width:0;overflow-wrap:anywhere}#projects .listitem button{flex:1 1 auto}#saveStatus{order:3}
  @media(max-width:719px){.grid{grid-template-columns:minmax(0,1fr)}}.grid>.card{min-width:0}#llmSettings{scroll-margin-top:105px}#llmSettings label:not(.check){display:block;margin:10px 0;font-weight:650}#llmSettings .btn{max-width:100%}#draftTools{display:grid;gap:8px;margin:12px 0}#draftTools input,#draftTools select{width:100%;min-width:0}#projects .draft-issues{font-size:12px;line-height:1.5;margin-top:4px}.draft-ready{color:var(--accent)}.draft-pending{color:var(--warn)}
-html{scroll-padding:105px 0 90px}#llmSettings{scroll-margin-top:0}@media(max-width:380px){header .tiny{display:none}header .pill{font-size:10px;white-space:normal;max-width:105px}.hero{padding:18px}.hero h1{font-size:28px}}#flora{margin:0 0 16px;scroll-margin-top:10px}#flora>summary{display:flex;align-items:center;gap:14px;cursor:pointer;font-size:12px;color:var(--muted)}#floraMini{width:60px;flex:none;border-radius:4px}#flora small{font-size:10px;letter-spacing:.1em}#flora strong{display:block;color:var(--ink);font-size:18px;line-height:1.15;margin:5px 0}#flora strong:after{content:" ↗"}#flora[open] strong:after{content:" ↑"}#flora .garden{display:grid;gap:20px;padding:18px 0}#flora .garden>div{min-width:0}#floraView{display:block;width:auto;max-width:100%;height:auto;max-height:52vh;margin:0 auto 12px;box-shadow:0 6px 18px #38250922}#flora .btn{min-height:44px;margin:4px 0}#flora h3{margin-top:22px}#flora .row{justify-content:center}#flora details{margin-top:18px}#floraInfo{font-size:14px;color:var(--ink)}@media(min-width:740px){#flora .garden{grid-template-columns:1fr 1fr}}</style></head><body><header><div class="inner"><div class="logo"><span class="mark">P</span><div>POD Studio<div class="tiny">Kişisel mağaza asistanı · v0.62</div></div></div><span class="pill" id="mode">Yerel çalışma</span></div><p id="globalSaveStatus" class="status" role="status" style="max-width:1000px;margin:5px auto 0;font-size:11px">Depolama açılıyor…</p></header><main inert>
+html{scroll-padding:105px 0 90px}#llmSettings{scroll-margin-top:0}@media(max-width:380px){header .tiny{display:none}header .pill{font-size:10px;white-space:normal;max-width:105px}.hero{padding:18px}.hero h1{font-size:28px}}#flora{margin:0 0 16px;scroll-margin-top:10px}#flora>summary{display:flex;align-items:center;gap:14px;cursor:pointer;font-size:12px;color:var(--muted)}#floraMini{width:60px;flex:none;border-radius:4px}#flora small{font-size:10px;letter-spacing:.1em}#flora strong{display:block;color:var(--ink);font-size:18px;line-height:1.15;margin:5px 0}#flora strong:after{content:" ↗"}#flora[open] strong:after{content:" ↑"}#flora .garden{display:grid;gap:20px;padding:18px 0}#flora .garden>div{min-width:0}#floraView{display:block;width:auto;max-width:100%;height:auto;max-height:52vh;margin:0 auto 12px;box-shadow:0 6px 18px #38250922}#flora .btn{min-height:44px;margin:4px 0}#flora h3{margin-top:22px}#flora .row{justify-content:center}#flora details{margin-top:18px}#floraInfo{font-size:14px;color:var(--ink)}@media(min-width:740px){#flora .garden{grid-template-columns:1fr 1fr}}</style></head><body><header><div class="inner"><div class="logo"><span class="mark">P</span><div>POD Studio<div class="tiny">Kişisel mağaza asistanı · v0.63</div></div></div><span class="pill" id="mode">Yerel çalışma</span></div><p id="globalSaveStatus" class="status" role="status" style="max-width:1000px;margin:5px auto 0;font-size:11px">Depolama açılıyor…</p></header><main inert>
 <section class="page active" id="home"><details id="flora" class="card">
 <summary><canvas width="126" height="168" id="floraMini" aria-hidden="true"></canvas><span><small>DİJİTAL BASKI KOLEKSİYONU</small><strong>Botanik poster tasarla</strong>3 ölçü · İlan kapağı · API gerekmez</span></summary>
 <div class="garden">
@@ -12,7 +12,7 @@ html{scroll-padding:105px 0 90px}#llmSettings{scroll-margin-top:0}@media(max-wid
 <div><h2>Kendi koleksiyonun</h2>
 <label class="field">Başlık<input id="floraName" placeholder="Örn. Ada & Deniz" maxlength="36"></label>
 <label class="field">Kısa not veya tarih<input id="floraDate" placeholder="Örn. 14 · 06 · 2026" maxlength="44"></label>
-<label class="field">Çiçek<select id="floraFlower"><option value="0">Gelincik</option><option value="1">Papatya</option><option value="2">Kozmos</option></select></label>
+<label class="field">Tasarım stili<select id="floraLayout"><option value="classic">Modern kemer</option><option value="specimen">Vintage botanik levha</option></select></label><label class="field">Çiçek<select id="floraFlower"><option value="0">Gelincik</option><option value="1">Papatya</option><option value="2">Kozmos</option></select></label>
 <label class="field">Renkler<select id="floraColor"><option value="0">Kiremit ve adaçayı</option><option value="1">Gece mavisi ve safran</option><option value="2">Gül ve mürdüm</option></select></label>
 <label class="field">Çiçek sayısı<select id="floraCount"><option>5</option><option>3</option><option>7</option></select></label>
 <button class="btn" id="floraMix">Yeni aranjman</button> <button class="btn" id="floraLoad" hidden>Seçili taslağı aç</button>
@@ -1216,7 +1216,8 @@ llmHint();
 // Botanical prints. Each ratio is composed directly at its final pixel size.
 function cleanFlora(v){
  if(!v||typeof v.name!=='string'||v.name.length>36||typeof v.note!=='string'||v.note.length>44||/[\x00-\x1f]/.test(v.name+v.note)||![3,5,7].includes(v.count)||![0,1,2].includes(v.color)||![0,1,2].includes(v.flower)||!Number.isInteger(v.seed)||v.seed<0||v.seed>9999)throw Error('Poster ayarlarını kontrol et.');
- return {name:v.name,note:v.note,count:v.count,color:v.color,flower:v.flower,seed:v.seed};
+ if(v.layout!==undefined&&!['classic','specimen'].includes(v.layout))throw Error('Geçersiz poster stili.');
+ return {name:v.name,note:v.note,count:v.count,color:v.color,flower:v.flower,seed:v.seed,...(v.layout==='specimen'?{layout:'specimen'}:{})};
 }
 // Bounded recipe-only archive, part of the existing atomic workspace snapshot.
 function cleanFloraSets(raw){
@@ -1234,7 +1235,7 @@ function renderFloraSets(){
  const select=$('floraSetSaved');if(!select)return;
  const old=select.value,rows=data.floraSets||[];
  select.replaceChildren(new Option(rows.length?'Bir set seç':'Henüz set yok',''));
- rows.forEach(({recipe:v,index},i)=>select.append(new Option((v.name||'Botanik set')+' · '+['Kiremit','Gece mavisi','Gül'][v.color]+' · '+['8 × 12','9 × 12','8 × 10'][index]+' · #'+(v.seed+1),String(i))));
+ rows.forEach(({recipe:v,index},i)=>select.append(new Option((v.name||'Botanik set')+(v.layout==='specimen'?' · Vintage':' · Modern')+' · '+['Kiremit','Gece mavisi','Gül'][v.color]+' · '+['8 × 12','9 × 12','8 × 10'][index]+' · #'+(v.seed+1),String(i))));
  select.value=rows[Number(old)]&&old!==''?old:'';
  $('floraSetLoad').disabled=$('floraSetDelete').disabled=select.value==='';
 }
@@ -1243,7 +1244,42 @@ const floraPalettes=[
  ['#102e40','#1d4655','#f8e4b2','#83ada1','#ec9530','#ffc869','#ec6436'],
  ['#f8e6df','#ebcac5','#4b2338','#856174','#a42f53','#e67482','#e5a24d']
 ];
+function floraSpecimen(v,w,h){
+ const out=document.createElement('canvas');out.width=w;out.height=h;
+ const c=out.getContext('2d'),H=1000*h/w;
+ const [paper,ink,leaf,petal,light]=[['#f9f2e5','#39463b','#758367','#ad4a35','#df8c70'],['#eaece6','#243d49','#668a87','#c48b39','#edc888'],['#fbede7','#563c43','#828e70','#a54d68','#dc91a3']][v.color];
+ c.scale(w/1000,w/1000);c.fillStyle=paper;c.fillRect(0,0,1000,H);
+ c.strokeStyle=ink;c.lineWidth=1.6;c.strokeRect(54,54,892,H-108);
+ c.textAlign='center';c.fillStyle=ink;c.font='19px sans-serif';c.fillText('B O T A N I C A L   S T U D Y',500,109,780);
+ const top=185,bottom=H-250,span=bottom-top;
+ let seed=v.seed+401;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+ const pts=[[500,.13],[265,.35],[735,.35],[380,.48],[620,.52],[205,.63],[795,.63]];
+ const blooms=pts.slice(0,v.count).map(([x,y],i)=>[x+(rand()-.5)*42,top+span*y+(rand()-.5)*25,i===0?94:i<3?78:55]);
+ c.lineCap='round';
+ for(const [i,[x,y]] of blooms.entries()){
+  const bx=500+(i-(v.count-1)/2)*28,cy=(y+bottom)/2,cx=x+(rand()-.5)*90;
+  c.beginPath();c.moveTo(bx,bottom);c.quadraticCurveTo(cx,cy,x,y);c.strokeStyle=ink;c.lineWidth=4;c.stroke();
+  for(let j=0;j<3;j++){
+   const t=.2+j*.19,z=1-t,px=z*z*bx+2*t*z*cx+t*t*x,py=z*z*bottom+2*t*z*cy+t*t*y,side=j%2?1:-1;
+   c.save();c.translate(px,py);c.rotate(side*(.75+rand()*.35));c.fillStyle=leaf;
+   c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-30,-36,-25,-76,8,-106);c.bezierCurveTo(40,-57,24,-18,0,0);c.fill();
+   c.beginPath();c.moveTo(0,0);c.lineTo(8,-94);c.strokeStyle=paper;c.lineWidth=1.4;c.stroke();c.restore();
+  }
+ }
+ for(const [x,y,r] of blooms){
+  c.save();c.translate(x,y);c.rotate(rand()*Math.PI);const n=[5,14,8][v.flower],b=[.58,.16,.31][v.flower];
+  for(let j=0;j<n;j++){
+   c.rotate(Math.PI*2/n);c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-r*b,-r*.34,-r*b,-r,r*.08,-r);c.bezierCurveTo(r*b,-r,r*b,-r*.35,0,0);c.fillStyle=j%3?petal:light;c.fill();
+   c.strokeStyle=ink;c.lineWidth=.9;c.stroke();
+  }
+  c.beginPath();c.arc(0,0,r*.21,0,Math.PI*2);c.fillStyle=ink;c.fill();c.restore();
+ }
+ c.fillStyle=ink;c.textAlign='center';c.font='italic 60px Georgia,serif';c.fillText(v.name||['Poppy','Daisy','Cosmos'][v.flower],500,H-158,790);
+ if(v.note){c.font='26px Georgia,serif';c.fillText(v.note,500,H-110,790)}
+ return out;
+}
 function floraCanvas(v,w,h){
+ if(v.layout==='specimen')return floraSpecimen(v,w,h);
  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
  const c=canvas.getContext('2d'),[paper,arch,ink,leaf,petal,light,gold]=floraPalettes[v.color];
  const tau=Math.PI*2,H=1000*h/w;
@@ -1347,19 +1383,19 @@ function floraSetGallery(v,index,size=2400){
 }
 function floraSetText(v,index){
  const [w,h,label]=floraSizes[index],tone=['Terracotta','Midnight Blue','Rose'][v.color];
- return tone+' Botanical Wall Art Set of 3, Poppy Daisy Cosmos Printable, '+label+' Inches Each\n\nThree coordinating botanical illustrations in one color palette. '+(v.name||v.note?'Fixed lettering as shown. ':'')+'Three PNG files, each '+w+' x '+h+' pixels, for '+label+' inch portrait prints at 300 pixels per inch. Digital download only; no physical items or frames included. Print at the listed size without cropping. Colors may vary by screen and printer.\n\nbotanical wall art, set of three prints, floral wall decor, poppy print, daisy print, cosmos flower, printable wall art, digital download, cottage wall decor, flower wall art, gallery wall set, nature wall art, botanical trio';
+ return tone+(v.layout==='specimen'?' Vintage':'')+' Botanical Wall Art Set of 3, Poppy Daisy Cosmos Printable, '+label+' Inches Each\n\nThree coordinating botanical illustrations in one color palette. '+(v.name||v.note?'Fixed lettering as shown. ':'')+'Three PNG files, each '+w+' x '+h+' pixels, for '+label+' inch portrait prints at 300 pixels per inch. Digital download only; no physical items or frames included. Print at the listed size without cropping. Colors may vary by screen and printer.\n\nbotanical wall art, set of three prints, floral wall decor, poppy print, daisy print, cosmos flower, printable wall art, digital download, cottage wall decor, flower wall art, gallery wall set, nature wall art, botanical trio';
 }
 
 function floraText(v){
  const flower=['Poppy','Daisy','Cosmos'][v.flower],tone=['Terracotta','Midnight Blue','Rose'][v.color];
- return {title:tone+' '+flower+' Wall Art, Botanical Bouquet Printable, Three Digital Print Sizes',
+ return {title:tone+(v.layout==='specimen'?' Vintage':'')+' '+flower+' Wall Art, Botanical Bouquet Printable, Three Digital Print Sizes',
  description:'A '+tone.toLowerCase()+' botanical print featuring '+v.count+' '+flower.toLowerCase()+' blooms. '+(v.name||v.note?'Lettering is fixed as shown in the preview. ':'')+'Digital download only. No physical item or frame is included.\n\nThree portrait PNG files, sized for 300 pixels per inch at the following dimensions:\n'+floraSizes.map(([w,h,l])=>l+' inches ('+w+' x '+h+' pixels)').join('\n')+'\n\nChoose the file matching your frame and print at the listed size without cropping. Colors may vary by screen, paper and printer.',
  tags:[flower.toLowerCase()+' wall art',tone.toLowerCase()+' decor','botanical print','flower bouquet','printable wall art','digital download','floral illustration','cottage wall decor','wildflower print','garden lover gift','kitchen wall art','bedroom printable','portrait wall art'].join(', ')};
 }
 (()=>{
  const field=id=>$('flora'+id),panel=$('flora');
  let seed=0,scene=false,busy=false;
- const read=()=>cleanFlora({name:field('Name').value.trim(),note:field('Date').value.trim(),flower:+field('Flower').value,color:+field('Color').value,count:+field('Count').value,seed});
+ const read=()=>cleanFlora({name:field('Name').value.trim(),note:field('Date').value.trim(),flower:+field('Flower').value,color:+field('Color').value,count:+field('Count').value,seed,layout:field('Layout').value});
  function paint(){
   const v=read(),meta=floraText(v);
   const art=floraCanvas(v,720,960);
@@ -1380,7 +1416,7 @@ function floraText(v){
  field('SetCopy').onclick=()=>copy(field('SetListing').value);
  function loadDesign(v){
   for(const [id,k] of Object.entries({Name:'name',Date:'note',Flower:'flower',Color:'color',Count:'count'}))field(id).value=v[k];
-  seed=v.seed;paint()
+  seed=v.seed;field('Layout').value=v.layout||'classic';paint()
  }
  panel.addEventListener('toggle',()=>{if(panel.open){field('Load').hidden=!current().flora;panel.scrollIntoView({block:'start'})}});
  field('SetSaved').onchange=()=>{field('SetLoad').disabled=field('SetDelete').disabled=field('SetSaved').value===''};
@@ -1408,7 +1444,7 @@ function floraText(v){
   field('Info').textContent=field('SetArchiveStatus').textContent;
  });
  field('Load').onclick=()=>{if(current().flora&&confirm('Editördeki ayarlar seçili taslakla değiştirilsin mi?'))loadDesign(current().flora)};
- for(const id of ['Name','Date','Flower','Color','Count'])field(id).oninput=paint;
+ for(const id of ['Name','Date','Flower','Color','Count','Layout'])field(id).oninput=paint;
  field('Mix').onclick=()=>{seed=(seed+1)%10000;paint()};
  field('Flat').onclick=()=>{scene=false;paint()};
  field('Scene').onclick=()=>{scene=true;paint()};
@@ -1465,25 +1501,25 @@ async function floraBundle(v,setIndex=null){
 }
 field('Bundle').onclick=()=>run(async v=>{
  const pack=await floraBundle(v);
- await download(pack,'Botanical-'+['Poppy','Daisy','Cosmos'][v.flower]+'-'+v.color+'-'+v.seed+'.zip');
+ await download(pack,'Botanical-'+(v.layout==='specimen'?'vintage-':'')+['Poppy','Daisy','Cosmos'][v.flower]+'-'+v.color+'-'+v.seed+'.zip');
  field('Info').textContent='Alıcı paketi hazır · '+(pack.size/1000000).toFixed(1)+' MB. Kaydı cihazında kontrol et.';
 });
 
  field('SetBundle').onclick=()=>run(async v=>{
   const i=Number(field('SetSize').value),pack=await floraBundle(v,i);
-  await download(pack,'Botanical-trio-'+floraSizes[i][0]+'x'+floraSizes[i][1]+'.zip');
+  await download(pack,'Botanical-trio-'+(v.layout==='specimen'?'vintage-':'')+floraSizes[i][0]+'x'+floraSizes[i][1]+'.zip');
   field('SetStatus').textContent='3 farklı baskı ve kılavuz · '+(pack.size/1000000).toFixed(1)+' MB. Kaydı cihazında kontrol et.';
  });
  field('SetCover').onclick=()=>run(async v=>{
   const i=Number(field('SetSize').value),art=floraSetGallery(v,i);
-  try{await download(await png(art),'Botanical-trio-'+floraSizes[i][0]+'x'+floraSizes[i][1]+'-listing.png');field('SetStatus').textContent='2400 × 2400 px ilan kapağı hazır.'}
+  try{await download(await png(art),'Botanical-trio-'+(v.layout==='specimen'?'vintage-':'')+floraSizes[i][0]+'x'+floraSizes[i][1]+'-listing.png');field('SetStatus').textContent='2400 × 2400 px ilan kapağı hazır.'}
   finally{art.width=1}
  });
  function exportFile(kind,i){
   return run(async v=>{
    const [w,h]=floraSizes[i||0];
    const art=kind==='print'?floraCanvas(v,w,h):floraGallery(v,kind==='sizes');
-   const name='Botanical-'+['Poppy','Daisy','Cosmos'][v.flower]+'-'+v.color+'-'+v.seed+'-'+(kind==='print'?w+'x'+h:'listing-'+kind)+'.png';
+   const name='Botanical-'+(v.layout==='specimen'?'vintage-':'')+['Poppy','Daisy','Cosmos'][v.flower]+'-'+v.color+'-'+v.seed+'-'+(kind==='print'?w+'x'+h:'listing-'+kind)+'.png';
    try{const b=await png(art);await download(b,name);field('Info').textContent='PNG hazır · '+art.width+' × '+art.height+' px. Kaydı cihazında kontrol et.'}
    finally{art.width=1}
   })
