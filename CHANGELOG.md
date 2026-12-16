@@ -1,3 +1,7 @@
+# v0.64 — Üçlü set ilan galerisi (16 Aralık 2026)
+
+- Üçlü kapak yanında her baskı için ayrı, seçili ölçü ve tarifle eşleşen 2400 × 2400 px temsili detay görseli. Alıcı ZIP ve arşiv değişmez. Chromium regresyonu: üç detay, ölçü değişimi ve ZIP bütünlüğü. Gerçek telefon/canlı AI doğrulaması açık. Sonraki: kişisel sipariş provası.
+
 # v0.63 — Vintage botanik levha (16 Aralık 2026)
 
 - İkinci özgün çizim motoru: ince kenarlık, botanik etüt kompozisyonu, farklı yaprak ve çiçek geometrileri. Stil tek poster ve üçlü sete yansır; eski tariflerin modern çizimi değişmez. Stil arşiv ve yedekte korunur. Yerel Chromium çizim motoru örnekleri: 3 çiçek × 3 ölçü, 9 farklı tam boyutlu PNG. Uçtan uca CI ve gerçek telefon/model kabulü bekliyor. Sonraki: alıcının alacağı içeriğin çerçevesiz ilan galeri görseli.
