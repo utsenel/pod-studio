@@ -1,3 +1,7 @@
+# v0.56 — Özel HTTPS model bağlantısından ürüne dönüş (16 Aralık 2026)
+
+- Grafik/ilan üretiminde sağlayıcı bulunmazsa ayarlara yönlendirme artık aynı ürüne bağlı dönüş düğmesini gösterir; model listesi boşken de görünür. Dönüş kendi başına model çağrısı başlatmaz; değişen taslak önceki iş olarak açılmaz. Sekiz sentetik senaryo ve iki JS ayrıştırma kontrolü geçti. Android kaynak üretildi. CI ve gerçek cihaz/model kabulü bekliyor.
+
 # v0.55 — Mobil bağlantıdan aynı ürüne dönüş (16 Aralık 2026)
 
 - Grafik veya ilan içinden Android bağlantısını açan kullanıcı, model testi yanında aynı işe dönen tek düğme görür. Taslak değişmişse eski işe geçilmez; dönüş tek kullanımlı ve model çağrısı yapmaz. Sentetik kontrol başarılı; Chromium regresyonu eklendi, CI ve canlı cihaz/model kabulü bekleniyor. Uygulama ve önbellek metadata eşitlendi.

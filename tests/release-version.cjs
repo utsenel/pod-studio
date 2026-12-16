@@ -54,3 +54,19 @@ test('specific native product return is one-shot, preserves the task and refuses
   if(changed)active={id:2};button.onclick();assert.equal(button.hidden,true);assert.deepEqual(opened,changed?[]:[kind]);assert.equal(messages.length,changed?1:0);button.onclick();assert.deepEqual(opened,changed?[]:[kind]);
  }
 });
+
+test('connection recovery offers a return even before a provider is configured',()=>{
+ const html=read('index.html'),start=html.indexOf('function directModel('),end=html.indexOf('function hideDirectArt',start);
+ assert.ok(start>=0&&end>start);
+ for(const kind of ['Art','Seo'])for(const native of [false,true])for(const ready of [false,true]){
+  const project={id:1},status={},calls=[],option={value:'openrouter',dataset:{model:'fixture'},textContent:'Fixture'};
+  const nodes={llmProvider:{selectedOptions:ready?[option]:[]},llmSettings:{scrollIntoView:()=>calls.push('scroll')}};
+  const model=new Function('$','llmReady','nativeLlm','llmEligible','llmStatus','offerProductResume','go',html.slice(start,end)+';return directModel')(id=>nodes[id],ready,native,!native,m=>calls.push('status'),(k,p)=>{assert.equal(k,kind);assert.equal(p,project);calls.push('resume')},p=>{assert.equal(p,'connect');calls.push('go')});
+  const result=model(status,kind,project);
+  if(ready){assert.deepEqual(result,{provider:'openrouter',model:'fixture',label:'Fixture'});assert.deepEqual(calls,[])}
+  else{assert.equal(result,null);assert.deepEqual(calls,['status','resume','go','scroll']);assert.ok(status.textContent)}
+ }
+ assert.match(html,/<\/div><\/div><button class="btn primary" id="llmResumeProduct" type="button" hidden><\/button><label>Görev/);
+ assert.ok(html.includes("directModel(status,'Art',source)"));
+ assert.ok(html.includes("directModel(status,'Seo',target)"));
+});
