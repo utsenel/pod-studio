@@ -60,6 +60,29 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
  const [cover]=await Promise.all([page.waitForEvent('download'),page.click('#floraSetCover')]);
  const cb=fs.readFileSync(await cover.path());assert.deepEqual([cb.readUInt32BE(16),cb.readUInt32BE(20)],[2400,2400]);
  if(process.env.PREVIEW)await cover.saveAs('triptych.png');
+ const galleryShots=[];
+ for(let slot=0;slot<3;slot++){
+  await page.selectOption('#floraSetGalleryChoice',String(slot));
+  assert.match(await page.locator('#floraSetView').getAttribute('aria-label'),new RegExp(['Daisy','Cosmos','Poppy'][slot]));
+  galleryShots.push(await page.locator('#floraSetView').evaluate(c=>c.toDataURL()));
+  assert(await page.locator('#floraSetDetailDownload').isVisible());
+  const [detail]=await Promise.all([page.waitForEvent('download'),page.click('#floraSetDetailDownload')]);
+  const bytes=fs.readFileSync(await detail.path());
+  assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[2400,2400]);
+  assert(bytes.length>10000&&bytes.length<20000000);
+  assert.match(detail.suggestedFilename(),new RegExp('detail-'+(slot+1)+'-'+['Daisy','Cosmos','Poppy'][slot]));
+  if(process.env.PREVIEW)await detail.saveAs('gallery-detail-'+slot+'.png');
+ }
+ assert.equal(new Set(galleryShots).size,3);
+ const detailBefore=galleryShots[2];await page.selectOption('#floraSetSize','0');
+ assert.notEqual(await page.locator('#floraSetView').evaluate(c=>c.toDataURL()),detailBefore);
+ await page.selectOption('#floraSetSize','2');
+ assert.equal(await page.locator('#floraSetView').evaluate(c=>c.toDataURL()),detailBefore);
+ await page.selectOption('#floraSetGalleryChoice','all');
+ assert(await page.locator('#floraSetDetailDownload').isHidden());
+ const [afterGallery]=await Promise.all([page.waitForEvent('download'),page.click('#floraSetBundle')]);
+ assert(fs.readFileSync(await afterGallery.path()).equals(fs.readFileSync(setZip)));
+ console.log('Gallery: three distinct 2400px detail files, exact slot labels, size switch, buyer ZIP unchanged passed');
  assert.equal(await page.inputValue('#floraListing'),meta);
  const preview=await page.locator('#floraSetView').evaluate(c=>c.toDataURL());
  await page.click('#floraSetSave');
