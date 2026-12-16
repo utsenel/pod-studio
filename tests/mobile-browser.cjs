@@ -49,7 +49,12 @@ async function main(){
  const nav=id=>p.locator('.nav [data-go="'+id+'"]').click();
  const saved=()=>p.waitForFunction(()=>document.querySelector('#globalSaveStatus').textContent.includes('IndexedDB'));
  await p.goto(address);await saved();await p.waitForFunction(()=>!!navigator.serviceWorker.controller);assert.equal(await p.locator('#installAddress').inputValue(),address);assert.equal(await p.locator('#updateStatus').textContent(),'Sürüm v'+version+' · Henüz kontrol edilmedi.');
- assert.equal(await p.locator('#verifiedApk').getAttribute('href'),'https://github.com/utsenel/pod-studio/actions/runs/49652512459/artifacts/16931742716');assert.equal(await p.locator('#verifiedApk').isVisible(),Date.now()<Date.parse('2026-12-22T21:34:02Z'));
+ // The expected URL and expiration come from the verified main artifact, not from the tested DOM.
+ const verifiedApkUrl='https://github.com/utsenel/pod-studio/actions/runs/49685235535/artifacts/16946959610',verifiedApkExpiry='2026-12-23T00:39:36Z';
+ assert.equal(await p.locator('#verifiedApk').getAttribute('href'),verifiedApkUrl);assert.equal(await p.locator('#verifiedApk').isVisible(),Date.now()<Date.parse(verifiedApkExpiry));
+ assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(verifiedApkUrl),'README APK link is stale');
+ assert.ok(fs.readFileSync(path.join(root,'android/app/src/main/assets/index.html'),'utf8').includes(verifiedApkUrl),'Android APK link is stale');
+ assert.match(await p.locator('#verifiedApkNote').textContent(),/v0\.55 \(main, 1e13758\)/);
  await nav('research');
  const observations=[{word:'Garden gift',searches:100,competition:20,source:'marketplace',scope:'US',date:'2026-10-31'},{word:'Garden gift',searches:300,competition:30,source:'marketplace',scope:'US',date:'2026-11-30'},{word:'Flower gift',searches:500,competition:100,source:'marketplace',scope:'US',date:'2026-11-30'}];
  p.once('dialog',d=>d.accept());await p.locator('#kwImport').setInputFiles({name:'research.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:'pod-studio-research-v1',observations}))});await p.waitForFunction(()=>document.querySelector('#kwSummary').textContent.includes('2 / 2'));await saved();
