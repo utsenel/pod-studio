@@ -88,7 +88,7 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
  // Restore the archive with the existing atomic backup operation.
  page.once('dialog',d=>d.accept());await page.locator('#restore').setInputFiles({name:'archive.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(archive))});
  await page.waitForFunction(()=>document.querySelector('#floraSetSaved').options.length===2);
- await page.click('#floraSet > summary');await page.selectOption('#floraSetSaved','0');
+ if(!await page.locator('#floraSet').evaluate(e=>e.open))await page.click('#floraSet > summary');await page.selectOption('#floraSetSaved','0');
  page.once('dialog',d=>d.accept());await page.click('#floraSetLoad');
  assert.equal(await page.inputValue('#floraListing'),meta);
  assert.equal(await page.inputValue('#floraSetListing'),setMeta);
