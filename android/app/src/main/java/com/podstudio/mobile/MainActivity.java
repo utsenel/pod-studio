@@ -22,7 +22,7 @@ public final class MainActivity extends Activity {
     private static final String START = ORIGIN + "/assets/index.html";
     private static final int PICK = 40, SAVE = 41;
     private static final long MAX_BYTES = 128L * 1024 * 1024;
-    private static final Set<String> MIME = Set.of("image/png", "application/json", "text/plain");
+    private static final Set<String> MIME = Set.of("application/zip", "image/png", "application/json", "text/plain");
     private WebView web;
     private MobileLlm mobileLlm;
     private ValueCallback<Uri[]> picker;

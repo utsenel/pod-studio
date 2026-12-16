@@ -27,6 +27,7 @@ on:
       - 'tests/llm-design.cjs'
       - 'tests/vector-art.cjs'
       - 'tests/mobile-browser.cjs'
+      - 'tests/flora.cjs'
       - 'tests/live-llm-browser.cjs'
       - 'tests/release-version.cjs'
       - 'tests/private-pwa.cjs'
@@ -58,6 +59,7 @@ jobs:
           npx playwright install --with-deps chromium
           node tests/mobile-browser.cjs
           node tests/live-llm-browser.cjs
+          node tests/flora.cjs
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
