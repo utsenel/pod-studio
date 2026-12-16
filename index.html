@@ -3,7 +3,7 @@
 
 #projects .listitem{flex-wrap:wrap}#projects .listitem>div:first-child{flex:1 1 100%;min-width:0;overflow-wrap:anywhere}#projects .listitem button{flex:1 1 auto}#saveStatus{order:3}
  @media(max-width:719px){.grid{grid-template-columns:minmax(0,1fr)}}.grid>.card{min-width:0}#llmSettings{scroll-margin-top:105px}#llmSettings label:not(.check){display:block;margin:10px 0;font-weight:650}#llmSettings .btn{max-width:100%}#draftTools{display:grid;gap:8px;margin:12px 0}#draftTools input,#draftTools select{width:100%;min-width:0}#projects .draft-issues{font-size:12px;line-height:1.5;margin-top:4px}.draft-ready{color:var(--accent)}.draft-pending{color:var(--warn)}
-html{scroll-padding:105px 0 90px}#llmSettings{scroll-margin-top:0}@media(max-width:380px){header .tiny{display:none}header .pill{font-size:10px;white-space:normal;max-width:105px}.hero{padding:18px}.hero h1{font-size:28px}}#flora{margin:0 0 16px;scroll-margin-top:10px}#flora>summary{display:flex;align-items:center;gap:14px;cursor:pointer;font-size:12px;color:var(--muted)}#floraMini{width:60px;flex:none;border-radius:4px}#flora small{font-size:10px;letter-spacing:.1em}#flora strong{display:block;color:var(--ink);font-size:18px;line-height:1.15;margin:5px 0}#flora strong:after{content:" ↗"}#flora[open] strong:after{content:" ↑"}#flora .garden{display:grid;gap:20px;padding:18px 0}#flora .garden>div{min-width:0}#floraView{display:block;width:auto;max-width:100%;height:auto;max-height:52vh;margin:0 auto 12px;box-shadow:0 6px 18px #38250922}#flora .btn{min-height:44px;margin:4px 0}#flora h3{margin-top:22px}#flora .row{justify-content:center}#flora details{margin-top:18px}#floraInfo{font-size:14px;color:var(--ink)}@media(min-width:740px){#flora .garden{grid-template-columns:1fr 1fr}}</style></head><body><header><div class="inner"><div class="logo"><span class="mark">P</span><div>POD Studio<div class="tiny">Kişisel mağaza asistanı · v0.64</div></div></div><span class="pill" id="mode">Yerel çalışma</span></div><p id="globalSaveStatus" class="status" role="status" style="max-width:1000px;margin:5px auto 0;font-size:11px">Depolama açılıyor…</p></header><main inert>
+html{scroll-padding:105px 0 90px}#llmSettings{scroll-margin-top:0}@media(max-width:380px){header .tiny{display:none}header .pill{font-size:10px;white-space:normal;max-width:105px}.hero{padding:18px}.hero h1{font-size:28px}}#flora{margin:0 0 16px;scroll-margin-top:10px}#flora>summary{display:flex;align-items:center;gap:14px;cursor:pointer;font-size:12px;color:var(--muted)}#floraMini{width:60px;flex:none;border-radius:4px}#flora small{font-size:10px;letter-spacing:.1em}#flora strong{display:block;color:var(--ink);font-size:18px;line-height:1.15;margin:5px 0}#flora strong:after{content:" ↗"}#flora[open] strong:after{content:" ↑"}#flora .garden{display:grid;gap:20px;padding:18px 0}#flora .garden>div{min-width:0}#floraView{display:block;width:auto;max-width:100%;height:auto;max-height:52vh;margin:0 auto 12px;box-shadow:0 6px 18px #38250922}#flora .btn{min-height:44px;margin:4px 0}#flora h3{margin-top:22px}#flora .row{justify-content:center}#flora details{margin-top:18px}#floraInfo{font-size:14px;color:var(--ink)}@media(min-width:740px){#flora .garden{grid-template-columns:1fr 1fr}}</style></head><body><header><div class="inner"><div class="logo"><span class="mark">P</span><div>POD Studio<div class="tiny">Kişisel mağaza asistanı · v0.65</div></div></div><span class="pill" id="mode">Yerel çalışma</span></div><p id="globalSaveStatus" class="status" role="status" style="max-width:1000px;margin:5px auto 0;font-size:11px">Depolama açılıyor…</p></header><main inert>
 <section class="page active" id="home"><details id="flora" class="card">
 <summary><canvas width="126" height="168" id="floraMini" aria-hidden="true"></canvas><span><small>DİJİTAL BASKI KOLEKSİYONU</small><strong>Botanik poster tasarla</strong>3 ölçü · İlan kapağı · API gerekmez</span></summary>
 <div class="garden">
@@ -20,6 +20,7 @@ html{scroll-padding:105px 0 90px}#llmSettings{scroll-margin-top:0}@media(max-wid
 <button class="btn primary full" id="floraSave">Yeni ürün taslağına kaydet</button>
 <p id="floraInfo" role="status"></p></div></div>
 <details id="floraSet" class="notice"><summary>Üçlü duvar seti oluştur</summary><p>Seçtiğin renk, yazı ve aranjmandan uyumlu üç farklı çiçek baskısı. Aşağıdaki ölçü paketteki üç baskı için de geçerlidir.</p><label class="field">Her baskının ölçüsü<select id="floraSetSize"><option value="0">8 × 12 inç</option><option value="1" selected>9 × 12 inç</option><option value="2">8 × 10 inç</option></select></label><label class="field">İlan galerisi<select id="floraSetGalleryChoice"><option value="all">Üçlü set kapağı</option><option value="0">Baskı 1 · detay</option><option value="1">Baskı 2 · detay</option><option value="2">Baskı 3 · detay</option></select></label><canvas id="floraSetView" width="720" height="720" style="display:block;width:100%;height:auto;max-width:480px;margin:auto" aria-label="Üçlü setin temsili çerçeveli önizlemesi"></canvas><p class="muted">Paket: seçili ölçüde 3 ayrı PNG ve baskı kılavuzu. Diğer ölçüleri ayrı paket olarak indir. İlan kapağı alıcı paketine girmez.</p><div class="row"><button type="button" class="btn primary" id="floraSetBundle">Üçlü set ZIP indir</button><button type="button" class="btn" id="floraSetCover">Set kapağını indir</button><button type="button" class="btn" id="floraSetDetailDownload" hidden>Seçili detay görselini indir</button></div><label class="field">İngilizce set ilanı<textarea readonly id="floraSetListing" rows="6"></textarea></label><button type="button" class="btn" id="floraSetCopy">Set ilanını kopyala</button><p id="floraSetStatus" role="status" class="status"></p><h3>Set arşivi</h3><p class="muted">Renk, yazı, çiçek, aranjman ve baskı ölçüsü bu cihazda saklanır; PNG dosyaları gerektiğinde yeniden çizilir. Tek poster taslakların değişmez.</p><button type="button" class="btn primary full" id="floraSetSave">Seti arşive kaydet</button><label class="field">Kayıtlı setler<select id="floraSetSaved"><option value="">Henüz set yok</option></select></label><div class="row"><button class="btn" type="button" id="floraSetLoad" disabled>Seti aç</button><button class="btn danger" type="button" id="floraSetDelete" disabled>Kaydı sil</button></div><p class="status" id="floraSetArchiveStatus" role="status"></p><p class="muted">Setler genel JSON yedeğine dahildir. Alıcı ZIP ve ilan görselini ayrıca indir. Yalnız seçilen ölçüye uygun ilan metnini kullan.</p></details>
+<details id="floraProof" class="notice"><summary>Kişiye özel sipariş provası</summary><p>Mevcut desenin bir kopyasını alıcı için kişiselleştir. Bu alan yalnız cihaz belleğinde kalır; taslak, arşiv ve ilan değişmez. Etsy'de siparişe özel dijital ürün olarak ayrı yönet.</p><label class="field">Alıcının baskıda istediği isim<input id="floraProofName" maxlength="36" autocomplete="off"></label><label class="field">İsteğe bağlı not / tarih<input id="floraProofNote" maxlength="44" autocomplete="off"></label><label class="field">Teslim ölçüsü<select id="floraProofSize"><option value="0">8 × 12 inç</option><option value="1" selected>9 × 12 inç</option><option value="2">8 × 10 inç</option></select></label><canvas id="floraProofView" width="720" height="720" style="display:block;width:100%;height:auto;max-width:480px;margin:auto" aria-label="Filigranlı kişiye özel baskı provası"></canvas><p class="muted">Prova yalnız inceleme içindir. Alıcıya nihai dosya yerine gönderme. Nihai PNG aynı desen ve ölçüde, filigransız çıkar.</p><button class="btn" type="button" id="floraProofDownload" disabled>Filigranlı prova indir</button><label class="check"><input type="checkbox" id="floraProofApproved" disabled> İsim, not, ölçü ve kompozisyonu alıcıyla doğruladım.</label><button class="btn primary" type="button" id="floraProofFinal" disabled>Nihai baskıyı indir</button><p id="floraProofStatus" class="status" role="status"></p><button class="btn" type="button" id="floraProofClear">Kişisel bilgileri temizle</button></details>
 <h3>Alıcıya verilecek PNG dosyaları</h3>
 <p>300 piksel/inç için hazırlanan üç ayrı baskı. İndirdikten sonra dosyaları kontrol et.</p>
 <button class="btn primary full" id="floraBundle">Alıcı paketini indir · ZIP</button><p class="muted">3 PNG ve İngilizce baskı kılavuzu. İstersen dosyaları ayrı indir.</p><div class="row" id="floraSizes"></div>
@@ -1361,6 +1362,23 @@ function floraGallery(v,guide=false,size=2400){
 }
 const floraSizes=[[2400,3600,'8 × 12'],[2700,3600,'9 × 12'],[2400,3000,'8 × 10']];
 
+// Local made-to-order proof: independent copy, never included in listing or archive.
+function floraOrderRecipe(base,name,note,index){
+ if(typeof name!=='string'||!name.trim()||!Number.isInteger(index)||!floraSizes[index])throw Error('İsim ve geçerli baskı ölçüsü gerekli.');
+ return {recipe:cleanFlora({...base,name:name.trim(),note:note.trim()}),index};
+}
+function floraOrderProof(order,size=1200){
+ const [w,h,label]=floraSizes[order.index],out=document.createElement('canvas');out.width=out.height=size;
+ const c=out.getContext('2d');c.scale(size/1200,size/1200);
+ c.fillStyle='#e9e7e0';c.fillRect(0,0,1200,1200);
+ const fh=960,fw=fh*w/h,x=(1200-fw)/2,y=100;
+ const art=floraCanvas(order.recipe,Math.round(fw*size/1200),Math.round(fh*size/1200));
+ c.drawImage(art,x,y,fw,fh);art.width=1;art.height=1;
+ c.save();c.beginPath();c.rect(x,y,fw,fh);c.clip();c.translate(600,580);c.rotate(-Math.PI/7);
+ c.fillStyle='rgba(255,255,255,.78)';c.fillRect(-800,-34,1600,68);c.fillStyle='#293b32';c.textAlign='center';c.font='bold 36px sans-serif';c.fillText('PROOF / NOT FOR PRINT',0,12);c.restore();
+ c.fillStyle='#293b32';c.textAlign='center';c.font='28px sans-serif';c.fillText('PERSONALIZED DESIGN PROOF',600,62);c.fillText(label+' in / '+w+' × '+h+' px final print',600,1118);return out;
+}
+
 function floraSetVariants(v){
  return [0,1,2].map((i)=>cleanFlora({...v,flower:(v.flower+i)%3,seed:(v.seed+i*137)%10000}));
 }
@@ -1424,6 +1442,7 @@ function floraText(v){
   field('Listing').value=[meta.title,meta.description,meta.tags].join('\n\n');
   field('Info').textContent='';
   if(field('Set').open)paintSet(v);
+  paintProof();
  }
  function paintSet(v=read()){
   const i=Number(field('SetSize').value),view=field('SetView'),choice=field('SetGalleryChoice'),variants=floraSetVariants(v);
@@ -1434,6 +1453,33 @@ function floraText(v){
   view.getContext('2d').drawImage(art,0,0);art.width=1;
   field('SetListing').value=floraSetText(v,i);field('SetStatus').textContent='';
  }
+ function orderFrom(v=read()){return floraOrderRecipe(v,field('ProofName').value,field('ProofNote').value,Number(field('ProofSize').value))}
+ function paintProof(){
+  const view=field('ProofView'),ctx=view.getContext('2d');
+  field('ProofApproved').checked=false;field('ProofApproved').disabled=true;field('ProofFinal').disabled=true;field('ProofDownload').disabled=true;
+  ctx.clearRect(0,0,view.width,view.height);
+  if(!field('ProofName').value.trim()){field('ProofStatus').textContent='Önce baskıda yer alacak ismi gir.';return}
+  try{
+   const order=orderFrom(),art=floraOrderProof(order,view.width);ctx.drawImage(art,0,0);art.width=1;art.height=1;
+   field('ProofDownload').disabled=false;field('ProofApproved').disabled=false;field('ProofStatus').textContent='Prova hazır. Nihai dosya için alıcı onayı gerekli.';
+  }catch(e){field('ProofStatus').textContent=e.message}
+ }
+ field('Proof').addEventListener('toggle',()=>{if(field('Proof').open)paintProof()});
+ for(const id of ['ProofName','ProofNote','ProofSize'])field(id).oninput=paintProof;
+ field('ProofApproved').onchange=()=>{field('ProofFinal').disabled=!field('ProofApproved').checked||field('ProofApproved').disabled};
+ field('ProofClear').onclick=()=>{field('ProofName').value='';field('ProofNote').value='';paintProof()};
+ field('ProofDownload').onclick=()=>run(async v=>{
+  const order=orderFrom(v),art=floraOrderProof(order);
+  try{await download(await png(art),'Botanical-order-PROOF.png');field('ProofStatus').textContent='Filigranlı prova hazır. Cihazındaki dosyayı kontrol et.'}
+  finally{art.width=1;art.height=1}
+ });
+ field('ProofFinal').onclick=()=>run(async v=>{
+  if(!field('ProofApproved').checked||field('ProofApproved').disabled)return;
+  const order=orderFrom(v),[w,h]=floraSizes[order.index],art=floraCanvas(order.recipe,w,h);
+  try{await download(await png(art),'Botanical-order-final-'+w+'x'+h+'.png');field('ProofStatus').textContent='Nihai PNG hazır · '+w+' × '+h+' px. Cihazındaki dosyayı kontrol et.'}
+  finally{art.width=1;art.height=1}
+ });
+
  field('Set').addEventListener('toggle',()=>{if(field('Set').open)paintSet()});
  field('SetSize').onchange=()=>paintSet();
  field('SetGalleryChoice').onchange=()=>paintSet();
@@ -1578,7 +1624,7 @@ field('Bundle').onclick=()=>run(async v=>{
 })();
 
 let deferred,installBusy=false,installOutcome='',workerState='kontrol ediliyor';
-const APP_VERSION='0.64';
+const APP_VERSION='0.65';
 let updateBusy=false,updateAvailable=false;
 function releaseNumber(value){if(typeof value!=='string'||!/^0\.(?:0|[1-9]\d{0,5})$/.test(value))throw Error('invalid version');return Number(value.slice(2))}
 function updateMessage(text){$('updateStatus').textContent='Sürüm v'+APP_VERSION+' · '+text}
