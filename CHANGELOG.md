@@ -1,3 +1,7 @@
+# v0.58 — Onay bekleyen AI önerisini koru (16 Aralık 2026)
+
+- Grafik veya ilan üretimine yeniden dokunmak kaydedilmemiş aynı türdeki öneriyi silmez ve yeni model isteği başlatmaz. Önce kaydet/iptal yönlendirmesi ve önizlemeye kaydırma eklendi; web ve Android eşit. Sentetik tekrar senaryoları ve Chromium regresyonu eklendi. Fiziksel cihaz ve gerçek model kabulü açık; otomatik çağrı yok. Cache ve Android metadata eşitlendi.
+
 # v0.57 — Güncellemede AI önizlemesini koru (16 Aralık 2026)
 
 - Web güncellemesi, kaydedilmemiş doğrudan grafik veya ilan önerisi varken ve güncelleme sırasında yeni öneri oluştuğunda yeniden açmayı engeller. Önce kaydet veya iptal et. Android/PWA metadata eşitlendi; canlı model/telefon kabulü açık. Sonraki: gerçek cihazda tek ürün kabulü.

@@ -28,3 +28,20 @@ for(const file of ['index.html','android/app/src/main/assets/index.html']){
   for(const x of ['<svg onload=alert(1)>',JSON.stringify({idea,motif:motif.map(s=>({...s,color:idea.base}))}),JSON.stringify({idea,motif,script:'x'})])assert.throws(()=>f.parseSingleArtwork(x));
  });
 }
+
+// Run the actual entry points; an outstanding preview must stop a repeat before any model or storage access.
+for(const file of ['index.html','android/app/src/main/assets/index.html']){
+ const html=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
+ for(const kind of ['Art','Seo'])test(file+' '+kind+' repeat keeps pending preview in manual and direct modes',async()=>{
+  const start=html.indexOf('async function run'+kind+'(reply){'),end=html.indexOf("\n$('direct"+kind+"Save').onclick=",start);
+  assert.ok(start>=0&&end>start);
+  const run=new Function('$','llmBusy','llmDesignSaving','llmListingSaving','directArtPending','directSeoPending','manualOnly','blockedStore',html.slice(start,end)+';return run'+kind);
+  for(const manual of [false,true])for(const hasReply of [false,true])for(const pending of [false,true]){
+   const status={},preview={scrollIntoView:()=>scrolled++},proposal={unchanged:true};let scrolled=0;
+   const fn=run(id=>{if(id==='direct'+kind+'Status')return status;if(id==='direct'+kind+'Preview')return preview;throw Error('Unexpected access: '+id)},false,false,false,kind==='Art'&&pending?proposal:null,kind==='Seo'&&pending?proposal:null,manual,true);
+   await fn(hasReply?'fixture':undefined);
+   if(pending){assert.match(status.textContent,/Yeni istek gönderilmedi/);assert.equal(scrolled,1);assert.deepEqual(proposal,{unchanged:true})}
+   else{assert.match(status.textContent,/Yerel kayıt kapalı/);assert.equal(scrolled,0)}
+  }
+ });
+}

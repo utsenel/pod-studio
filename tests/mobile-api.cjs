@@ -79,6 +79,7 @@ test('direct product preflight: private web and native auto-connect, stale scope
    assert.ok(start>=0&&end>start);
    const setup=`
     let llmBusy=false,llmDesignSaving=false,llmListingSaving=false,blockedStore=false,db={},llmReady=false;
+    let directArtPending=null,directSeoPending=null;
     const nativeLlm=scenario.native,llmEligible=!nativeLlm,manualOnly=false;
     const initial={theme:'Garden',text:'GROW',image:null},data={projects:[initial]};let selected=initial;
     const current=()=>selected,designFingerprint=p=>JSON.stringify(p),directSeoFingerprint=designFingerprint,directSeoPrompt=()=> 'listing';

@@ -102,6 +102,7 @@ async function main(){
   await p.waitForFunction(()=>document.querySelector('#directArtStatus').textContent.includes('İstek iptal edildi'));
   assert.equal(calls.length,6);assert.ok(await p.locator('#directArtPreview').isHidden());
   await directDialog('#directArt',true);await p.locator('#directArtPreview').waitFor({state:'visible'});
+  const beforeRepeatArt=calls.length;await p.locator('#directArt').click();assert.match(await p.locator('#directArtStatus').textContent(),/Yeni istek gönderilmedi/);assert.equal(calls.length,beforeRepeatArt);assert.ok(await p.locator('#directArtPreview').isVisible());
   assert.equal(calls.length,7);assert.match(calls[6],/Botanical garden/);
   assert.ok(await p.locator('#directArtCanvas').evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>0)));
   await p.locator('#directArtSave').click();await saved();assert.equal(await p.locator('[data-field=name]').inputValue(),'Vector garden fixture');
@@ -115,6 +116,7 @@ async function main(){
   await p.waitForFunction(()=>document.querySelector('#directSeoStatus').textContent.includes('İstek iptal edildi'));
   assert.equal(calls.length,7);assert.ok(await p.locator('#directSeoPreview').isHidden());
   await directDialog('#directSeo',true);await p.locator('#directSeoPreview').waitFor({state:'visible'});
+  const beforeRepeatSeo=calls.length;await p.locator('#directSeo').click();assert.match(await p.locator('#directSeoStatus').textContent(),/Yeni istek gönderilmedi/);assert.equal(calls.length,beforeRepeatSeo);assert.ok(await p.locator('#directSeoPreview').isVisible());
   assert.equal(calls.length,8);assert.match(calls[7],/GROW AND BLOOM/);assert.match(calls[7],/#2277bb/);assert.equal(await p.locator('[data-field=title]').inputValue(),'');
   await p.locator('#directSeoTags').fill('garden, GARDEN');await p.locator('#directSeoSave').click();
   assert.match(await p.locator('#directSeoValidation').textContent(),/Tekrarlanan/);assert.ok(await p.locator('#directSeoPreview').isVisible());assert.equal(await p.locator('[data-field=title]').inputValue(),'');assert.equal(calls.length,8);
