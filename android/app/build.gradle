@@ -2,7 +2,7 @@ plugins { id 'com.android.application' }
 android {
     namespace 'com.podstudio.mobile'
     compileSdk 35
-    defaultConfig { applicationId 'com.podstudio.mobile'; minSdk 26; targetSdk 35; versionCode 64; versionName '0.64' }
+    defaultConfig { applicationId 'com.podstudio.mobile'; minSdk 26; targetSdk 35; versionCode 65; versionName '0.65' }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
 dependencies { implementation 'androidx.webkit:webkit:1.12.1' }
