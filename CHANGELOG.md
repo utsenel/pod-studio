@@ -1,3 +1,7 @@
+# v0.66 — Koleksiyon tasarım yönleri (16 Aralık 2026)
+
+- Üç farklı koleksiyon kompozisyonunu gerçek yerel çizimle karşılaştır; hazır yerel öneri veya açık onayla tek bağlı model çağrısı. Model sadece sabit tasarım yönünü alır, kişisel yazıyı almaz. Geçersiz/tekrarlı yanıt reddedilir, mevcut öneriler korunur. AI yardımı tarif ve ilan metninde belirtilir. Mobil ve taklit servis regresyonu eklendi; CI, fiziksel cihaz ve canlı model kabulü bekliyor. Sonraki: özgün motif ve palet seçeneklerini genişlet.
+
 # v0.65 — Kişiye özel botanik sipariş provası (16 Aralık 2026)
 
 - Ayrı geçici kişiselleştirme, filigranlı prova ve seçili boyutta onaylı nihai PNG. Kaynak taslak, ilan ve arşiv korunur; kişisel alanlar yedeğe yazılmaz. Mobil Chromium regresyonuna ölçüler, onay iptali, tam PNG eşitliği ve veri yalıtımı eklendi. CI ve gerçek cihaz kabulü bekliyor. Sonraki: prova ile alıcı paketi arasında daha hızlı inceleme ve gerçek model bağlantısının doğrulanması.

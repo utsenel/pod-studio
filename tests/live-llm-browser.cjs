@@ -16,6 +16,7 @@ async function main(){
   let content;
   if(prompt==='POD_JSON_PROBE_V1. Connection test only. Return exactly this JSON object: {"status":"POD_OK"}. No markdown or other keys.')content=JSON.stringify({status:'POD_OK'});
   else if(prompt.includes('POD_VECTOR_ART_V1'))content=JSON.stringify({idea:{name:'Vector garden fixture',text:'GROW AND BLOOM',style:'bold',ink:'#ffffff',base:'#123456'},motif:[{kind:'ellipse',x:50,y:25,rx:13,ry:14,color:'#22aa44'},{kind:'line',x1:50,y1:37,x2:50,y2:90,width:4,color:'#995511'},{kind:'polygon',points:[[50,70],[20,40],[30,70]],color:'#22aa44'}]});
+  else if(prompt.includes('POD_FLORA_DIRECTIONS_V1'))content=JSON.stringify({directions:[{layout:'specimen',color:0,flower:1,count:3,seed:112},{layout:'classic',color:1,flower:2,count:5,seed:488},{layout:'specimen',color:2,flower:0,count:7,seed:933}]});
   else if(prompt.includes('POD_SINGLE_LISTING_V1'))content=JSON.stringify({title:'Grow and bloom garden gift',description:'Garden theme with a geometric plant motif and lettering.',tags:['garden','plant gift']});
   else if(prompt.includes('exactly 1 NEW'))content=JSON.stringify({ideas:[{name:prompt.includes('SEED AND SUN')?'Fixture garden two':'Fixture garden',text:prompt.includes('SEED AND SUN')?'ROOT AND RAIN':'SEED AND SUN',style:'bold',ink:'#ffffff',base:'#123456'}]});
   else if(prompt.includes('numbered product'))content=JSON.stringify({listings:[{slot:1,title:prompt.includes('ROOT AND RAIN')?'Root and rain garden gift':'Seed and sun garden gift',description:'Original typography garden gift.',tags:['garden','gift']}]});
@@ -128,6 +129,37 @@ async function main(){
   await p.locator('#directSeoSave').click();await saved();assert.equal(await p.locator('[data-field=title]').inputValue(),'Edited garden gift');assert.equal(await p.locator('[data-field=description]').inputValue(),'Reviewed garden design.');assert.equal(await p.locator('[data-field=tags]').inputValue(),'garden, gift');
   await p.reload();await saved();await nav('studio');assert.ok(await p.locator('#artNext').isVisible());await p.waitForFunction(()=>!document.querySelector('#artMockup').disabled);await p.locator('#vectorEditor > summary').click();assert.equal(JSON.parse(await p.locator('#vectorEdit').inputValue())[0].color,'#2277bb');assert.equal(JSON.parse(await p.locator('#vectorEdit').inputValue())[1].color,'#aa6633');
   await nav('listing');assert.equal(await p.locator('[data-field=title]').inputValue(),'Edited garden gift');assert.equal(await p.locator('[data-field=description]').inputValue(),'Reviewed garden design.');assert.equal(await p.locator('[data-field=tags]').inputValue(),'garden, gift');assert.equal(calls.length,8);
+
+  await nav('home');await p.click('#flora > summary');
+  await p.fill('#floraName','Private buyer fixture');
+  await p.fill('#floraDate','Private date fixture');
+  await p.click('#floraDirections > summary');
+  await p.selectOption('#floraDirection','vintage');
+  await p.click('#floraDirectionLocal');
+  const priorDirections=await p.locator('#floraDirectionCards canvas').evaluateAll(cs=>cs.map(c=>c.toDataURL()));
+  p.once('dialog',d=>d.dismiss());await p.click('#floraDirectionAI');
+  assert.equal(calls.length,8);
+  assert.deepEqual(await p.locator('#floraDirectionCards canvas').evaluateAll(cs=>cs.map(c=>c.toDataURL())),priorDirections);
+  p.once('dialog',d=>d.accept());await p.click('#floraDirectionAI');
+  await p.waitForFunction(()=>document.querySelector('#floraDirectionStatus').textContent.includes('3 model önerisi'));
+  assert.equal(calls.length,9);assert.match(calls[8],/POD_FLORA_DIRECTIONS_V1/);
+  assert(!calls[8].includes('Private buyer fixture')&&!calls[8].includes('Private date fixture'));
+  const newDirections=await p.locator('#floraDirectionCards canvas').evaluateAll(cs=>cs.map(c=>c.toDataURL()));
+  assert.equal(new Set(newDirections).size,3);
+  fail=true;p.once('dialog',d=>d.accept());await p.click('#floraDirectionAI');
+  await p.waitForFunction(()=>document.querySelector('#floraDirectionStatus').textContent.includes('Öneri alınamadı'));
+  assert.equal(calls.length,10);fail=false;
+  assert.deepEqual(await p.locator('#floraDirectionCards canvas').evaluateAll(cs=>cs.map(c=>c.toDataURL())),newDirections);
+  await p.locator('#floraDirectionCards button').first().click();
+  assert.equal(await p.inputValue('#floraName'),'Private buyer fixture');
+  assert.match(await p.inputValue('#floraSetListing'),/AI-assisted composition/);
+  await p.click('#floraSetSave');await p.waitForFunction(()=>document.querySelector('#floraSetArchiveStatus').textContent.includes('Set kaydedildi'));
+  await p.reload();await saved();await p.click('#flora > summary');await p.click('#floraSet > summary');
+  await p.selectOption('#floraSetSaved','0');p.once('dialog',d=>d.accept());await p.click('#floraSetLoad');
+  assert.match(await p.inputValue('#floraSetListing'),/AI-assisted composition/);
+  assert.equal(calls.length,10);
+  console.log('Creative directions mock upstream: consent, privacy, error retention and archived AI disclosure passed');
+
   assert.deepEqual(errors,[]);console.log('Mock upstream: existing campaign plus direct vector canvas/PNG, edit, single SEO and reload passed (8 synthetic upstream requests).');
   // Android HTML with a synthetic JS message bridge; no native runtime, key or live model.
   const nativeCtx=await browser.newContext({viewport:{width:360,height:800},isMobile:true,hasTouch:true,serviceWorkers:'block'});
