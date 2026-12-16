@@ -1,4 +1,4 @@
-# POD Studio v0.64
+# POD Studio v0.65
 
 **Yeni tasarım stili:** Botanik poster → Tasarım stili → Vintage botanik levha. İnce çerçeveli, özgün çizimli farklı kompozisyon; üç palet, çiçek sayısı ve kişisel yazı korunur. Aynı çizim tekil baskı, üçlü set, ilan kapağı ve arşivde kullanılır. Eski tarifler modern kemer olarak açılır. Tasarımın satıcı tarafından yaratıcı biçimde düzenlenmesi ve gerçek içeriğin önizlemesi gereklidir. Etsy uyumu veya satış garantisi değildir.
 
@@ -123,3 +123,6 @@ v0.39: İsteğe bağlı API çağrısında ücret onayından sonra **Bu isteğin
 
 
 v0.64: Botanik üçlü set → İlan galerisi. Her baskıyı ayrı çerçeveli 2400 × 2400 px detay olarak önizle ve indir. Seçilen baskı ölçüsü ve aynı tarif kullanılır; alıcı ZIP'i değişmez. Temsili galeri, gerçek ürün fotoğrafı veya Etsy onayı değildir.
+
+
+v0.65 — Botanik sipariş provası: ayrı geçici isim/not, seçili ölçü, filigranlı PNG ve kullanıcı inceleme onayından sonra aynı tarifin tam çözünürlüklü nihai PNG'si. Düzenleme onayı sıfırlar. Alıcı adı/notu taslağa, arşive, yedeğe veya modele gönderilmez; indirilen dosyalar özel tutulmalı. Etsy'de siparişe özel dijital ilanı ayrı yönet. Gerçek cihaz kabulü bekliyor.

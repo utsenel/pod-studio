@@ -1,3 +1,7 @@
+# v0.65 — Kişiye özel botanik sipariş provası (16 Aralık 2026)
+
+- Ayrı geçici kişiselleştirme, filigranlı prova ve seçili boyutta onaylı nihai PNG. Kaynak taslak, ilan ve arşiv korunur; kişisel alanlar yedeğe yazılmaz. Mobil Chromium regresyonuna ölçüler, onay iptali, tam PNG eşitliği ve veri yalıtımı eklendi. CI ve gerçek cihaz kabulü bekliyor. Sonraki: prova ile alıcı paketi arasında daha hızlı inceleme ve gerçek model bağlantısının doğrulanması.
+
 # v0.64 — Üçlü set ilan galerisi (16 Aralık 2026)
 
 - Üçlü kapak yanında her baskı için ayrı, seçili ölçü ve tarifle eşleşen 2400 × 2400 px temsili detay görseli. Alıcı ZIP ve arşiv değişmez. Chromium regresyonu: üç detay, ölçü değişimi ve ZIP bütünlüğü. Gerçek telefon/canlı AI doğrulaması açık. Sonraki: kişisel sipariş provası.

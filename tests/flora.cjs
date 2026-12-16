@@ -83,6 +83,29 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
  const [afterGallery]=await Promise.all([page.waitForEvent('download'),page.click('#floraSetBundle')]);
  assert(fs.readFileSync(await afterGallery.path()).equals(fs.readFileSync(setZip)));
  console.log('Gallery: three distinct 2400px detail files, exact slot labels, size switch, buyer ZIP unchanged passed');
+ // Personal order proof: independent fields, watermark export, approval reset, exact final artwork.
+ await page.click('#floraProof > summary');
+ const sourceBefore=await page.inputValue('#floraName'),listingBefore=await page.inputValue('#floraListing');
+ assert(await page.locator('#floraProofFinal').isDisabled());assert(await page.locator('#floraProofDownload').isDisabled());
+ await page.fill('#floraProofName','Sample Order');await page.fill('#floraProofNote','14 June 2026');
+ await page.selectOption('#floraProofSize','2');
+ for(const width of [320,360,412]){await page.setViewportSize({width,height:800});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'proof overflow '+width)}
+ const [proof]=await Promise.all([page.waitForEvent('download'),page.click('#floraProofDownload')]);
+ const pb=fs.readFileSync(await proof.path());assert.deepEqual([pb.readUInt32BE(16),pb.readUInt32BE(20)],[1200,1200]);assert.match(proof.suggestedFilename(),/PROOF/);
+ if(process.env.PREVIEW)await proof.saveAs('order-proof.png');
+ await page.check('#floraProofApproved');assert(await page.locator('#floraProofFinal').isEnabled());
+ await page.fill('#floraProofNote','Updated date');assert(await page.locator('#floraProofFinal').isDisabled());
+ await page.check('#floraProofApproved');await page.selectOption('#floraColor','2');assert(await page.locator('#floraProofFinal').isDisabled());
+ await page.selectOption('#floraColor','1');await page.fill('#floraProofNote','14 June 2026');await page.check('#floraProofApproved');
+ const [final]=await Promise.all([page.waitForEvent('download'),page.click('#floraProofFinal')]);const fb=fs.readFileSync(await final.path());
+ assert.deepEqual([fb.readUInt32BE(16),fb.readUInt32BE(20)],[2400,3000]);assert.match(final.suggestedFilename(),/final-2400x3000/);
+ const exact=await page.evaluate(async()=>{const order=floraOrderRecipe({name:'',note:'',flower:1,color:1,count:5,seed:1},'Sample Order','14 June 2026',2);const c=floraCanvas(order.recipe,2400,3000);return Array.from(new Uint8Array(await (await new Promise(r=>c.toBlob(r,'image/png'))).arrayBuffer()))});
+ assert(fb.equals(Buffer.from(exact)),'final is same artwork at selected dimensions');
+ assert.equal(await page.inputValue('#floraName'),sourceBefore);assert.equal(await page.inputValue('#floraListing'),listingBefore);
+ const [privateBackup]=await Promise.all([page.waitForEvent('download'),page.click('#backup')]);assert(!fs.readFileSync(await privateBackup.path(),'utf8').includes('Sample Order'));
+ await page.click('#floraProofClear');assert.equal(await page.inputValue('#floraProofName'),'');assert(await page.locator('#floraProofFinal').isDisabled());
+ await page.click('#floraProof > summary');
+ console.log('Order proof: 320/360/412px, approval reset, final PNG and source isolation passed');
  assert.equal(await page.inputValue('#floraListing'),meta);
  const preview=await page.locator('#floraSetView').evaluate(c=>c.toDataURL());
  await page.click('#floraSetSave');
