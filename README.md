@@ -1,4 +1,6 @@
-# POD Studio v0.60
+# POD Studio v0.61
+
+**Üçlü set:** Botanik poster → Üçlü duvar seti oluştur. Aynı renk ve yazıyla üç farklı çiçek, seçilen ortak ölçüde üç PNG + kılavuz ZIP'i, ayrı 2400×2400 ilan kapağı ve İngilizce ilan metni. Her paket 20 MB altında olmalıdır; diğer ölçüler ayrı paketlerdir. Set dışa aktarılır, tek poster kaydını değiştirmez. Gerçek baskı ve telefon kabulü bekliyor.
 
 **Panel → Botanik poster tasarla** ile çiçek, renk, yerleşim, başlık ve notu değiştir. Dosyalar cihazda çizilir. API gerekmez. Taslağa kaydettiğinde ayrı bir dijital ürün ve düzenlenebilir İngilizce ilan oluşur. Seçili taslağı aç düğmesiyle poster ayarlarına dön. Baskıdaki metni ve renkleri onayla.
 
