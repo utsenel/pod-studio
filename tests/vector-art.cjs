@@ -45,3 +45,17 @@ for(const file of ['index.html','android/app/src/main/assets/index.html']){
   }
  });
 }
+
+for(const file of ['index.html','android/app/src/main/assets/index.html']){
+ const html=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
+ test(file+' direct preview focus is visible-only and does not open keyboard',()=>{
+  const start=html.indexOf('function revealDirectPreview('),end=html.indexOf('function hideDirectArt(',start);
+  assert.ok(start>=0&&end>start);
+  for(const kind of ['Art','Seo'])for(const hidden of [false,true])for(const active of [false,true]){
+   const calls=[],preview={hidden,closest:s=>{assert.equal(s,'.page');return {classList:{contains:s=>s==='active'&&active}}},scrollIntoView:o=>calls.push(['scroll',o]),focus:o=>calls.push(['focus',o])};
+   const reveal=new Function('$',html.slice(start,end)+';return revealDirectPreview')(id=>{assert.equal(id,'direct'+kind+'Preview');return preview});
+   reveal(kind);assert.deepEqual(calls,!hidden&&active?[['scroll',{block:'start'}],['focus',{preventScroll:true}]]:[]);
+   assert.match(html,new RegExp('id="direct'+kind+'Preview" hidden tabindex="-1" role="region"'));
+  }
+ });
+}
