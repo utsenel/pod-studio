@@ -171,6 +171,34 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
  await page.selectOption('#floraSetSaved','0');page.once('dialog',d=>d.accept());await page.click('#floraSetLoad');
  assert.equal(await page.inputValue('#floraLayout'),'classic');
  console.log('Vintage style: distinct output, 3 full-size PNGs, archive reload and legacy style passed');
+
+ // New creative directions: no network, three real distinct previews, apply without overwriting lettering.
+ await page.click('#floraDirections > summary');
+ assert(await page.locator('#floraDirectionAI').isDisabled());
+ await page.selectOption('#floraDirection','vintage');
+ await page.click('#floraDirectionLocal');
+ assert.equal(await page.locator('#floraDirectionCards canvas').count(),3);
+ const directionShots=await page.locator('#floraDirectionCards canvas').evaluateAll(cs=>cs.map(c=>c.toDataURL()));
+ assert.equal(new Set(directionShots).size,3);
+ const oldName=await page.inputValue('#floraName'),oldDate=await page.inputValue('#floraDate');
+ await page.locator('#floraDirectionCards button').first().click();
+ assert.equal(await page.inputValue('#floraLayout'),'specimen');
+ assert.equal(await page.inputValue('#floraName'),oldName);
+ assert.equal(await page.inputValue('#floraDate'),oldDate);
+ assert(!/AI-assisted composition/.test(await page.inputValue('#floraSetListing')));
+ for(const width of [320,360,412]){
+  await page.setViewportSize({width,height:800});
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'direction overflow '+width);
+ }
+ if(process.env.PREVIEW)await page.locator('#floraDirectionCards').screenshot({path:'directions.png'});
+ const [directionFile]=await Promise.all([page.waitForEvent('download'),page.click('#floraSetBundle')]);
+ const directionZip=await directionFile.path();execFileSync('unzip',['-t',directionZip]);
+ const directionEntries=execFileSync('unzip',['-Z1',directionZip],{encoding:'utf8'}).trim().split('\n').slice(0,3);
+ const directionImages=directionEntries.map(n=>execFileSync('unzip',['-p',directionZip,n],{maxBuffer:20000000}));
+ for(const b of directionImages)assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[2400,3000]);
+ assert.equal(new Set(directionImages.map(b=>require('node:crypto').createHash('sha256').update(b).digest('hex'))).size,3);
+ console.log('Creative directions: three distinct canvases, lettering preserved, mobile widths, full-size set export passed');
+
  assert.deepEqual(errors,[]);console.log('Poster exports and saved recipe passed')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
