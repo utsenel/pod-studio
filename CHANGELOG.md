@@ -1,3 +1,7 @@
+# v0.62 — Kalıcı botanik set arşivi (16 Aralık 2026)
+
+- Tarif ve seçili baskı ölçüsü ayrı, en fazla 50 kayıtlı set olarak mevcut atomik çalışma alanına kaydedilir. Mükerrer tarif/ölçü engellenir, arşivden açma ve onaylı silme mevcut tekil posterleri değiştirmez. JSON yedek/geri yükleme kapsamına alınır. Chromium regresyonu genişletildi; fiziksel cihaz ve canlı AI kabulü açık. Sonraki: farklı kompozisyon ve tipografi stilleri.
+
 # v0.61 — Uyumlu botanik üçlü set (16 Aralık 2026)
 
 - Seçili tasarımdan üç farklı çiçek, ortak renk paleti ve yazıyla ölçüye bağlı önizleme, üç baskılı ZIP, ayrı kapak ve İngilizce ilan metni. Tek poster akışı korunur; set kaydı sonraki adım. Etsy yükleme üst sınırına göre ZIP boyutu kontrolü. Tarayıcı regresyonu genişletildi; gerçek baskı ve telefon kabulü bekliyor.
